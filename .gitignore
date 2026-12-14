@@ -17,3 +17,6 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Admin login secrets (keep on the server only)
+decap-oauth.php

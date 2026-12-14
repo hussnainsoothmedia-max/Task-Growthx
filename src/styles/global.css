@@ -1036,10 +1036,11 @@
     font-weight: 500;
   }
   .demo-note {
+    text-align: center;
     margin-top: var(--space-lg);
     font-size: 14px;
     color: var(--ink-muted);
-    max-width: 70ch;
+    
   }
 
   /* ---------- Why (dark band) ---------- */
@@ -1715,8 +1716,6 @@
     align-items: center;
     gap: var(--space-xs);
     justify-self: start;
-    border-top: 1px solid var(--hairline);
-    padding-top: var(--space-md);
     width: 100%;
     font: 500 15px/1.2 var(--font-sans);
     color: var(--ink);

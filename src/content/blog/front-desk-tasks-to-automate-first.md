@@ -7,7 +7,7 @@ imageAlt: "A checklist of five automated front-desk tasks: confirming appointmen
 tags: ["Getting started", "Front desk"]
 ---
 
-The best first automation is not the most impressive one. It's the task your team does many times a day, the same way every time, where a mistake is easy to spot and fix. Here are five that fit that description in most dental practices.
+Start with a task your team does many times a day, the same way every time, where a mistake is easy to spot and fix. These five fit that description in most dental practices.
 
 ## 1. Confirming appointments
 
@@ -27,12 +27,12 @@ Patients due for a check-up or cleaning can be found in the practice software an
 
 ## 5. Asking for reviews
 
-A short message after the visit asking how it went, with a review link for happy patients, is easy to forget by hand. Automated, it goes out at the right moment every time, and any unhappy reply reaches the practice manager privately first.
+A short message after the visit asking how it went, with a link to leave a Google review, is easy to forget by hand. Automated, it goes to every patient after every visit. If a reply mentions a problem, the practice manager gets an alert.
 
 ## How to choose between them
 
-Ask your reception team which of these takes the most of their day. Start there, run it for a few weeks, and only then add the next one. One workflow your team trusts is worth more than five they work around.
+Ask your reception team which of these takes the most of their day. Start there, run it for a few weeks, and only then add the next one.
 
 ---
 
-See how these look as real workflows in our [selected work](/#work), or [book a discovery call](/contact/) to pick the right first one for your clinic.
+See how these look as workflows in my [example builds](/work/), or [book a discovery call](/contact/) to pick the right first one for your clinic.

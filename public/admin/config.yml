@@ -1,0 +1,136 @@
+# Decap CMS settings for hussnainahmad.com/admin
+# Docs: https://decapcms.org/docs/configuration-options/
+
+backend:
+  name: github
+  repo: hussnainsoothmedia-max/Task-Growthx
+  branch: main
+  # GitHub login goes through the small PHP helper in /oauth/ on your own site
+  base_url: https://hussnainahmad.com
+  auth_endpoint: oauth/auth/
+  commit_messages:
+    create: "Add project: {{slug}}"
+    update: "Update project: {{slug}}"
+    delete: "Delete project: {{slug}}"
+    uploadMedia: "Upload image: {{path}}"
+    deleteMedia: "Delete image: {{path}}"
+
+# For testing on your computer: run `npx decap-server` next to `npm run dev`,
+# then open http://localhost:4321/admin/ (no GitHub login needed locally).
+local_backend: true
+
+site_url: https://hussnainahmad.com
+display_url: https://hussnainahmad.com
+logo_url: /favicon.svg
+
+# Uploaded images go into the project and are served from /images/work/
+media_folder: public/images/work
+public_folder: /images/work
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    description: "Posts on /blog/. Newest date shows first."
+    folder: src/content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    # The file name becomes the URL, e.g. /blog/my-new-post/
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{date}}  {{title}}"
+    sortable_fields: [date, title]
+    # Cover images go into public/images/blog/
+    media_folder: /public/images/blog
+    public_folder: /images/blog
+    fields:
+      - { name: title, label: "Title", widget: string }
+      - { name: description, label: "Summary", widget: text, hint: "1-2 sentences. Shown on the blog card and in Google results." }
+      - { name: date, label: "Publish date", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: updated, label: "Updated date", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "Only if you changed the post later." }
+      - { name: image, label: "Cover image", widget: image, required: false, choose_url: false, hint: "1200 x 630 px PNG or JPG works best (also used when the post is shared on LinkedIn or WhatsApp)." }
+      - { name: imageAlt, label: "Cover image description", widget: string, required: false, hint: "Describe the image in one line, for screen readers and Google." }
+      - name: tags
+        label: "Tags"
+        label_singular: "tag"
+        widget: list
+        required: false
+        hint: "1 to 3 short tags, e.g. Reminders, WhatsApp."
+        field: { name: tag, label: "Tag", widget: string }
+      - { name: draft, label: "Draft (hide from the site)", widget: boolean, default: false, required: false }
+      - { name: body, label: "Post", widget: markdown, hint: "Use H2 headings for sections: they become the 'On this page' list." }
+
+  - name: work
+    label: Projects
+    label_singular: Project
+    description: "The projects shown in Selected work and on /work/. Each one gets its own case study page."
+    folder: src/content/work
+    extension: json
+    format: json
+    create: true
+    delete: true
+    # The file name becomes the URL, e.g. /work/website-booking/
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{order}}. {{title}}  ({{clinic}})"
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: "Title", widget: string, hint: "Shown on the card and as the case study heading." }
+      - { name: order, label: "Order", widget: number, value_type: int, default: 10, min: 1, hint: "Lower numbers come first. The first project is the large card on the homepage." }
+
+      - { name: challenge, label: "Problem (short)", widget: text, hint: "One or two sentences. Shown on the project card." }
+      - { name: solution, label: "Solution (short)", widget: text, hint: "One or two sentences. Shown on the project card and next to the workflow steps." }
+      - { name: lead, label: "Summary", widget: text, hint: "One sentence under the title on the case study page. Also used for Google." }
+
+      - { name: image, label: "Workflow image", widget: image, choose_url: false, hint: "A screenshot of the n8n workflow. Wide images look best (about 1200 x 560)." }
+      - { name: imageAlt, label: "Image description", widget: string, hint: "Describe the image for screen readers and Google, e.g. 'n8n workflow: WhatsApp message to booked appointment'." }
+
+      - { name: clinic, label: "Clinic type", widget: string, hint: "e.g. General dentistry" }
+      - { name: channels, label: "Channels", widget: string, hint: "e.g. Website, WhatsApp, Google Business" }
+
+      - name: problem
+        label: "Problem (full)"
+        label_singular: "paragraph"
+        widget: list
+        hint: "The challenge section on the case study page. One paragraph per item."
+        field: { name: paragraph, label: "Paragraph", widget: text }
+      - name: painPoints
+        label: "Pain points"
+        label_singular: "pain point"
+        widget: list
+        hint: "Short phrases shown as cards, e.g. 'Four inboxes to check, all day'."
+        field: { name: point, label: "Pain point", widget: string }
+
+      - name: steps
+        label: "Workflow steps"
+        label_singular: "step"
+        widget: list
+        summary: "{{fields.title}}  ({{fields.node}})"
+        fields:
+          - { name: title, label: "Step name", widget: string, hint: "e.g. Capture" }
+          - { name: node, label: "n8n node / tool", widget: string, hint: "e.g. Webhook, OpenAI, Google Calendar" }
+          - { name: text, label: "What happens", widget: text }
+
+      - name: before
+        label: "Before"
+        label_singular: "line"
+        widget: list
+        field: { name: line, label: "Before", widget: string }
+      - name: after
+        label: "After"
+        label_singular: "line"
+        widget: list
+        field: { name: line, label: "After", widget: string }
+
+      - name: tools
+        label: "Tools"
+        label_singular: "tool"
+        widget: list
+        field: { name: tool, label: "Tool", widget: string }
+      - name: safeguards
+        label: "Safeguards"
+        label_singular: "safeguard"
+        widget: list
+        field: { name: safeguard, label: "Safeguard", widget: string }

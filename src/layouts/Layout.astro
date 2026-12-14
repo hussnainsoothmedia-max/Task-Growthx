@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import "../styles/buttons.css";
 import LogoSprite from "../components/LogoSprite.astro";
 import { baseGraph } from "../data/schema";
 
@@ -18,9 +19,9 @@ interface Props {
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 
 const {
-  title = "Task GrowthX · AI Automation for Dental Clinics | Hussnain Ahmad",
-  description = "Task GrowthX builds AI automation for dental clinics: online booking, appointment reminders, patient recalls and front-desk workflows on n8n.",
-  ogTitle = "Task GrowthX · AI automation for dental clinics",
+  title = "Hussnain Ahmad · AI Automation for Dental Clinics",
+  description = "Hussnain Ahmad builds AI automation for dental clinics: online booking, appointment reminders, patient recalls and front-desk workflows on n8n.",
+  ogTitle = "Hussnain Ahmad · AI automation for dental clinics",
   ogDescription = "We build intelligent systems that keep your dental chairs full: online booking, reminders, recalls and an AI front-desk assistant.",
   ogType = "website",
   schema = [],
@@ -45,7 +46,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [...
     <meta property="og:type" content={ogType} />
     <link rel="canonical" href={canonical} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content="Task GrowthX" />
+    <meta property="og:site_name" content="Hussnain Ahmad" />
     {ogImage && <meta property="og:image" content={ogImage} />}
     {ogImage && <meta property="og:image:width" content="1200" />}
     {ogImage && <meta property="og:image:height" content="630" />}

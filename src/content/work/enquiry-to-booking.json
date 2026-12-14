@@ -1,0 +1,71 @@
+{
+  "order": 1,
+  "title": "Website enquiry to booked appointment",
+  "clinic": "General dentistry",
+  "image": "/images/work/enquiry-to-booking.svg",
+  "imageAlt": "n8n workflow: website, WhatsApp and Google webhooks feed an AI step that reads the request, then the calendar offers open slots and the booking is written to the practice software.",
+  "challenge": "Enquiries arrive through the website, WhatsApp, Google and the phone. Receptionists retype each one into the schedule and reply by hand.",
+  "solution": "One intake workflow collects every channel, an AI step reads the request, and patients choose an open slot themselves.",
+  "lead": "A single intake workflow that turns enquiries from every channel into a confirmed appointment, without anyone retyping a message.",
+  "channels": "Website, WhatsApp, Google Business",
+  "tools": [
+    "n8n",
+    "OpenAI",
+    "WhatsApp Business API",
+    "Google Business Messages",
+    "Google Calendar",
+    "Practice software API"
+  ],
+  "problem": [
+    "A typical general practice gets booking requests from four places: the website form, WhatsApp, Google Business messages and the phone. Each lands in a different inbox, and reception copies the details into the schedule by hand.",
+    "Requests that come in after hours wait until the next morning. By then some patients have already booked somewhere else, and urgent cases (pain, swelling) sit in the same queue as routine check-ups."
+  ],
+  "painPoints": [
+    "Four inboxes to check, all day",
+    "Every request retyped into the schedule",
+    "After-hours enquiries wait until morning",
+    "Urgent cases look the same as routine ones"
+  ],
+  "steps": [
+    {
+      "title": "Capture",
+      "node": "Webhook × 3",
+      "text": "The website form, WhatsApp Business and Google Business messages all post to one n8n webhook, so every request enters the same pipeline in the same format."
+    },
+    {
+      "title": "Understand",
+      "node": "OpenAI",
+      "text": "An AI step reads the message and pulls out the treatment, preferred days and times, and urgency. Mentions of pain, swelling or bleeding are flagged for staff straight away."
+    },
+    {
+      "title": "Route",
+      "node": "Switch",
+      "text": "Urgent requests go to reception with a same-day slot held. Routine requests continue to self-booking."
+    },
+    {
+      "title": "Offer",
+      "node": "Google Calendar",
+      "text": "The calendar returns the next open slots that match the treatment length, and the patient picks one from a short reply on the channel they used."
+    },
+    {
+      "title": "Confirm",
+      "node": "Practice software",
+      "text": "The booking is written to the practice software, the patient gets a confirmation, and a reminder is scheduled for the day before."
+    }
+  ],
+  "before": [
+    "Reception checks four inboxes and retypes each request",
+    "After-hours enquiries wait until the next working day",
+    "Urgent cases found only when someone reads the message"
+  ],
+  "after": [
+    "Every channel lands in one workflow, already structured",
+    "Patients book open slots any time, from the chat they started",
+    "Pain or swelling is flagged to staff the moment it arrives"
+  ],
+  "safeguards": [
+    "The AI never gives clinical advice; anything clinical goes to staff",
+    "Urgent requests always reach a person before a slot is confirmed",
+    "Every step is logged, so reception can see what happened to each request"
+  ]
+}

@@ -6,7 +6,7 @@ import { CAL_URL } from "../config";
 export const SITE_URL = "https://hussnainahmad.com";
 
 export const BUSINESS = {
-  name: "Task GrowthX",
+  name: "Hussnain Ahmad",
   founder: "Hussnain Ahmad",
   jobTitle: "AI automation engineer",
   description:
@@ -19,7 +19,7 @@ export const BUSINESS = {
   phone: "+923277818977",
   // Business address. Leave fields "" to hide. country = 2-letter code, e.g. "PK".
   address: { street: "", city: "Lahore", region: "Punjab", postalCode: "", country: "PK" },
-  areaServed: "Worldwide",
+  areaServed: "", // e.g. "Pakistan" or "Worldwide"; leave empty until you decide
   // Full URLs of your public profiles (LinkedIn, Instagram, YouTube, GitHub, Upwork...)
   sameAs: [
     "https://www.linkedin.com/in/hussnaincode/",
@@ -56,11 +56,11 @@ export const SERVICES = [
 export const FAQS = [
   {
     q: "Does it work with our practice management software?",
-    a: "Usually, yes. Many systems have an API or can sync through a calendar. If yours can't connect directly, we'll explain the options on the first call and you decide.",
+    a: "Usually, yes. Many systems have an API or can sync through a calendar. If yours can't connect directly, I'll explain the options on the first call and you decide.",
   },
   {
     q: "Is patient data kept safe?",
-    a: "Patient data stays in the systems you already use, and each workflow only gets access to what it needs. We work within your privacy and data protection rules, and go through this in detail before any build.",
+    a: "Patient data stays in the systems you already use, and each workflow only gets access to what it needs. I work within your privacy and data protection rules, and go through this in detail before any build.",
   },
   {
     q: "Will the AI give patients medical advice?",
@@ -72,7 +72,7 @@ export const FAQS = [
   },
   {
     q: "How is a project priced?",
-    a: "After the discovery call we send a fixed scope and price for the first workflow. Ongoing support is a separate monthly plan, only if you want it.",
+    a: "After the discovery call I send a fixed scope and price for the first workflow. Ongoing support is a separate monthly plan, only if you want it.",
   },
 ];
 
@@ -82,7 +82,7 @@ export const PAGES = [
   { path: "/work/", title: "Selected work", summary: "All demonstration case studies: booking, reminders, recalls and reviews." },
   { path: "/blog/", title: "Blog", summary: "Practical guides on automating a dental clinic front desk with n8n." },
   { path: "/about/", title: "About", summary: "Who builds the workflows and how the work is done." },
-  { path: "/contact/", title: "Contact", summary: "How to reach us and book a discovery call." },
+  { path: "/contact/", title: "Contact", summary: "How to reach me and book a discovery call." },
   { path: "/privacy/", title: "Privacy policy", summary: "What data this site collects and how it is used." },
   { path: "/terms/", title: "Terms of service", summary: "Terms for using this site and working together." },
 ];

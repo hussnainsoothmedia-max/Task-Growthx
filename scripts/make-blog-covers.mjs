@@ -105,7 +105,7 @@ ${["Confirm appointments", "Collect booking requests", "Send new-patient forms",
     return `<rect x="360" y="${y - 30}" width="500" height="50" rx="12" fill="${i % 2 ? C.white : C.canvas}"/>${tick(392, y - 5, 14)}${t(422, y + 1, label, 19, C.ink, 500)}<rect x="770" y="${y - 19}" width="74" height="28" rx="14" fill="${C.accentSoft}"/>${t(807, y + 1, "auto", 14, C.ink, 600, "middle")}`;
   })
   .join("")}
-<g transform="translate(940 300)" filter="url(#sh)"><rect width="150" height="96" rx="20" fill="${C.ink}"/>${t(75, 46, "Hours", 16, C.soft, 500, "middle")}${t(75, 74, "back", 24, "#fff", 700, "middle")}</g>
+<g transform="translate(940 300)" filter="url(#sh)"><rect width="150" height="96" rx="20" fill="${C.ink}"/>${t(75, 46, "5 tasks", 16, C.soft, 500, "middle")}${t(75, 74, "automated", 22, "#fff", 700, "middle")}</g>
 `
   ),
 

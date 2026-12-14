@@ -21,7 +21,7 @@ interface Props {
 }
 
 const { cs, others } = Astro.props;
-const pageTitle = `${cs.title} · Case study · Task GrowthX`;
+const pageTitle = `${cs.title} · Case study · Hussnain Ahmad`;
 const url = `${SITE_URL}/work/${cs.slug}/`;
 const schema = [
   webPage(url, pageTitle, cs.lead),
@@ -34,7 +34,7 @@ const schema = [
 ];
 ---
 
-<Layout title={pageTitle} description={cs.lead} ogTitle={`${cs.title} · Task GrowthX`} ogType="article" schema={schema}>
+<Layout title={pageTitle} description={cs.lead} ogTitle={`${cs.title} · Hussnain Ahmad`} ogType="article" schema={schema}>
   <a class="skip" href="#main">Skip to content</a>
   <Header base="/" />
   <main id="main" class="csx">
@@ -59,7 +59,6 @@ const schema = [
             <div><dt>Clinic type</dt><dd>{cs.clinic}</dd></div>
             <div><dt>Channels</dt><dd>{cs.channels}</dd></div>
             <div><dt>Built on</dt><dd>n8n</dd></div>
-            <div><dt>Typical build time</dt><dd>{cs.buildTime}</dd></div>
             <div><dt>Workflow steps</dt><dd>{cs.steps.length}</dd></div>
           </dl>
         </aside>
@@ -166,7 +165,7 @@ const schema = [
             </ul>
           </div>
         </div>
-        <p class="demo-note">This is a demonstration project built to show our approach. It is not presented as a client result.</p>
+        <p class="demo-note">This is a demo project I built to show my approach. It is not a client result.</p>
       </div>
     </section>
 
@@ -176,7 +175,7 @@ const schema = [
         <div class="csx-cta">
           <div>
             <h2 class="display-md">Want this running in your clinic?</h2>
-            <p>In a free 30-minute call we map this workflow to your tools and show you a live build.</p>
+            <p>In a free 30-minute call I map this workflow to your tools and walk you through a live version.</p>
           </div>
           <div class="csx-cta-actions">
             <a class="csx-cta-btn" href={CAL_URL}>Book a discovery call <span class="arr" aria-hidden="true">&rarr;</span></a>

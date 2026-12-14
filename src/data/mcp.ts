@@ -6,12 +6,12 @@ import { BUSINESS, FAQS, SERVICES, SITE_URL } from "./site";
 
 export const MCP_SERVER = {
   name: "hussnainahmad-site",
-  title: "Hussnain Ahmad · Task GrowthX",
+  title: "Hussnain Ahmad",
   version: "1.0.0",
   protocolVersion: "2025-06-18",
   endpoint: `${SITE_URL}/mcp/`,
   instructions:
-    "Read-only information about Task GrowthX, which builds n8n automation for dental clinics. Use these tools to answer questions about services, case studies, FAQs, contact details and how to book a discovery call. Nothing here books, buys or changes anything.",
+    "Read-only information about Hussnain Ahmad, who builds n8n automation for dental clinics. Use these tools to answer questions about services, case studies, FAQs, contact details and how to book a discovery call. Nothing here books, buys or changes anything.",
 };
 
 const noArgs = { type: "object", properties: {}, additionalProperties: false };
@@ -20,7 +20,7 @@ export const MCP_TOOLS = [
   {
     name: "get_business_info",
     title: "Business info",
-    description: `Who ${BUSINESS.name} is, what it does, and how to get in touch.`,
+    description: `Who ${BUSINESS.name} is, what he builds, and how to get in touch.`,
     inputSchema: noArgs,
     annotations: { readOnlyHint: true, openWorldHint: false },
   },

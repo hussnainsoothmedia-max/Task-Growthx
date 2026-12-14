@@ -1,10 +1,73 @@
+---
+// Logo carousel of the tools I connect. Logos come from Simple Icons
+// (open-source brand icons, CC0). To add a tool, import its icon below
+// (find the name at simpleicons.org) and add it to `tools`.
+import {
+  siN8n,
+  siOpenai,
+  siClaude,
+  siWhatsapp,
+  siTwilio,
+  siGoogle,
+  siGooglecalendar,
+  siGmail,
+  siHubspot,
+  siAirtable,
+  siStripe,
+} from "simple-icons";
+import "../styles/logos.css";
+
+const tools = [
+  { name: "n8n", icon: siN8n },
+  { name: "OpenAI", icon: siOpenai },
+  { name: "Claude", icon: siClaude },
+  { name: "WhatsApp Business", icon: siWhatsapp },
+  { name: "Twilio SMS", icon: siTwilio },
+  { name: "Google Business Profile", icon: siGoogle },
+  { name: "Google Calendar", icon: siGooglecalendar },
+  { name: "Gmail", icon: siGmail },
+  { name: "HubSpot", icon: siHubspot },
+  { name: "Airtable", icon: siAirtable },
+  { name: "Stripe", icon: siStripe },
+  { name: "Your practice software", icon: null },
+];
+
+// Split into two rows that scroll in opposite directions
+const rowA = tools.filter((_, i) => i % 2 === 0);
+const rowB = tools.filter((_, i) => i % 2 === 1);
+---
+
 <section class="trust" aria-labelledby="trust-h">
   <div class="wrap">
     <div class="trust-inner">
-      <p id="trust-h">The tools we connect for clinics. Your practice probably uses a few of them already.</p>
-      <ul class="tools">
-        <li>n8n</li><li>OpenAI</li><li>Anthropic Claude</li><li>WhatsApp Business</li><li>Twilio SMS</li><li>Google Business Profile</li><li>Google Calendar</li><li>Gmail</li><li>HubSpot</li><li>Airtable</li><li>Stripe</li><li class="more">Your practice management software</li>
-      </ul>
+      <p id="trust-h">Tools I connect for clinics. Your practice probably uses some of them already.</p>
+
+      <div class="logo-marquee" role="region" aria-label="Tools I connect">
+        {/* Accessible list for screen readers; the moving rows are decorative copies */}
+        <ul class="visually-hidden">{tools.map((t) => <li>{t.name}</li>)}</ul>
+
+        {[rowA, rowB].map((row, r) => (
+          <div class={`logo-row ${r === 1 ? "logo-row--reverse" : ""}`} aria-hidden="true">
+            <div class="logo-track">
+              {[0, 1].map(() => (
+                <ul class="logo-set">
+                  {row.map((t) => (
+                    <li class="logo-item">
+                      {t.icon ? (
+                        <svg viewBox="0 0 24 24" style={`--brand:#${t.icon.hex}`}><path d={t.icon.path} /></svg>
+                      ) : (
+                        <svg viewBox="0 0 24 24" class="logo-generic"><path d="M4.5 7.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-10ZM4.5 10h15M8.5 3.5v4M15.5 3.5v4" /></svg>
+                      )}
+                      <span>{t.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
       <p class="industries"><b>Built for</b><span>Solo practices</span><span>Group dental clinics</span><span>Orthodontists</span><span>Cosmetic dentistry</span><span>Pediatric dentists</span><span>Multi-location clinics</span></p>
     </div>
   </div>

@@ -1,0 +1,247 @@
+/* =================== 3D buttons ===================
+   Every button is solid (no outline or "ghost" buttons) and sits on a
+   coloured ledge: it lifts a little on hover and presses down on click.
+   Selectors start with :root so they win over older button styles.
+
+   Three looks:
+   - dark:   main actions                       (.btn--primary)
+   - teal:   secondary actions, CTAs on dark    (.btn--secondary, *-cta-btn)
+   - soft:   small buttons inside cards/text    (former text links)
+*/
+
+:root {
+  --b3d-ledge: 4px;
+  --b3d-dark-top: #1f3a37;
+  --b3d-dark: var(--ink, #102321);
+  --b3d-dark-ledge: #000b0b;
+  --b3d-teal-top: #14c2b4;
+  --b3d-teal: var(--accent-ai, #00a99d);
+  --b3d-teal-ledge: #00756d;
+  --b3d-soft: #dff3ef;
+  --b3d-soft-top: #ecf9f6;
+  --b3d-soft-ledge: #9fd3cb;
+  --b3d-wa-top: #3ee07d;
+  --b3d-wa: #25d366;
+  --b3d-wa-ledge: #128c4b;
+}
+
+/* ---- shared shape ---- */
+:root .btn,
+:root .ct-card-btn,
+:root .csx-cta-btn,
+:root .ab-cta-btn,
+:root .bp-cta-btn,
+:root .wa-btn,
+:root .case-link,
+:root .ab-link,
+:root .csx-link,
+:root .post-more,
+:root .csx-cta-link,
+:root .ab-cta-link,
+:root .bp-related-head a,
+:root .bp-authorbox .links a,
+:root .problem-close a,
+:root .svc summary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transform: translateY(0);
+  box-shadow:
+    0 var(--b3d-ledge) 0 var(--ledge),
+    0 10px 18px -10px rgba(0, 30, 30, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* hover: lift */
+:root .btn:hover,
+:root .ct-card-btn:hover,
+:root .csx-cta-btn:hover,
+:root .ab-cta-btn:hover,
+:root .bp-cta-btn:hover,
+:root .wa-btn:hover,
+:root .case-link:hover,
+:root .ab-link:hover,
+:root .csx-link:hover,
+:root .csx-cta-link:hover,
+:root .ab-cta-link:hover,
+:root .bp-related-head a:hover,
+:root .bp-authorbox .links a:hover,
+:root .problem-close a:hover,
+:root .svc summary:hover,
+:root .post-card:hover .post-more,
+:root .ab-work-card:hover .ab-link,
+:root .csx-more-card:hover .csx-link {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow:
+    0 calc(var(--b3d-ledge) + 2px) 0 var(--ledge),
+    0 14px 22px -10px rgba(0, 30, 30, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* click: press down onto the ledge */
+:root .btn:active,
+:root .ct-card-btn:active,
+:root .csx-cta-btn:active,
+:root .ab-cta-btn:active,
+:root .bp-cta-btn:active,
+:root .wa-btn:active,
+:root .case-link:active,
+:root .ab-link:active,
+:root .csx-link:active,
+:root .csx-cta-link:active,
+:root .ab-cta-link:active,
+:root .bp-related-head a:active,
+:root .bp-authorbox .links a:active,
+:root .problem-close a:active,
+:root .svc summary:active {
+  transform: translateY(var(--b3d-ledge));
+  opacity: 1;
+  box-shadow:
+    0 0 0 var(--ledge),
+    0 4px 8px -6px rgba(0, 30, 30, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* keyboard focus */
+:root .btn:focus-visible,
+:root .case-link:focus-visible,
+:root .ab-link:focus-visible,
+:root .csx-link:focus-visible,
+:root .wa-btn:focus-visible,
+:root .svc summary:focus-visible {
+  outline: 2px solid var(--b3d-teal);
+  outline-offset: 3px;
+}
+
+/* ---- sizes ---- */
+:root .btn,
+:root .ct-card-btn,
+:root .csx-cta-btn,
+:root .ab-cta-btn,
+:root .bp-cta-btn {
+  min-height: 48px;
+  padding: 12px 22px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+:root .case-link,
+:root .ab-link,
+:root .csx-link,
+:root .post-more,
+:root .csx-cta-link,
+:root .ab-cta-link,
+:root .bp-related-head a,
+:root .bp-authorbox .links a,
+:root .problem-close a,
+:root .svc summary,
+:root .wa-btn {
+  --b3d-ledge: 3px;
+  min-height: 38px;
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 1.2;
+  width: auto;
+  justify-self: start;
+  align-self: start;
+  margin-top: 0;
+  border-top: 0;
+  white-space: nowrap;
+}
+
+/* ---- colours ---- */
+/* dark */
+:root .btn--primary {
+  --ledge: var(--b3d-dark-ledge);
+  background: linear-gradient(180deg, var(--b3d-dark-top), var(--b3d-dark));
+  color: #ffffff;
+}
+/* teal */
+:root .btn--secondary,
+:root .ct-card-btn,
+:root .csx-cta-btn,
+:root .ab-cta-btn,
+:root .bp-cta-btn,
+:root .band-dark .btn--primary {
+  --ledge: var(--b3d-teal-ledge);
+  background: linear-gradient(180deg, var(--b3d-teal-top), var(--b3d-teal));
+  color: #ffffff;
+}
+/* soft (light teal), for small buttons inside cards and text */
+:root .btn--tertiary,
+:root .case-link,
+:root .ab-link,
+:root .csx-link,
+:root .post-more,
+:root .csx-cta-link,
+:root .ab-cta-link,
+:root .bp-related-head a,
+:root .bp-authorbox .links a,
+:root .problem-close a,
+:root .svc summary {
+  --ledge: var(--b3d-soft-ledge);
+  background: linear-gradient(180deg, var(--b3d-soft-top), var(--b3d-soft));
+  color: var(--ink, #102321);
+}
+/* WhatsApp green */
+:root .wa-btn {
+  --ledge: var(--b3d-wa-ledge);
+  background: linear-gradient(180deg, var(--b3d-wa-top), var(--b3d-wa));
+  color: #ffffff !important;
+}
+
+/* arrows nudge on hover */
+:root .btn .arr,
+:root .case-link .arr,
+:root .ab-link .arr,
+:root .csx-link .arr,
+:root .post-more .arr {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+/* Learn more toggle: keep its plus icon, drop the old outline box */
+:root .svc summary .plus {
+  border-color: rgba(16, 35, 33, 0.25);
+}
+
+/* Old link-specific layout that no longer applies */
+:root .case-link {
+  margin-top: var(--space-xs);
+}
+:root .post-more {
+  margin-top: var(--space-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .btn,
+  :root .ct-card-btn,
+  :root .csx-cta-btn,
+  :root .ab-cta-btn,
+  :root .bp-cta-btn,
+  :root .wa-btn,
+  :root .case-link,
+  :root .ab-link,
+  :root .csx-link,
+  :root .post-more,
+  :root .csx-cta-link,
+  :root .ab-cta-link,
+  :root .bp-related-head a,
+  :root .bp-authorbox .links a,
+  :root .problem-close a,
+  :root .svc summary {
+    transition: none;
+  }
+}

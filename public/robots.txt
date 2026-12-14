@@ -5,5 +5,7 @@
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+Disallow: /admin/
+Disallow: /oauth/
 
 Sitemap: https://hussnainahmad.com/sitemap.xml

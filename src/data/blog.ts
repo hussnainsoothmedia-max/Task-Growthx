@@ -13,4 +13,4 @@ export const formatDate = (d: Date) =>
 export const readingTime = (body = "") => Math.max(1, Math.round(body.split(/\s+/).length / 220));
 
 // Bump when cover images change, so browsers and the CDN fetch the new files
-export const IMG_VERSION = 2;
+export const IMG_VERSION = 3;

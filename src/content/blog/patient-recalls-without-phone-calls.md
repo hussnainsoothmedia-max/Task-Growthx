@@ -35,12 +35,12 @@ The most important part: the patient should be able to book without calling. A l
 
 ## Follow up once, then stop
 
-If there's no reply after a week, send one gentle follow-up. After that, stop. Patients who still haven't answered can go on a short list for a personal call, or simply wait for the next recall cycle. Nobody should feel chased.
+If there's no reply after a week, send one gentle follow-up. After that, stop. Patients who still haven't answered can go on a short list for a personal call, or wait for the next recall cycle.
 
 ## Respect choices
 
-Use each patient's preferred channel, honour opt-outs immediately, and keep clinical details out of the message. The goal is a helpful nudge, not marketing.
+Use each patient's preferred channel, honour opt-outs immediately, and keep clinical details out of the message.
 
 ---
 
-We walk through a full version of this in the [recalls and reviews case study](/work/recalls-and-reviews/).
+There is a full version of this in the [recalls and reviews case study](/work/recalls-and-reviews/).

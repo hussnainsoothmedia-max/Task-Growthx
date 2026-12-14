@@ -53,4 +53,4 @@ Use the channel each patient prefers, honour opt-outs straight away, and never p
 
 ---
 
-We build this as an n8n workflow connected to your practice software, so it runs on your own accounts. You can see the full flow in our [reminders case study](/work/reminders-refill-slots/), or [book a discovery call](/contact/) to map it to your clinic.
+I build this as an n8n workflow connected to your practice software, so it runs on your own accounts. You can see the full flow in the [reminders case study](/work/reminders-refill-slots/), or [book a discovery call](/contact/) to map it to your clinic.

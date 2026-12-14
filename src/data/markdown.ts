@@ -15,9 +15,9 @@ const contactLines = () =>
 export function llmsTxt(posts: { id: string; title: string; description: string }[] = []): string {
   return `# ${BUSINESS.name}
 
-> ${BUSINESS.description} Run by ${BUSINESS.founder}.
+> ${BUSINESS.description}
 
-We build n8n workflows that take repetitive admin off a dental clinic's front desk. Anything clinical or payment-related always goes to clinic staff.
+Hussnain builds n8n workflows that take repetitive admin off a dental clinic's front desk. Anything clinical or payment-related always goes to clinic staff.
 
 ## Pages
 
@@ -41,10 +41,10 @@ ${contactLines()}
 export function homeMarkdown(): string {
   return `# ${BUSINESS.name}: AI automation for dental clinics
 
-AI systems that keep dental chairs full. We automate patient booking, reminders, recalls and follow-ups, so your front desk can focus on the patients in the room.
+AI systems that keep dental chairs full. I automate patient booking, reminders, recalls and follow-ups, so your front desk can focus on the patients in the room.
 
 - Built on n8n and open APIs. Your clinic owns the workflows.
-- Works with your practice software: we connect your schedule, phones and messages instead of replacing them.
+- Works with your practice software: I connect your schedule, phones and messages, and you keep the software you already use.
 - Your team stays in control: anything clinical or payment-related goes to a person.
 - Tested before patients see it, with error handling and alerts in every build.
 

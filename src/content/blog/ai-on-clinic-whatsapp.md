@@ -7,7 +7,7 @@ imageAlt: "A clinic WhatsApp chat where the AI answers opening hours, and a mess
 tags: ["AI", "WhatsApp", "Safety"]
 ---
 
-Patients message clinics at all hours, and many of those messages are the same few questions. An AI assistant can answer them instantly. But a dental clinic is not an online shop, and some messages need a person. The trick is drawing a clear line.
+Patients message clinics at all hours, and many of those messages are the same few questions. An AI assistant can answer those instantly. Some messages still need a person, so it helps to decide in advance which ones.
 
 ## What AI handles well
 
@@ -46,4 +46,4 @@ Begin with booking and the most common questions only. Read the conversations fo
 
 ---
 
-Read more about how we keep AI in its lane in the [enquiry-to-booking case study](/work/enquiry-to-booking/), or [ask us directly](/contact/).
+The [enquiry-to-booking case study](/work/enquiry-to-booking/) shows how I set these limits in a real workflow. Questions? [Get in touch](/contact/).

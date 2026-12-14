@@ -42,7 +42,6 @@ const net = (u: string) => NETWORKS[new URL(u).hostname.replace(/^www\./, "").sp
         <ul class="ct-points">
           <li>30-minute video call</li>
           <li>English or Urdu</li>
-          <li>Clinics worldwide</li>
         </ul>
       </div>
 
@@ -98,7 +97,6 @@ const net = (u: string) => NETWORKS[new URL(u).hostname.replace(/^www\./, "").sp
             <span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.4-6.5-11a6.5 6.5 0 0 1 13 0c0 5.6-6.5 11-6.5 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></span>
             <span class="ct-label">Location</span>
             <span class="ct-value">{location}</span>
-            <span class="ct-sub">Remote, for clinics anywhere</span>
           </div>
         )}
       </div>
@@ -110,8 +108,8 @@ const net = (u: string) => NETWORKS[new URL(u).hostname.replace(/^www\./, "").sp
     <section class="section ct-social" aria-labelledby="soc-h" style="padding-top:0">
       <div class="wrap">
         <div class="ct-social-head">
-          <h2 class="card-title" id="soc-h">Follow the work</h2>
-          <p class="muted">Behind-the-scenes builds, n8n tips and clinic automation ideas.</p>
+          <h2 class="card-title" id="soc-h">Find me online</h2>
+          <p class="muted">LinkedIn, Instagram and YouTube.</p>
         </div>
         <div class="ct-social-grid">
           {BUSINESS.sameAs.map((u) => {

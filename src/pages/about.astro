@@ -40,7 +40,7 @@ const tools = ["n8n", "OpenAI", "WhatsApp Business API", "Twilio SMS", "Google C
 ---
 
 <PageLayout
-  title="About Hussnain Ahmad"
+  title="About"
   heading="About"
   eyebrow="About"
   path="/about/"
@@ -54,7 +54,7 @@ const tools = ["n8n", "OpenAI", "WhatsApp Business API", "Twilio SMS", "Google C
       <div class="ab-hero-copy">
         <span class="eyebrow">About me</span>
         <h1 class="display-xl" id="ab-h">Hi, I'm Hussnain Ahmad.</h1>
-        <p class="body-lg muted">I build AI automation for dental clinics that want a calmer front desk and a fuller schedule. Booking, reminders, recalls and follow-ups, running quietly in the background so your team can focus on the patients in the room.</p>
+        <p class="body-lg muted">I build AI automation for dental clinics that want a calmer front desk and a fuller schedule. Booking, reminders, recalls and follow-ups run in the background so your team can focus on the patients in the room.</p>
         <div class="cta-row">
           <a class="btn btn--primary" href={BUSINESS.bookingUrl}>Book a discovery call <span class="arr" aria-hidden="true">&rarr;</span></a>
           {WHATSAPP_URL && <a class="btn btn--secondary" href={WHATSAPP_URL} target="_blank" rel="noopener">Message on WhatsApp</a>}
@@ -86,11 +86,11 @@ const tools = ["n8n", "OpenAI", "WhatsApp Business API", "Twilio SMS", "Google C
     <div class="wrap ab-story-grid">
       <div>
         <span class="eyebrow">My story</span>
-        <h2 class="display-md" id="story-h">Why I focus on dental clinics</h2>
+        <h2 class="display-md" id="story-h">What I work on</h2>
       </div>
       <div class="ab-story-text">
-        <p class="body-lg">Every clinic I talk to has the same quiet problem: the front desk spends its day on admin. Answering booking requests, confirming appointments, chasing recalls, asking for reviews. Important work, but the same steps over and over.</p>
-        <p>That's exactly the kind of work automation does well. I build n8n workflows that take those steps off your team's plate, connected to the tools you already use. I'd rather build one workflow your team trusts for years than ten experiments that need babysitting. And if a simple fix beats an AI model, I'll tell you.</p>
+        <p class="body-lg">A dental front desk spends a lot of its day on admin: answering booking requests, confirming appointments, chasing recalls and asking for reviews. The steps are the same every time, which makes them a good fit for automation.</p>
+        <p>I build n8n workflows that take those steps off your team's plate, connected to the tools you already use. I'd rather build one workflow your team trusts for years than ten experiments that need babysitting. And if a simple fix beats an AI model, I'll tell you.</p>
       </div>
     </div>
   </section>
@@ -100,7 +100,7 @@ const tools = ["n8n", "OpenAI", "WhatsApp Business API", "Twilio SMS", "Google C
     <div class="wrap">
       <div class="ab-head">
         <span class="eyebrow">How I work</span>
-        <h2 class="display-md" id="pr-h">Four things I never compromise on</h2>
+        <h2 class="display-md" id="pr-h">What you can expect</h2>
       </div>
       <div class="ab-principle-grid">
         {principles.map((p) => (
@@ -154,7 +154,7 @@ const tools = ["n8n", "OpenAI", "WhatsApp Business API", "Twilio SMS", "Google C
       <aside class="ab-tools" aria-labelledby="tl-h">
         <h3 id="tl-h">Tools I work with</h3>
         <ul>{tools.map((t) => <li class="chip">{t}</li>)}</ul>
-        <p class="muted">Everything runs on open, well-documented tools, so your clinic is never locked in.</p>
+        <p class="muted">These are widely used tools with public documentation, so another developer can pick up the work later if you need one.</p>
       </aside>
     </div>
   </section>
@@ -190,7 +190,7 @@ const tools = ["n8n", "OpenAI", "WhatsApp Business API", "Twilio SMS", "Google C
       <div class="ab-cta">
         <div>
           <h2 class="display-md">Let's find your first workflow.</h2>
-          <p>A free 30-minute call. We map one task worth automating at your clinic, and you leave with a clear next step.</p>
+          <p>A free 30-minute call where we pick one task at your clinic worth automating. You leave with a clear next step.</p>
         </div>
         <div class="ab-cta-actions">
           <a class="ab-cta-btn" href={BUSINESS.bookingUrl}>Book a discovery call <span class="arr" aria-hidden="true">&rarr;</span></a>

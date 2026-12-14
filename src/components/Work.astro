@@ -8,9 +8,9 @@ import "../styles/work.css";
     <div class="section-head">
       <div class="stack">
         <span class="eyebrow">Selected work</span>
-        <h2 class="display-lg" id="work-h">Systems we've built. Processes we've improved.</h2>
+        <h2 class="display-lg" id="work-h">Example builds for common clinic problems.</h2>
       </div>
-      <p class="body-lg muted">Example builds that show how we approach common clinic problems. Each one is a demonstration project, not a client case study.</p>
+      <p class="body-lg muted">Each one is a demo project I built to show how I would solve a problem most clinics have. None of them are client results.</p>
     </div>
 
     <div class="work-grid">
@@ -28,10 +28,6 @@ import "../styles/work.css";
               <span class="badge badge--neutral">{cs.clinic}</span>
             </div>
             <h3>{cs.title}</h3>
-            <dl>
-              <div><dt>Challenge</dt><dd>{cs.challenge}</dd></div>
-              <div><dt>Automation solution</dt><dd>{cs.solution}</dd></div>
-            </dl>
             <a class="case-link" href={`/work/${cs.slug}/`}>
               View case study <span class="visually-hidden">: {cs.title}</span>
               <span class="arr" aria-hidden="true">&rarr;</span>
@@ -51,7 +47,7 @@ import "../styles/work.css";
         );
       })}
     </div>
-    <p class="demo-note">These are demonstration projects built to show our approach for dental clinics. They are not presented as client results. Ask us on a call and we will walk you through a live build.</p>
+    <p class="demo-note">On a discovery call I can walk you through a live version of any of these.</p>
     <div class="work-more">
       <a class="btn btn--secondary" href="/work/">View all work <span class="arr" aria-hidden="true">&rarr;</span></a>
     </div>
