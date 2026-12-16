@@ -1,0 +1,11 @@
+{
+  "order": 3,
+  "name": "eGATEPASS",
+  "url": "https://egatepass.net",
+  "industry": "Gate pass software (SaaS)",
+  "summary": "Product website for a role-based gate pass system that tracks material entering, leaving and returning to a facility, with live dashboards and multi-role approvals.",
+  "role": "Website design and development",
+  "stack": ["WordPress", "Elementor"],
+  "image": "/images/websites/egatepass.webp",
+  "imageAlt": "eGATEPASS homepage: headline 'End-to-end control of material movement across your facility' above dashboard screens on laptop, tablet and phone."
+}

@@ -134,3 +134,34 @@ collections:
         label_singular: "safeguard"
         widget: list
         field: { name: safeguard, label: "Safeguard", widget: string }
+
+  - name: websites
+    label: Website projects
+    label_singular: Website project
+    description: "Live websites shown under 'Website projects' on /work/. Each card links to the live site."
+    folder: src/content/websites
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: name
+    summary: "{{order}}. {{name}}  ({{industry}})"
+    sortable_fields: [order, name]
+    # Screenshots go into public/images/websites/
+    media_folder: /public/images/websites
+    public_folder: /images/websites
+    fields:
+      - { name: name, label: "Site name", widget: string }
+      - { name: order, label: "Order", widget: number, value_type: int, default: 10, min: 1, hint: "Lower numbers come first." }
+      - { name: url, label: "Live URL", widget: string, hint: "Full address, e.g. https://example.com" }
+      - { name: industry, label: "Industry / type", widget: string, hint: "Short, e.g. HR software (SaaS)" }
+      - { name: summary, label: "Summary", widget: text, hint: "One or two sentences on what the site is and who it is for." }
+      - { name: role, label: "My role", widget: string, default: "Website design and development" }
+      - name: stack
+        label: "Built with"
+        label_singular: "tool"
+        widget: list
+        field: { name: tool, label: "Tool", widget: string }
+      - { name: image, label: "Screenshot", widget: image, choose_url: false, hint: "Homepage screenshot, 1200 x 750 px (WebP or JPG)." }
+      - { name: imageAlt, label: "Screenshot description", widget: string, hint: "Describe the screenshot in one line, for screen readers and Google." }
