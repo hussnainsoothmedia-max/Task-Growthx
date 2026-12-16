@@ -1,28 +1,21 @@
-/* =================== 3D buttons ===================
-   Every button is solid (no outline or "ghost" buttons) and sits on a
-   coloured ledge: it lifts a little on hover and presses down on click.
+/* =================== Buttons ===================
+   Every button is solid (no outline or "ghost" buttons), flat (no 3D ledge)
+   and filled with a soft gradient that shifts a little on hover.
    Selectors start with :root so they win over older button styles.
 
-   Three looks:
+   Four looks:
    - dark:   main actions                       (.btn--primary)
    - teal:   secondary actions, CTAs on dark    (.btn--secondary, *-cta-btn)
    - soft:   small buttons inside cards/text    (former text links)
+   - green:  WhatsApp                           (.wa-btn)
 */
 
 :root {
-  --b3d-ledge: 4px;
-  --b3d-dark-top: #1f3a37;
-  --b3d-dark: var(--ink, #102321);
-  --b3d-dark-ledge: #000b0b;
-  --b3d-teal-top: #14c2b4;
-  --b3d-teal: var(--accent-ai, #00a99d);
-  --b3d-teal-ledge: #00756d;
-  --b3d-soft: #dff3ef;
-  --b3d-soft-top: #ecf9f6;
-  --b3d-soft-ledge: #9fd3cb;
-  --b3d-wa-top: #3ee07d;
-  --b3d-wa: #25d366;
-  --b3d-wa-ledge: #128c4b;
+  --btn-dark: linear-gradient(120deg, #102321 0%, #0d4a45 55%, #00796f 100%);
+  --btn-teal: linear-gradient(120deg, #00a99d 0%, #008f85 55%, #00675f 100%);
+  --btn-soft: linear-gradient(120deg, #f1fbf9 0%, #def4ef 55%, #c9ece5 100%);
+  --btn-wa: linear-gradient(120deg, #25d366 0%, #1db558 55%, #128c4b 100%);
+  --btn-focus: #00a99d;
 }
 
 /* ---- shared shape ---- */
@@ -52,19 +45,16 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transform: translateY(0);
-  box-shadow:
-    0 var(--b3d-ledge) 0 var(--ledge),
-    0 10px 18px -10px rgba(0, 30, 30, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  background-size: 150% 100%;
+  background-position: 0% 50%;
+  box-shadow: 0 6px 16px -10px rgba(0, 40, 36, 0.55);
   transition:
-    transform 0.12s ease,
-    box-shadow 0.12s ease,
-    filter 0.2s ease;
+    background-position 0.4s ease,
+    box-shadow 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* hover: lift */
+/* hover: the gradient slides */
 :root .btn:hover,
 :root .ct-card-btn:hover,
 :root .csx-cta-btn:hover,
@@ -83,15 +73,11 @@
 :root .post-card:hover .post-more,
 :root .ab-work-card:hover .ab-link,
 :root .csx-more-card:hover .csx-link {
-  transform: translateY(-2px);
-  filter: brightness(1.04);
-  box-shadow:
-    0 calc(var(--b3d-ledge) + 2px) 0 var(--ledge),
-    0 14px 22px -10px rgba(0, 30, 30, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  background-position: 100% 50%;
+  box-shadow: 0 10px 22px -12px rgba(0, 40, 36, 0.6);
 }
 
-/* click: press down onto the ledge */
+/* click */
 :root .btn:active,
 :root .ct-card-btn:active,
 :root .csx-cta-btn:active,
@@ -107,12 +93,8 @@
 :root .bp-authorbox .links a:active,
 :root .problem-close a:active,
 :root .svc summary:active {
-  transform: translateY(var(--b3d-ledge));
   opacity: 1;
-  box-shadow:
-    0 0 0 var(--ledge),
-    0 4px 8px -6px rgba(0, 30, 30, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow: 0 3px 8px -6px rgba(0, 40, 36, 0.55);
 }
 
 /* keyboard focus */
@@ -122,7 +104,7 @@
 :root .csx-link:focus-visible,
 :root .wa-btn:focus-visible,
 :root .svc summary:focus-visible {
-  outline: 2px solid var(--b3d-teal);
+  outline: 2px solid var(--btn-focus);
   outline-offset: 3px;
 }
 
@@ -148,7 +130,6 @@
 :root .problem-close a,
 :root .svc summary,
 :root .wa-btn {
-  --b3d-ledge: 3px;
   min-height: 38px;
   padding: 8px 16px;
   font-size: 14px;
@@ -164,8 +145,7 @@
 /* ---- colours ---- */
 /* dark */
 :root .btn--primary {
-  --ledge: var(--b3d-dark-ledge);
-  background: linear-gradient(180deg, var(--b3d-dark-top), var(--b3d-dark));
+  background-image: var(--btn-dark);
   color: #ffffff;
 }
 /* teal */
@@ -175,8 +155,7 @@
 :root .ab-cta-btn,
 :root .bp-cta-btn,
 :root .band-dark .btn--primary {
-  --ledge: var(--b3d-teal-ledge);
-  background: linear-gradient(180deg, var(--b3d-teal-top), var(--b3d-teal));
+  background-image: var(--btn-teal);
   color: #ffffff;
 }
 /* soft (light teal), for small buttons inside cards and text */
@@ -191,14 +170,13 @@
 :root .bp-authorbox .links a,
 :root .problem-close a,
 :root .svc summary {
-  --ledge: var(--b3d-soft-ledge);
-  background: linear-gradient(180deg, var(--b3d-soft-top), var(--b3d-soft));
+  background-image: var(--btn-soft);
+  box-shadow: inset 0 0 0 1px rgba(0, 121, 111, 0.14);
   color: var(--ink, #102321);
 }
 /* WhatsApp green */
 :root .wa-btn {
-  --ledge: var(--b3d-wa-ledge);
-  background: linear-gradient(180deg, var(--b3d-wa-top), var(--b3d-wa));
+  background-image: var(--btn-wa);
   color: #ffffff !important;
 }
 
@@ -243,5 +221,13 @@
   :root .problem-close a,
   :root .svc summary {
     transition: none;
+  }
+}
+
+/* Header: the "Book a discovery call" button lives in the burger menu below
+   960px (the base rule in global.css loses to the :root .btn display above). */
+@media (max-width: 960px) {
+  :root .nav-actions .btn {
+    display: none;
   }
 }
