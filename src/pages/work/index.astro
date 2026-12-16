@@ -28,6 +28,12 @@ const siteList = {
     name: w.name,
   })),
 };
+
+// The first item of each list is shown as a wide "featured" card. The rest
+// fill a two-column grid; an odd one out at the end spans both columns.
+const toolCount = new Set(caseStudies.flatMap((c) => c.tools)).size;
+const description =
+  "Dental clinic automations built on n8n, and live websites I designed and built. Each automation shows the problem, the workflow and how it runs.";
 ---
 
 <PageLayout
@@ -36,59 +42,104 @@ const siteList = {
   eyebrow="Our work"
   path="/work/"
   type="CollectionPage"
-  description="Demo workflows I built for common dental clinic problems: booking, reminders, recalls and reviews. Each one shows the problem, the n8n workflow and how it runs."
+  description={description}
   extraSchema={websites.length ? [itemList, siteList] : [itemList]}
+  showHero={false}
 >
-  <section class="section" style="padding-top:0">
+  <section class="cs-hero work-hero" aria-labelledby="page-h">
     <div class="wrap">
-      <ul class="post-grid work-list">
+      <span class="eyebrow">Our work</span>
+      <h1 class="display-lg" id="page-h">Selected work</h1>
+      <p class="body-lg muted cs-lead">{description}</p>
+      <nav class="work-jump" aria-label="Sections on this page">
+        <a href="#automations">
+          <strong>{caseStudies.length}</strong>
+          <span>Clinic automations</span>
+        </a>
+        {websites.length > 0 && (
+          <a href="#websites">
+            <strong>{websites.length}</strong>
+            <span>Live websites</span>
+          </a>
+        )}
+        <div>
+          <strong>{toolCount}</strong>
+          <span>Tools connected</span>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section work-sec" id="automations" aria-labelledby="auto-title">
+    <div class="wrap">
+      <div class="work-head">
+        <div>
+          <span class="eyebrow">AI automation · n8n</span>
+          <h2 id="auto-title" class="display-md">Clinic automations</h2>
+        </div>
+        <p class="muted">Demo builds for the front-desk jobs dental clinics lose the most time on. They show my approach; they are not client results.</p>
+      </div>
+      <ul class="work-grid">
         {caseStudies.map((c, i) => (
-          <li>
-            <a class="post-card" href={`/work/${c.slug}/`}>
-              <img class="post-cover" src={c.image} alt="" width="1200" height="560" loading={i < 2 ? "eager" : "lazy"} decoding="async" />
-              <div class="project-meta">
-                <span class="badge badge--line">Demo build</span>
-                <span class="badge badge--neutral">{c.clinic}</span>
+          <li class:list={[{ "is-featured": i === 0 }]}>
+            <a class="work-card" href={`/work/${c.slug}/`}>
+              <div class="work-media work-media--flow">
+                <img src={c.image} alt="" width="1200" height="560" loading={i < 2 ? "eager" : "lazy"} decoding="async" />
               </div>
-              <h2>{c.title}</h2>
-              <p>{c.lead}</p>
-              <dl class="work-facts">
-                <div><dt>Channels</dt><dd>{c.channels}</dd></div>
-                <div><dt>Built on</dt><dd>n8n</dd></div>
-              </dl>
-              <span class="post-more">View case study <span class="arr" aria-hidden="true">&rarr;</span></span>
+              <div class="work-body">
+                <div class="project-meta">
+                  <span class="badge badge--line">Demo build</span>
+                  <span class="badge badge--neutral">{c.clinic}</span>
+                </div>
+                <h3>{c.title}</h3>
+                <p>{c.lead}</p>
+                <dl class="work-facts">
+                  <div><dt>Channels</dt><dd>{c.channels}</dd></div>
+                  <div><dt>Built on</dt><dd>n8n</dd></div>
+                </dl>
+                <span class="post-more">View case study <span class="arr" aria-hidden="true">&rarr;</span></span>
+              </div>
             </a>
           </li>
         ))}
       </ul>
-      <p class="demo-note">These are demo projects I built to show my approach. They are not client results.</p>
     </div>
   </section>
 
   {websites.length > 0 && (
-    <section class="section sites" aria-labelledby="sites-title">
+    <section class="section work-sec" id="websites" aria-labelledby="sites-title">
       <div class="wrap">
-        <div class="sites-head">
-          <span class="eyebrow">Web design &amp; development</span>
-          <h2 id="sites-title" class="display-md">Website projects</h2>
-          <p class="body-lg muted">Live websites I designed and built, from SaaS product sites to a lead-generation site and a personal portfolio.</p>
+        <div class="work-head">
+          <div>
+            <span class="eyebrow">Web design &amp; development</span>
+            <h2 id="sites-title" class="display-md">Website projects</h2>
+          </div>
+          <p class="muted">Live websites I designed and built, from SaaS product sites to a lead-generation site and a personal portfolio.</p>
         </div>
-        <ul class="post-grid site-list">
-          {websites.map((w) => (
-            <li>
-              <a class="post-card site-card" href={w.url} target="_blank" rel="noopener">
-                <img class="post-cover" src={w.image} alt={w.imageAlt} width="1200" height="750" loading="lazy" decoding="async" />
-                <div class="project-meta">
-                  <span class="badge badge--line">Live site</span>
-                  <span class="badge badge--neutral">{w.industry}</span>
+        <ul class="work-grid">
+          {websites.map((w, i) => (
+            <li class:list={[{ "is-featured": i === 0 }]}>
+              <a class="work-card" href={w.url} target="_blank" rel="noopener">
+                <div class="work-media work-media--site">
+                  <div class="browser-bar" aria-hidden="true">
+                    <span class="dots"><i></i><i></i><i></i></span>
+                    <span class="addr">{host(w.url)}</span>
+                  </div>
+                  <img src={w.image} alt={w.imageAlt} width="1200" height="750" loading="lazy" decoding="async" />
                 </div>
-                <h3>{w.name}</h3>
-                <p>{w.summary}</p>
-                <dl class="work-facts">
-                  <div><dt>My role</dt><dd>{w.role}</dd></div>
-                  <div><dt>Built with</dt><dd>{w.stack.join(", ")}</dd></div>
-                </dl>
-                <span class="post-more">Visit {host(w.url)} <span class="arr" aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></span>
+                <div class="work-body">
+                  <div class="project-meta">
+                    <span class="badge badge--line"><span class="live-dot" aria-hidden="true"></span>Live site</span>
+                    <span class="badge badge--neutral">{w.industry}</span>
+                  </div>
+                  <h3>{w.name}</h3>
+                  <p>{w.summary}</p>
+                  <dl class="work-facts">
+                    <div><dt>My role</dt><dd>{w.role}</dd></div>
+                    <div><dt>Built with</dt><dd>{w.stack.join(", ")}</dd></div>
+                  </dl>
+                  <span class="post-more">Visit {host(w.url)} <span class="arr" aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></span>
+                </div>
               </a>
             </li>
           ))}
@@ -101,9 +152,9 @@ const siteList = {
     <div class="wrap">
       <div class="cs-cta">
         <div>
-          <span class="eyebrow">Your clinic next</span>
-          <h2 class="display-md">Have a workflow in mind?</h2>
-          <p class="body-lg muted">In 30 minutes we map the first task worth automating at your clinic.</p>
+          <span class="eyebrow">Your project next</span>
+          <h2 class="display-md">Have a workflow or website in mind?</h2>
+          <p class="body-lg muted">In 30 minutes we map the first task worth automating, or the site your business needs.</p>
         </div>
         <a class="btn btn--primary" href={BUSINESS.bookingUrl}>Book a discovery call <span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
