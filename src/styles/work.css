@@ -22,3 +22,27 @@
   justify-content: center;
   margin-top: var(--space-xl);
 }
+
+/* Website projects (design + development work), below the case studies */
+.sites {
+  border-top: 1px solid var(--hairline);
+}
+.sites-head {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 640px;
+  margin-bottom: var(--space-xl);
+}
+.site-list .post-cover {
+  aspect-ratio: 1200 / 750;
+  object-position: top;
+}
+.site-card h3 {
+  font-size: clamp(22px, 2vw, 26px);
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+}
+.site-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}

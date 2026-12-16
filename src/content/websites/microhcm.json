@@ -1,0 +1,11 @@
+{
+  "order": 1,
+  "name": "MicroHCM",
+  "url": "https://microhcm.com",
+  "industry": "HR software (SaaS)",
+  "summary": "Product website for a human capital management platform with 30 connected modules for HR, attendance, leave and payroll, on web, mobile, kiosk and desktop.",
+  "role": "Website design and development",
+  "stack": ["WordPress", "Elementor"],
+  "image": "/images/websites/microhcm.webp",
+  "imageAlt": "MicroHCM homepage: dark blue hero reading 'Human capital management, built for every workforce' next to a ring of HR module icons."
+}

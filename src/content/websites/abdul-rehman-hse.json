@@ -1,0 +1,11 @@
+{
+  "order": 5,
+  "name": "Abdul Rehman, HSE Officer",
+  "url": "https://abdul-rehman-hse.netlify.app/",
+  "industry": "Personal portfolio",
+  "summary": "Portfolio and CV website for an HSE officer and safety supervisor, with experience, certifications and a direct line for recruiters.",
+  "role": "Website design and development",
+  "stack": ["Static site", "Netlify"],
+  "image": "/images/websites/abdul-rehman-hse.webp",
+  "imageAlt": "Abdul Rehman portfolio homepage: dark hero reading 'Safer worksites.' with a portrait and an HSE stats panel."
+}

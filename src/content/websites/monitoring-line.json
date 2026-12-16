@@ -1,0 +1,11 @@
+{
+  "order": 2,
+  "name": "Monitoring Line",
+  "url": "https://monitoringline.com",
+  "industry": "CCTV installation",
+  "summary": "Lead generation website for a CCTV installer serving housing societies and businesses, built around one action: booking a free site survey.",
+  "role": "Website design and development",
+  "stack": ["WordPress", "Elementor"],
+  "image": "/images/websites/monitoring-line.webp",
+  "imageAlt": "Monitoring Line homepage: hero reading 'CCTV installation planned around every gate, corridor and corner' with a Book a Free Site Survey button."
+}

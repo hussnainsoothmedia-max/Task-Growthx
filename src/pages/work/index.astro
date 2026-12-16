@@ -1,6 +1,7 @@
 ---
 import PageLayout from "../../layouts/PageLayout.astro";
 import { caseStudies } from "../../data/caseStudies";
+import { websites, host } from "../../data/websites";
 import { BUSINESS, SITE_URL } from "../../data/site";
 import "../../styles/work.css";
 
@@ -15,6 +16,18 @@ const itemList = {
     name: c.title,
   })),
 };
+
+const siteList = {
+  "@type": "ItemList",
+  "@id": `${SITE_URL}/work/#websites`,
+  name: "Website projects",
+  itemListElement: websites.map((w, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    url: w.url,
+    name: w.name,
+  })),
+};
 ---
 
 <PageLayout
@@ -24,7 +37,7 @@ const itemList = {
   path="/work/"
   type="CollectionPage"
   description="Demo workflows I built for common dental clinic problems: booking, reminders, recalls and reviews. Each one shows the problem, the n8n workflow and how it runs."
-  extraSchema={[itemList]}
+  extraSchema={websites.length ? [itemList, siteList] : [itemList]}
 >
   <section class="section" style="padding-top:0">
     <div class="wrap">
@@ -51,6 +64,38 @@ const itemList = {
       <p class="demo-note">These are demo projects I built to show my approach. They are not client results.</p>
     </div>
   </section>
+
+  {websites.length > 0 && (
+    <section class="section sites" aria-labelledby="sites-title">
+      <div class="wrap">
+        <div class="sites-head">
+          <span class="eyebrow">Web design &amp; development</span>
+          <h2 id="sites-title" class="display-md">Website projects</h2>
+          <p class="body-lg muted">Live websites I designed and built, from SaaS product sites to a lead-generation site and a personal portfolio.</p>
+        </div>
+        <ul class="post-grid site-list">
+          {websites.map((w) => (
+            <li>
+              <a class="post-card site-card" href={w.url} target="_blank" rel="noopener">
+                <img class="post-cover" src={w.image} alt={w.imageAlt} width="1200" height="750" loading="lazy" decoding="async" />
+                <div class="project-meta">
+                  <span class="badge badge--line">Live site</span>
+                  <span class="badge badge--neutral">{w.industry}</span>
+                </div>
+                <h3>{w.name}</h3>
+                <p>{w.summary}</p>
+                <dl class="work-facts">
+                  <div><dt>My role</dt><dd>{w.role}</dd></div>
+                  <div><dt>Built with</dt><dd>{w.stack.join(", ")}</dd></div>
+                </dl>
+                <span class="post-more">Visit {host(w.url)} <span class="arr" aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <section class="section" style="padding-top:0">
     <div class="wrap">

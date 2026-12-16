@@ -1,0 +1,11 @@
+{
+  "order": 4,
+  "name": "eVISITORS",
+  "url": "https://evisitors.net",
+  "industry": "Visitor management software (SaaS)",
+  "summary": "Product website for a visitor management system covering pre-registration, CNIC and QR check-in, face recognition, live tracking and audit logs.",
+  "role": "Website design and development",
+  "stack": ["WordPress", "Elementor"],
+  "image": "/images/websites/evisitors.webp",
+  "imageAlt": "eVISITORS homepage: headline 'Intelligent, secure, and fully automated visitor management' beside dashboard screens and a row of client logos."
+}

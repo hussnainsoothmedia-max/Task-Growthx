@@ -23,3 +23,4 @@ and notes to Cal.com so they arrive prefilled.
 - `src/components/`: one file per section (Header, Hero, Services, Contact, Footer, ...)
 - `src/styles/global.css`: all styles
 - `src/scripts/main.js`: nav, scroll and GSAP animations, contact form
+- `src/content/websites/`: one JSON file per live website on the "Website projects" section of /work/ (also editable at /admin)
