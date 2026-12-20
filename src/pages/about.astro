@@ -36,6 +36,24 @@ const steps = [
   { t: "Optimize", d: "Watch how it runs, adjust messages and timing, and add the next workflow when you're ready." },
 ];
 
+const ICON = {
+  pin: "M12 21s-6.5-5.4-6.5-11a6.5 6.5 0 0 1 13 0c0 5.6-6.5 11-6.5 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+  flow: "M4.5 6.5h5v5h-5v-5ZM14.5 12.5h5v5h-5v-5ZM9.5 9h3a2 2 0 0 1 2 2v1.5",
+  tooth: "M8 4c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7.5.4 2.5 1 4 2 4s1.5-2 2-4c.3-1.2 1-1.5 2-1.5s1.7.3 2 1.5c.5 2 1 4 2 4s1.6-1.5 2-4c.5-3 2-4.5 2-7.5C20 6 18.5 4 16 4c-1.6 0-2.6 1-4 1S9.6 4 8 4Z",
+  chat: "M5 6.5h14v9H9l-4 3v-12ZM8.5 10h7M8.5 12.5h4",
+};
+const ctas = [
+  { label: "Book a discovery call", href: BUSINESS.bookingUrl },
+  ...(WHATSAPP_URL ? [{ label: "Message on WhatsApp", href: WHATSAPP_URL, kind: "wa" as const, external: true }] : []),
+];
+const cards = [
+  { label: "Works with", value: "Dental clinics", icon: ICON.tooth },
+  { label: "Builds on", value: "n8n + AI", icon: ICON.flow },
+  { src: "/images/hussnain.png", alt: "Hussnain Ahmad", w: 1254, h: 1254, pos: "50% 20%" },
+  { label: "Based in", value: location || "Pakistan", icon: ICON.pin },
+  { label: "Speaks", value: "English & Urdu", icon: ICON.chat },
+];
+
 const tools = ["n8n", "OpenAI", "WhatsApp Business API", "Twilio SMS", "Google Calendar", "Google Business Profile", "Practice software APIs", "Webhooks", "WordPress"];
 ---
 
@@ -45,42 +63,12 @@ const tools = ["n8n", "OpenAI", "WhatsApp Business API", "Twilio SMS", "Google C
   eyebrow="About"
   path="/about/"
   type="AboutPage"
-  showHero={false}
+  heroTitle={"Hi, I'm Hussnain Ahmad.\nI build *AI automation* for clinics."}
+  heroLead="Dental clinics work with me for a calmer front desk and a fuller schedule. Booking, reminders, recalls and follow-ups run in the background so your team can focus on the patients in the room."
+  ctas={ctas}
+  cards={cards}
   description="Hussnain Ahmad builds n8n automation for dental clinics that want a calmer front desk and a fuller schedule: booking, reminders, recalls and reviews."
 >
-  <!-- Hero -->
-  <section class="ab-hero" aria-labelledby="ab-h">
-    <div class="wrap ab-hero-grid">
-      <div class="ab-hero-copy">
-        <span class="eyebrow">About me</span>
-        <h1 class="display-xl" id="ab-h">Hi, I'm Hussnain Ahmad.</h1>
-        <p class="body-lg muted">I build AI automation for dental clinics that want a calmer front desk and a fuller schedule. Booking, reminders, recalls and follow-ups run in the background so your team can focus on the patients in the room.</p>
-        <div class="cta-row">
-          <a class="btn btn--primary" href={BUSINESS.bookingUrl}>Book a discovery call <span class="arr" aria-hidden="true">&rarr;</span></a>
-          {WHATSAPP_URL && <a class="btn btn--secondary" href={WHATSAPP_URL} target="_blank" rel="noopener">Message on WhatsApp</a>}
-        </div>
-        <ul class="ab-facts">
-          {location && <li><span>Based in</span><b>{location}</b></li>}
-          <li><span>Builds on</span><b>n8n + AI</b></li>
-          <li><span>Works with</span><b>Dental clinics</b></li>
-        </ul>
-      </div>
-
-      <figure class="ab-photo">
-        <div class="ab-photo-frame">
-          <img src="/images/hussnain.png" alt="Hussnain Ahmad" width="256" height="256" />
-        </div>
-        <figcaption class="ab-tag ab-tag--top">
-          <i aria-hidden="true"></i>{BUSINESS.jobTitle}
-        </figcaption>
-        <div class="ab-tag ab-tag--bottom" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10" /></svg>
-          Built on n8n
-        </div>
-      </figure>
-    </div>
-  </section>
-
   <!-- Story -->
   <section class="section ab-story" aria-labelledby="story-h">
     <div class="wrap ab-story-grid">

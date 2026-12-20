@@ -3,6 +3,8 @@ import { render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import PageHero from "../../components/PageHero.astro";
+import { accentTail } from "../../data/accent";
 import { IMG_VERSION, formatDate, getPosts, readingTime } from "../../data/blog";
 import { ORG_ID, PERSON_ID, WEBSITE_ID, breadcrumbs, webPage } from "../../data/schema";
 import { BUSINESS, SITE_URL, WHATSAPP_URL } from "../../data/site";
@@ -23,6 +25,17 @@ const url = `${SITE_URL}/blog/${post.id}/`;
 const d = post.data;
 const toc = headings.filter((h) => h.depth === 2);
 const img = (src?: string) => (src ? `${src}?v=${IMG_VERSION}` : undefined);
+
+// Hero cards: this post's cover in the middle, two related posts either side.
+const side = related.filter((p) => p.data.image).slice(0, 2);
+const cover = d.image ? [{ src: img(d.image), alt: d.imageAlt, w: 1200, h: 630 }] : [];
+const heroCards = cover.length
+  ? [
+      ...side.slice(0, 1).map((p) => ({ src: img(p.data.image), alt: `Also read: ${p.data.title}`, href: `/blog/${p.id}/`, caption: "Also read", pos: "50% 50%" })),
+      ...cover,
+      ...side.slice(1, 2).map((p) => ({ src: img(p.data.image), alt: `Also read: ${p.data.title}`, href: `/blog/${p.id}/`, caption: "Also read", pos: "50% 50%" })),
+    ]
+  : [];
 
 const enc = encodeURIComponent;
 const share = {
@@ -63,33 +76,25 @@ const schema = [
   <main id="main">
     <article>
       <!-- Hero -->
-      <header class="bp-hero">
-        <div class="wrap">
-          <div class="bp-hero-inner">
-            {d.tags.length > 0 && <div class="bp-tags">{d.tags.map((t) => <span class="bp-tag">{t}</span>)}</div>}
-            <h1 class="display-lg">{d.title}</h1>
-            <p class="body-lg muted">{d.description}</p>
-            <div class="bp-byline">
-              <span class="bp-author">
-                <img src="/images/hussnain.png" alt="" width="36" height="36" />
-                {BUSINESS.founder}
-              </span>
-              <span class="sep" aria-hidden="true"></span>
-              <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
-              <span class="sep" aria-hidden="true"></span>
-              <span>{readingTime(post.body)} min read</span>
-            </div>
-          </div>
+      <PageHero
+        eyebrow="Blog"
+        title={accentTail(d.title)}
+        lead={d.description}
+        tags={d.tags}
+        back={{ href: "/blog/", label: "All posts" }}
+        cards={heroCards}
+      >
+        <div class="bp-byline">
+          <span class="bp-author">
+            <img src="/images/hussnain.png" alt="" width="36" height="36" />
+            {BUSINESS.founder}
+          </span>
+          <span class="sep" aria-hidden="true"></span>
+          <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>{readingTime(post.body)} min read</span>
         </div>
-      </header>
-
-      {d.image && (
-        <div class="wrap">
-          <figure class="bp-cover" style="margin:0 auto">
-            <img src={img(d.image)} alt={d.imageAlt} width="1200" height="630" fetchpriority="high" />
-          </figure>
-        </div>
-      )}
+      </PageHero>
 
       <!-- Body -->
       <div class="wrap">

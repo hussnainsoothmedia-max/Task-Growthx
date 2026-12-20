@@ -1,0 +1,426 @@
+/* =================== Page hero (all pages except the homepage) ===================
+   A deep-teal panel inset from the page edges. Centered copy, one accent
+   phrase, and a row of cards that rises out of the bottom edge: the middle
+   card is the large one, side cards step down and tilt slightly outward. */
+
+.ph {
+  --ph-bg-top: #06302d;
+  --ph-bg: #001112;
+  --ph-ink: #ffffff;
+  --ph-muted: rgba(226, 244, 241, 0.72);
+  --ph-subtle: rgba(226, 244, 241, 0.5);
+  --ph-line: rgba(255, 255, 255, 0.12);
+  --ph-glass: rgba(255, 255, 255, 0.06);
+  --ph-accent: #62e3d6;
+  --ph-H: clamp(240px, 26vw, 380px);
+  padding: 8px 16px 0;
+  max-width: 1480px;
+  margin-inline: auto;
+}
+
+.ph-panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 28px;
+  color: var(--ph-ink);
+  background:
+    radial-gradient(55% 60% at 50% -8%, rgba(0, 169, 157, 0.42) 0%, rgba(0, 169, 157, 0) 70%),
+    radial-gradient(30% 40% at 12% 100%, rgba(98, 227, 214, 0.08) 0%, rgba(98, 227, 214, 0) 70%),
+    linear-gradient(180deg, var(--ph-bg-top) 0%, var(--ph-bg) 78%);
+  padding: clamp(48px, 5.5vw, 72px) 24px clamp(48px, 5.5vw, 72px);
+}
+/* faint top rule of light, like a lit edge */
+.ph-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 18% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(98, 227, 214, 0.55), transparent);
+  z-index: -1;
+}
+.ph--cards .ph-panel {
+  padding-bottom: 0;
+}
+
+.ph :focus-visible {
+  outline-color: var(--ph-accent);
+}
+
+/* ---- copy ---- */
+.ph-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+.ph-back {
+  display: inline-flex;
+  gap: 8px;
+  font: 500 14px/1.3 var(--font-sans);
+  color: var(--ph-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.ph-back:hover {
+  color: var(--ph-ink);
+}
+.ph-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 12px;
+  border: 1px solid var(--ph-line);
+  border-radius: 999px;
+  background: var(--ph-glass);
+  font: 500 13px/1.3 var(--font-sans);
+  color: #d4eeea;
+}
+.ph-eyebrow i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ph-accent);
+  box-shadow: 0 0 0 3px rgba(98, 227, 214, 0.18);
+}
+.ph-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: -6px;
+}
+.ph-tags span {
+  font: 400 12px/1 var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--ph-subtle);
+}
+.ph-tags span + span::before {
+  content: "/";
+  margin-right: 8px;
+  opacity: 0.5;
+}
+.ph-title {
+  font-size: clamp(34px, 4.4vw, 64px);
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+  font-weight: 600;
+  color: var(--ph-ink);
+  max-width: 24ch;
+}
+@media (min-width: 900px) {
+  .ph-title {
+    max-width: none;
+  }
+}
+.ph-line {
+  display: block;
+}
+.ph-title em {
+  font-style: normal;
+  color: var(--ph-accent);
+}
+.ph-lead {
+  max-width: 60ch;
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.6;
+  color: var(--ph-muted);
+}
+.ph-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+:root .ph .btn,
+:root .ph .wa-btn {
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+:root .ph .ph-btn-soft {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ph-ink);
+  box-shadow: none;
+}
+:root .ph .ph-btn-soft:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* small facts row (About) */
+.ph-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--ph-subtle);
+}
+.ph-facts b {
+  font-weight: 500;
+  color: var(--ph-ink);
+  margin-left: 6px;
+}
+
+/* ---- cards ---- */
+.ph-cards {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: clamp(40px, 4vw, 56px);
+  margin-bottom: calc(var(--ph-H) * -0.07);
+}
+.ph-card {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0b2a28;
+  color: inherit;
+  text-decoration: none;
+  transform-origin: 50% 100%;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  animation: ph-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(0.08s * var(--i, 0));
+  transition: translate 0.35s ease;
+}
+.ph-card--d0 {
+  height: var(--ph-H);
+  aspect-ratio: var(--ratio, 4 / 5);
+  border-radius: 26px;
+  z-index: 2;
+}
+.ph-card--d1 {
+  height: calc(var(--ph-H) * 0.8);
+  width: calc(var(--ph-H) * 0.66);
+  z-index: 1;
+}
+.ph-card--d2 {
+  height: calc(var(--ph-H) * 0.6);
+  width: calc(var(--ph-H) * 0.56);
+}
+.ph-card--l.ph-card--d1 { rotate: -2.5deg; }
+.ph-card--r.ph-card--d1 { rotate: 2.5deg; }
+.ph-card--l.ph-card--d2 { rotate: -5deg; }
+.ph-card--r.ph-card--d2 { rotate: 5deg; }
+a.ph-card:hover {
+  translate: 0 -8px;
+}
+
+.ph-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ph-card--d0 img {
+  background: #f0f7f6;
+}
+.ph-cap {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(0, 17, 18, 0.72);
+  backdrop-filter: blur(6px);
+  font: 500 12px/1.2 var(--font-sans);
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* info tiles: inner ones light, outer ones glass */
+.ph-card--tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 20px calc(var(--ph-H) * 0.07 + 20px);
+  text-align: left;
+}
+.ph-card--tile.ph-card--d1 {
+  background: linear-gradient(160deg, #f6fbfa 0%, #dff1ed 100%);
+  border-color: transparent;
+  color: var(--ink);
+}
+.ph-card--tile.ph-card--d2 {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(8px);
+}
+.ph-ic {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(0, 169, 157, 0.14);
+  color: var(--accent-ai);
+}
+.ph-card--d2 .ph-ic {
+  background: rgba(98, 227, 214, 0.14);
+  color: var(--ph-accent);
+}
+.ph-ic svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ph-tile-text {
+  display: grid;
+  gap: 4px;
+}
+.ph-tile-label {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.ph-card--d2 .ph-tile-label {
+  color: var(--ph-subtle);
+}
+.ph-tile-value {
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+@keyframes ph-rise {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-card {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ---- cards fully inside the panel (case studies: the diagram must stay whole) ---- */
+.ph--contained .ph-panel {
+  padding-bottom: clamp(24px, 3vw, 40px);
+}
+.ph--contained .ph-cards {
+  margin-bottom: 0;
+}
+.ph--contained .ph-card--tile {
+  padding-bottom: 20px;
+}
+
+/* ---- compact (legal pages) ---- */
+.ph--compact .ph-panel {
+  padding-block: clamp(48px, 6vw, 80px);
+}
+.ph--compact .ph-title {
+  font-size: clamp(34px, 4.6vw, 56px);
+}
+
+/* breathing room before the first section that has no top padding of its own */
+.ph + .ct-methods-wrap {
+  padding-top: clamp(40px, 5vw, 64px);
+}
+
+/* ---- content placed inside the hero by pages ---- */
+.ph .work-jump {
+  justify-content: center;
+  margin-top: 8px;
+}
+.ph .work-jump > * {
+  background: var(--ph-glass);
+  border-color: var(--ph-line);
+  color: var(--ph-ink);
+  text-align: left;
+}
+.ph .work-jump span {
+  color: var(--ph-muted);
+}
+.ph .work-jump a span::after {
+  color: var(--ph-accent);
+}
+.ph .work-jump a:hover {
+  border-color: var(--ph-accent);
+}
+.ph .bp-byline {
+  color: var(--ph-muted);
+}
+.ph .bp-author {
+  color: var(--ph-ink);
+}
+.ph .bp-byline .sep {
+  background: var(--ph-subtle);
+}
+.ph-updated {
+  font: 400 13px/1.4 var(--font-mono);
+  color: var(--ph-subtle);
+}
+
+/* ---- responsive ---- */
+@media (max-width: 1024px) {
+  .ph {
+    --ph-H: clamp(220px, 34vw, 320px);
+  }
+  .ph-card[data-far] {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .ph {
+    padding: 4px 10px 0;
+  }
+  .ph-panel {
+    border-radius: 22px;
+    padding-inline: 18px;
+  }
+  .ph-copy {
+    gap: 16px;
+  }
+  .ph-ctas {
+    width: 100%;
+    flex-direction: column;
+  }
+  :root .ph .ph-ctas > * {
+    width: 100%;
+  }
+  .ph-cards {
+    gap: 10px;
+    margin-top: 40px;
+    margin-bottom: -24px;
+  }
+  .ph--contained .ph-cards {
+    margin-bottom: 0;
+  }
+  .ph-card--d0 {
+    height: auto;
+    width: 74vw;
+    border-radius: 20px;
+  }
+  .ph-card--d1 {
+    height: 150px;
+    width: 120px;
+    border-radius: 18px;
+  }
+  .ph-card--tile {
+    padding: 14px 14px 38px;
+  }
+  .ph-card--tile .ph-tile-value {
+    font-size: 15px;
+  }
+  .ph-ic {
+    width: 34px;
+    height: 34px;
+  }
+}

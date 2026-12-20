@@ -7,10 +7,6 @@
 }
 
 /* ---------- Hero ---------- */
-.work-hero .wrap {
-  display: grid;
-  gap: var(--space-md);
-}
 .work-jump {
   display: flex;
   flex-wrap: wrap;

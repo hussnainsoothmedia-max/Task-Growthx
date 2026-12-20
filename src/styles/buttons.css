@@ -20,7 +20,6 @@
 
 /* ---- shared shape ---- */
 :root .btn,
-:root .ct-card-btn,
 :root .csx-cta-btn,
 :root .ab-cta-btn,
 :root .bp-cta-btn,
@@ -56,7 +55,6 @@
 
 /* hover: the gradient slides */
 :root .btn:hover,
-:root .ct-card-btn:hover,
 :root .csx-cta-btn:hover,
 :root .ab-cta-btn:hover,
 :root .bp-cta-btn:hover,
@@ -79,7 +77,6 @@
 
 /* click */
 :root .btn:active,
-:root .ct-card-btn:active,
 :root .csx-cta-btn:active,
 :root .ab-cta-btn:active,
 :root .bp-cta-btn:active,
@@ -110,7 +107,6 @@
 
 /* ---- sizes ---- */
 :root .btn,
-:root .ct-card-btn,
 :root .csx-cta-btn,
 :root .ab-cta-btn,
 :root .bp-cta-btn {
@@ -150,7 +146,6 @@
 }
 /* teal */
 :root .btn--secondary,
-:root .ct-card-btn,
 :root .csx-cta-btn,
 :root .ab-cta-btn,
 :root .bp-cta-btn,
@@ -205,7 +200,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root .btn,
-  :root .ct-card-btn,
   :root .csx-cta-btn,
   :root .ab-cta-btn,
   :root .bp-cta-btn,

@@ -15,6 +15,17 @@ const NETWORKS: Record<string, { name: string; icon: string }> = {
   instagram: { name: "Instagram", icon: "M7 3.5h10a3.5 3.5 0 0 1 3.5 3.5v10a3.5 3.5 0 0 1-3.5 3.5H7A3.5 3.5 0 0 1 3.5 17V7A3.5 3.5 0 0 1 7 3.5ZM12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM17 7v.01" },
   youtube: { name: "YouTube", icon: "M3.5 8.5a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3v-7ZM10.5 9.5l4 2.5-4 2.5v-5Z" },
 };
+const ctas = [
+  { label: "Book a discovery call", href: BUSINESS.bookingUrl },
+  ...(whatsapp ? [{ label: "Message on WhatsApp", href: whatsapp, kind: "wa" as const, external: true }] : []),
+];
+const cards = [
+  { label: "Works with", value: "Dental clinics", icon: "M5 6.5h14v9H9l-4 3v-12ZM8.5 10h7M8.5 12.5h4" },
+  { label: "Discovery call", value: "30 minutes, free", icon: "M4.5 7.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-10ZM4.5 10h15M8.5 3.5v4M15.5 3.5v4", href: BUSINESS.bookingUrl },
+  { src: "/images/hussnain.png", alt: "Hussnain Ahmad", w: 1254, h: 1254, pos: "50% 20%" },
+  { label: "Call language", value: "English or Urdu", icon: "M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17ZM3.5 12h17M12 3.5c2.2 2.3 3.3 5.1 3.3 8.5s-1.1 6.2-3.3 8.5c-2.2-2.3-3.3-5.1-3.3-8.5S9.8 5.8 12 3.5Z" },
+  { label: "Based in", value: location || "Pakistan", icon: "M12 21s-6.5-5.4-6.5-11a6.5 6.5 0 0 1 13 0c0 5.6-6.5 11-6.5 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" },
+];
 const net = (u: string) => NETWORKS[new URL(u).hostname.replace(/^www\./, "").split(".")[0]] ?? { name: new URL(u).hostname, icon: "M5 12h14M12 5l7 7-7 7" };
 
 ---
@@ -25,47 +36,12 @@ const net = (u: string) => NETWORKS[new URL(u).hostname.replace(/^www\./, "").sp
   eyebrow="Get in touch"
   path="/contact/"
   type="ContactPage"
-  showHero={false}
+  heroTitle={"Let's automate\nyour *front desk*."}
+  heroLead="Book a free 30-minute call, or message me directly. Tell me how your clinic handles bookings today and we'll find the first workflow worth automating."
+  ctas={ctas}
+  cards={cards}
   description="Book a 30-minute discovery call or message Hussnain Ahmad directly on WhatsApp, LinkedIn, Instagram or YouTube."
 >
-  <!-- Hero -->
-  <section class="ct-hero" aria-labelledby="ct-h">
-    <div class="wrap ct-hero-grid">
-      <div class="ct-hero-copy">
-        <span class="eyebrow">Get in touch</span>
-        <h1 class="display-xl" id="ct-h">Let's automate your front desk.</h1>
-        <p class="body-lg muted">Book a free 30-minute call, or message me directly. Tell me how your clinic handles bookings today and we'll find the first workflow worth automating.</p>
-        <div class="cta-row">
-          <a class="btn btn--primary" href={BUSINESS.bookingUrl}>Book a discovery call <span class="arr" aria-hidden="true">&rarr;</span></a>
-          {whatsapp && <a class="btn btn--secondary" href={whatsapp} target="_blank" rel="noopener">Message on WhatsApp</a>}
-        </div>
-        <ul class="ct-points">
-          <li>30-minute video call</li>
-          <li>English or Urdu</li>
-        </ul>
-      </div>
-
-      <aside class="ct-card" aria-label="Contact card">
-        <div class="ct-card-top">
-          <img src="/images/hussnain.png" alt="Hussnain Ahmad" width="256" height="256" />
-          <div>
-            <p class="ct-card-name">{BUSINESS.founder}</p>
-            <p class="ct-card-role">{BUSINESS.jobTitle} · n8n</p>
-          </div>
-        </div>
-        <dl class="ct-card-list">
-          {location && <div><dt>Based in</dt><dd>{location}</dd></div>}
-          {whatsapp && (
-            <div><dt>WhatsApp</dt><dd><a class="wa-btn wa-btn--sm" href={whatsapp} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Zm4.6 13.3c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6s.6-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.1.3.6 1 1.3 1.6.9.8 1.6 1 1.9 1.1.2.1.4.1.5-.1l.7-.9c.2-.2.3-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Chat now</a></dd></div>
-          )}
-          {BUSINESS.email && <div><dt>Email</dt><dd><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></dd></div>}
-          <div><dt>Works with</dt><dd>Dental clinics</dd></div>
-        </dl>
-        <a class="ct-card-btn" href={BUSINESS.bookingUrl}>Book a discovery call <span class="arr" aria-hidden="true">&rarr;</span></a>
-      </aside>
-    </div>
-  </section>
-
   <!-- Contact methods -->
   <section class="ct-methods-wrap" aria-label="Ways to reach us">
     <div class="wrap">
