@@ -38,24 +38,27 @@ const services = [
   },
 ];
 
-// Work panel: every case study, then the website projects
+// Work panel: two items, the automations and the website projects
+const auto = caseStudies[0];
 const site = websites[0];
 const workTabs = [
-  ...caseStudies.map((c) => ({
-    href: `/work/${c.slug}/`,
-    label: c.title,
-    kind: "Automation · " + c.clinic,
-    title: c.title,
-    text: c.solution,
-    image: c.image,
-    imageH: 560,
-    fit: "contain",
-    cta: "View case study",
-  })),
+  ...(auto
+    ? [{
+        href: "/work/#automations",
+        label: "Automations",
+        kind: `AI automation · ${caseStudies.length} n8n builds`,
+        title: "Clinic automations built on n8n",
+        text: "Demo builds for the jobs that take a clinic's time: answering patient questions, routing messages, blog content, lead research and social posts.",
+        image: auto.image,
+        imageH: 560,
+        fit: "contain",
+        cta: "See the automations",
+      }]
+    : []),
   ...(site
     ? [{
         href: "/work/#websites",
-        label: "Website projects",
+        label: "Websites",
         kind: `Web design · ${websites.length} live sites`,
         title: "Websites I designed and built",
         text: "Product sites for SaaS companies, a lead-generation site and a personal portfolio, built with WordPress and Elementor.",
@@ -66,7 +69,6 @@ const workTabs = [
       }]
     : []),
 ];
-const work = caseStudies.map((c) => ({ href: `/work/${c.slug}/`, label: c.title }));
 
 const path = Astro.url.pathname;
 const sec = (id: string) => base + "#" + id;
@@ -196,8 +198,7 @@ const onPage = (prefix: string) => (path.startsWith(prefix) ? "page" : undefined
         <li>
           <button class="m-group" type="button" aria-expanded="false" aria-controls="m-work">Work<span class="chev" aria-hidden="true"></span></button>
           <ul class="m-sub" id="m-work" hidden>
-            {work.map((w) => <li><a href={w.href}>{w.label}</a></li>)}
-            <li><a href="/work/#websites">Website projects</a></li>
+            {workTabs.map((w) => <li><a href={w.href}>{w.label}</a></li>)}
             <li><a href="/work/">All work</a></li>
           </ul>
         </li>
