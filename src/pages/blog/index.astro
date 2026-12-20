@@ -20,18 +20,30 @@ const blogSchema = {
     author: { "@id": PERSON_ID },
   })),
 };
+
+// Hero cards: the latest covers, newest in the middle.
+const withCover = posts.filter((p) => p.data.image).slice(0, 5);
+const order = [3, 1, 0, 2, 4].filter((i) => i < withCover.length);
+const cards = order.map((i) => {
+  const p = withCover[i];
+  return { src: `${p.data.image}?v=${IMG_VERSION}`, alt: p.data.imageAlt ?? "", w: 1200, h: 630, pos: "50% 50%", href: `/blog/${p.id}/` };
+});
+const ctas = posts[0] ? [{ label: "Read the latest post", href: `/blog/${posts[0].id}/` }] : [];
 ---
 
 <PageLayout
   title="Blog"
   heading="Blog"
-  eyebrow="Notes from the build"
+  eyebrow="Blog"
   path="/blog/"
   type="CollectionPage"
   description="Practical guides on automating a dental clinic's front desk: booking, reminders, recalls and the n8n workflows behind them."
+  heroTitle={"Notes from the build.\nGuides for a *calmer front desk*."}
+  ctas={ctas}
+  cards={cards}
   extraSchema={[blogSchema]}
 >
-  <section class="section" style="padding-top:0">
+  <section class="section">
     <div class="wrap">
       {posts.length === 0 ? (
         <p class="muted">No posts yet.</p>

@@ -31,6 +31,13 @@ const siteList = {
 
 // The first item of each list is shown as a wide "featured" card. The rest
 // fill a two-column grid; an odd one out at the end spans both columns.
+// Hero cards: up to five live websites, the first one in the middle.
+const heroSites = websites.slice(0, 5);
+const order = [3, 1, 0, 2, 4].filter((i) => i < heroSites.length);
+const cards = order.map((i) => {
+  const w = heroSites[i];
+  return { src: w.image, alt: w.imageAlt, w: 1200, h: 750, pos: "0% 0%", href: w.url, external: true, caption: host(w.url) };
+});
 const toolCount = new Set(caseStudies.flatMap((c) => c.tools)).size;
 const description =
   "Dental clinic automations built on n8n, and live websites I designed and built. Each automation shows the problem, the workflow and how it runs.";
@@ -44,14 +51,10 @@ const description =
   type="CollectionPage"
   description={description}
   extraSchema={websites.length ? [itemList, siteList] : [itemList]}
-  showHero={false}
+  heroTitle={"Selected work.\n*Automations* and live websites."}
+  cards={cards}
 >
-  <section class="cs-hero work-hero" aria-labelledby="page-h">
-    <div class="wrap">
-      <span class="eyebrow">Our work</span>
-      <h1 class="display-lg" id="page-h">Selected work</h1>
-      <p class="body-lg muted cs-lead">{description}</p>
-      <nav class="work-jump" aria-label="Sections on this page">
+      <nav slot="hero" class="work-jump" aria-label="Sections on this page">
         <a href="#automations">
           <strong>{caseStudies.length}</strong>
           <span>Clinic automations</span>
@@ -67,8 +70,6 @@ const description =
           <span>Tools connected</span>
         </div>
       </nav>
-    </div>
-  </section>
 
   <section class="section work-sec" id="automations" aria-labelledby="auto-title">
     <div class="wrap">

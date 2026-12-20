@@ -1,0 +1,126 @@
+---
+import "../styles/pagehero.css";
+// Dark hero panel for every page except the homepage.
+// Centered headline with one accent phrase, a short lead, CTAs, and an
+// optional row of cards (images or info tiles) that rises out of the panel's
+// bottom edge. The middle card of `cards` is the large one.
+//
+// title: wrap the accent phrase in *asterisks*; "\n" starts a new line.
+
+export interface HeroCta {
+  label: string;
+  href: string;
+  kind?: "teal" | "wa" | "soft";
+  external?: boolean;
+  arrow?: boolean;
+}
+export interface HeroCard {
+  src?: string; // image card when set, info tile otherwise
+  alt?: string;
+  w?: number;
+  h?: number;
+  fit?: "cover" | "contain";
+  pos?: string; // object-position
+  href?: string;
+  external?: boolean;
+  caption?: string; // small pill on image cards
+  label?: string; // tile: small label
+  value?: string; // tile: main text
+  icon?: string; // tile: SVG path (24x24 viewBox)
+}
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  ctas?: HeroCta[];
+  cards?: HeroCard[];
+  back?: { href: string; label: string };
+  tags?: string[];
+  compact?: boolean;
+  /** false: cards sit fully inside the panel instead of running off its bottom edge */
+  bleed?: boolean;
+}
+
+const { id = "page-h", eyebrow, title, lead, ctas = [], cards = [], back, tags = [], compact = false, bleed = true } = Astro.props;
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const titleHtml = title
+  .split("\n")
+  .map((line) => `<span class="ph-line">${esc(line).replace(/\*(.+?)\*/g, "<em>$1</em>")}</span>`)
+  .join(" ");
+
+const mid = Math.floor(cards.length / 2);
+const placed = cards.map((c, i) => {
+  const d = Math.min(Math.abs(i - mid), 2);
+  const side = i < mid ? "l" : i > mid ? "r" : "c";
+  return { ...c, cls: `ph-card ph-card--d${d} ph-card--${side} ${c.src ? "ph-card--img" : "ph-card--tile"}`, d, i };
+});
+const ratio = (c: HeroCard) => (c.w && c.h ? `${c.w} / ${c.h}` : undefined);
+const ctaClass = (k: HeroCta["kind"]) =>
+  k === "wa" ? "wa-btn" : k === "soft" ? "btn ph-btn-soft" : "btn btn--secondary";
+---
+
+<section class:list={["ph", { "ph--compact": compact, "ph--cards": cards.length > 0, "ph--contained": !bleed }]} aria-labelledby={id}>
+  <div class="ph-panel">
+    <div class="ph-copy">
+      {back && (
+        <a class="ph-back" href={back.href}><span aria-hidden="true">&larr;</span> {back.label}</a>
+      )}
+      <span class="ph-eyebrow"><i aria-hidden="true"></i>{eyebrow}</span>
+      {tags.length > 0 && <div class="ph-tags">{tags.map((t) => <span>{t}</span>)}</div>}
+      <h1 class="ph-title" id={id} set:html={titleHtml} />
+      {lead && <p class="ph-lead">{lead}</p>}
+      {ctas.length > 0 && (
+        <div class="ph-ctas">
+          {ctas.map((c) => (
+            <a class={ctaClass(c.kind)} href={c.href} {...(c.external ? { target: "_blank", rel: "noopener" } : {})}>
+              {c.label}
+              {c.arrow !== false && c.kind !== "wa" && <span class="arr" aria-hidden="true">&rarr;</span>}
+            </a>
+          ))}
+        </div>
+      )}
+      <slot />
+    </div>
+
+    {placed.length > 0 && (
+      <div class="ph-cards">
+        {placed.map((c) => {
+          const Tag = c.href ? "a" : "div";
+          const linkAttrs = c.href ? { href: c.href, ...(c.external ? { target: "_blank", rel: "noopener" } : {}) } : {};
+          const hideOnSmall = c.d > 1 ? { "data-far": "" } : {};
+          return (
+            <Tag class={c.cls} style={`--i:${c.i};${c.d === 0 && ratio(c) ? `--ratio:${ratio(c)}` : ""}`} {...linkAttrs} {...hideOnSmall}>
+              {c.src ? (
+                <>
+                  <img
+                    src={c.src}
+                    alt={c.alt ?? ""}
+                    width={c.w}
+                    height={c.h}
+                    style={`object-fit:${c.fit ?? "cover"};${c.pos ? `object-position:${c.pos}` : ""}`}
+                    loading={c.d === 0 ? "eager" : "lazy"}
+                    fetchpriority={c.d === 0 ? "high" : undefined}
+                    decoding="async"
+                  />
+                  {c.caption && <span class="ph-cap">{c.caption}</span>}
+                </>
+              ) : (
+                <>
+                  {c.icon && (
+                    <span class="ph-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={c.icon} /></svg></span>
+                  )}
+                  <span class="ph-tile-text">
+                    {c.label && <span class="ph-tile-label">{c.label}</span>}
+                    {c.value && <span class="ph-tile-value">{c.value}</span>}
+                  </span>
+                </>
+              )}
+            </Tag>
+          );
+        })}
+      </div>
+    )}
+  </div>
+</section>

@@ -2,6 +2,8 @@
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import PageHero from "../../components/PageHero.astro";
+import { accentTail } from "../../data/accent";
 import { caseStudies, type CaseStudy } from "../../data/caseStudies";
 import { CAL_URL } from "../../config";
 import { breadcrumbs, caseStudyArticle, webPage } from "../../data/schema";
@@ -21,6 +23,12 @@ interface Props {
 }
 
 const { cs, others } = Astro.props;
+const ICON = {
+  tooth: "M8 4c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7.5.4 2.5 1 4 2 4s1.5-2 2-4c.3-1.2 1-1.5 2-1.5s1.7.3 2 1.5c.5 2 1 4 2 4s1.6-1.5 2-4c.5-3 2-4.5 2-7.5C20 6 18.5 4 16 4c-1.6 0-2.6 1-4 1S9.6 4 8 4Z",
+  chat: "M5 6.5h14v9H9l-4 3v-12ZM8.5 10h7M8.5 12.5h4",
+  flow: "M4.5 6.5h5v5h-5v-5ZM14.5 12.5h5v5h-5v-5ZM9.5 9h3a2 2 0 0 1 2 2v1.5",
+  steps: "M5 7h14M5 12h14M5 17h9",
+};
 const pageTitle = `${cs.title} · Case study · Hussnain Ahmad`;
 const url = `${SITE_URL}/work/${cs.slug}/`;
 const schema = [
@@ -39,40 +47,25 @@ const schema = [
   <Header base="/" />
   <main id="main" class="csx">
     <!-- Hero -->
-    <section class="csx-hero" aria-labelledby="cs-h">
-      <div class="wrap csx-hero-grid">
-        <div class="csx-hero-copy">
-          <div class="project-meta">
-            <span class="badge badge--line">Case study · Demo build</span>
-            <span class="badge badge--neutral">{cs.clinic}</span>
-          </div>
-          <h1 class="display-lg" id="cs-h">{cs.title}</h1>
-          <p class="body-lg muted">{cs.lead}</p>
-          <div class="cta-row">
-            <a class="btn btn--primary" href={CAL_URL}>Build this for my clinic <span class="arr" aria-hidden="true">&rarr;</span></a>
-            <a class="btn btn--secondary" href="#workflow">See the workflow</a>
-          </div>
-        </div>
-        <aside class="csx-facts" aria-label="Project facts">
-          <p class="csx-facts-title">Project at a glance</p>
-          <dl>
-            <div><dt>Clinic type</dt><dd>{cs.clinic}</dd></div>
-            <div><dt>Channels</dt><dd>{cs.channels}</dd></div>
-            <div><dt>Built on</dt><dd>n8n</dd></div>
-            <div><dt>Workflow steps</dt><dd>{cs.steps.length}</dd></div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Workflow image -->
-    <section class="csx-shot-wrap" aria-label="Workflow diagram">
-      <div class="wrap">
-        <figure class="csx-shot">
-          <img src={cs.image} alt={cs.imageAlt} width="1200" height="560" fetchpriority="high" />
-        </figure>
-      </div>
-    </section>
+    <PageHero
+      id="cs-h"
+      eyebrow={`Case study · Demo build · ${cs.clinic}`}
+      title={accentTail(cs.title)}
+      lead={cs.lead}
+      back={{ href: "/work/", label: "All work" }}
+      bleed={false}
+      ctas={[
+        { label: "Build this for my clinic", href: CAL_URL },
+        { label: "See the workflow", href: "#workflow", kind: "soft", arrow: false },
+      ]}
+      cards={[
+        { label: "Clinic type", value: cs.clinic, icon: ICON.tooth },
+        { label: "Channels", value: cs.channels, icon: ICON.chat },
+        { src: cs.image, alt: cs.imageAlt, w: 1200, h: 560, fit: "contain" },
+        { label: "Built on", value: "n8n", icon: ICON.flow },
+        { label: "Workflow steps", value: String(cs.steps.length), icon: ICON.steps },
+      ]}
+    />
 
     <!-- Challenge -->
     <section class="section csx-block" aria-labelledby="ch-h">

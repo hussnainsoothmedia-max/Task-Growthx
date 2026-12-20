@@ -3,6 +3,7 @@
 import Layout from "./Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import PageHero, { type HeroCard, type HeroCta } from "../components/PageHero.astro";
 import { breadcrumbs, webPage } from "../data/schema";
 import { SITE_URL } from "../data/site";
 
@@ -16,9 +17,15 @@ interface Props {
   updated?: string;
   extraSchema?: Record<string, unknown>[];
   showHero?: boolean;
+  /** Hero headline; *accent* phrase and "\n" line breaks. Defaults to `heading`. */
+  heroTitle?: string;
+  heroLead?: string;
+  ctas?: HeroCta[];
+  cards?: HeroCard[];
+  compact?: boolean;
 }
 
-const { title, heading, description, eyebrow, path, type = "WebPage", updated, extraSchema = [], showHero = true } = Astro.props;
+const { title, heading, description, eyebrow, path, type = "WebPage", updated, extraSchema = [], showHero = true, heroTitle, heroLead, ctas = [], cards = [], compact = false } = Astro.props;
 const url = `${SITE_URL}${path}`;
 const schema = [
   webPage(url, title, description, type),
@@ -35,14 +42,10 @@ const schema = [
   <Header base="/" />
   <main id="main" class="page">
     {showHero && (
-    <section class="cs-hero" aria-labelledby="page-h">
-      <div class="wrap">
-        <span class="eyebrow">{eyebrow}</span>
-        <h1 class="display-lg" id="page-h">{heading}</h1>
-        <p class="body-lg muted cs-lead">{description}</p>
-        {updated && <p class="mono muted">Last updated: {updated}</p>}
-      </div>
-    </section>
+      <PageHero eyebrow={eyebrow} title={heroTitle ?? heading} lead={heroLead ?? description} ctas={ctas} cards={cards} compact={compact}>
+        {updated && <p class="ph-updated">Last updated: {updated}</p>}
+        <slot name="hero" />
+      </PageHero>
     )}
     <slot />
   </main>
