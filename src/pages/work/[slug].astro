@@ -11,9 +11,12 @@ import { SITE_URL, WHATSAPP_URL } from "../../data/site";
 import "../../styles/casestudy.css";
 
 export function getStaticPaths() {
-  return caseStudies.map((cs) => ({
+  // "More case studies": the next two in order, wrapping round to the start,
+  // so every page links to a different pair.
+  const n = caseStudies.length;
+  return caseStudies.map((cs, i) => ({
     params: { slug: cs.slug },
-    props: { cs, others: caseStudies.filter((c) => c.slug !== cs.slug) },
+    props: { cs, others: [1, 2].filter((k) => k < n).map((k) => caseStudies[(i + k) % n]) },
   }));
 }
 
