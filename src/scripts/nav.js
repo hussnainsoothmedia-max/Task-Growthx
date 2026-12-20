@@ -39,6 +39,7 @@ document.documentElement.classList.add("js");
     closeMega(false);
     openItem = li;
     openedAt = Date.now();
+    li.dispatchEvent(new Event("mega:open"));
     panelOf(li).hidden = false;
     triggerOf(li).setAttribute("aria-expanded", "true");
     // next frame so the panel's entry transition runs
@@ -47,6 +48,41 @@ document.documentElement.classList.add("js");
     });
     shell.classList.add("mega-open");
   }
+
+  // Tabs inside a panel: hovering or focusing an item on the left shows its preview
+  function showPane(panel, key) {
+    panel.querySelectorAll(".mega-tab").forEach(function (t) {
+      if (t.dataset.pane === key) t.setAttribute("data-active", "");
+      else t.removeAttribute("data-active");
+    });
+    panel.querySelectorAll(".mega-pane").forEach(function (p) {
+      p.hidden = p.dataset.pane !== key;
+    });
+  }
+  items.forEach(function (li) {
+    var panel = panelOf(li);
+    var first = panel.querySelector(".mega-tab");
+    panel.querySelectorAll(".mega-tab").forEach(function (t) {
+      t.addEventListener("mouseenter", function () {
+        showPane(panel, t.dataset.pane);
+      });
+      t.addEventListener("focus", function () {
+        showPane(panel, t.dataset.pane);
+      });
+      // Up / Down move between the items
+      t.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        e.preventDefault();
+        var tabs = Array.prototype.slice.call(panel.querySelectorAll(".mega-tab"));
+        var i = tabs.indexOf(t) + (e.key === "ArrowDown" ? 1 : -1);
+        tabs[(i + tabs.length) % tabs.length].focus();
+      });
+    });
+    // each time the panel opens it starts on its first item
+    li.addEventListener("mega:open", function () {
+      if (first) showPane(panel, first.dataset.pane);
+    });
+  });
 
   items.forEach(function (li) {
     var btn = triggerOf(li);
@@ -74,7 +110,7 @@ document.documentElement.classList.add("js");
       if (e.key === "ArrowDown") {
         e.preventDefault();
         openMega(li);
-        var first = panelOf(li).querySelector("a");
+        var first = panelOf(li).querySelector(".mega-tab") || panelOf(li).querySelector("a");
         if (first) first.focus();
       }
     });

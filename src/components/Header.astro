@@ -1,17 +1,72 @@
 ---
 import { CAL_URL } from "../config";
 import { caseStudies } from "../data/caseStudies";
+import { websites } from "../data/websites";
 const { base = "" } = Astro.props;
 
 // Five top-level items. Services and Work open a mega panel; the rest are plain links.
 // `sec` links to a homepage section (and drives the scroll highlight); `href` to a page.
 const services = [
-  { n: "01", label: "Online booking", text: "Patients book from web, Google or WhatsApp." },
-  { n: "02", label: "Reminders & no-shows", text: "One-tap confirm, cancelled slots to the waitlist." },
-  { n: "03", label: "Patient recall", text: "Personal check-up messages, then a review request." },
-  { n: "04", label: "AI front-desk assistant", text: "Answers hours, prices and directions. Clinical goes to staff." },
+  {
+    n: "01",
+    label: "Online booking",
+    title: "Online booking & scheduling automation",
+    text: "Patients book from your website, Google profile or WhatsApp, and the appointment lands in your schedule without a phone call.",
+    points: ["Booking requests 24/7 from web, Google and WhatsApp", "Real open slots from your calendar", "Confirmed bookings written into your practice software"],
+  },
+  {
+    n: "02",
+    label: "Reminders & no-shows",
+    title: "Reminders & no-show prevention",
+    text: "SMS and WhatsApp reminders patients confirm in one tap, with cancelled slots offered to the waitlist.",
+    points: ["Confirmations and reminders on your schedule", "One-tap confirm, cancel or reschedule", "Cancelled slots offered to a waitlist automatically"],
+  },
+  {
+    n: "03",
+    label: "Patient recall",
+    title: "Patient recall & reactivation",
+    text: "Personal messages to patients due for a check-up, with a booking link and a review request after the visit.",
+    points: ["Recall reminders at 6 and 12 months", "Reactivation messages for lapsed patients", "Review requests after each visit"],
+  },
+  {
+    n: "04",
+    label: "AI front-desk assistant",
+    title: "AI front-desk assistant",
+    text: "Answers common questions about hours, prices and directions from your own documents, and passes anything clinical to your team.",
+    points: ["Questions on hours, prices, insurance and directions", "Incoming messages sorted and sent to the right team", "Anything clinical handed straight to your staff"],
+    caseHref: "/work/knowledge-assistant/",
+  },
 ];
-const work = caseStudies.slice(0, 3).map((c) => ({ href: `/work/${c.slug}/`, label: c.title, text: c.clinic }));
+
+// Work panel: every case study, then the website projects
+const site = websites[0];
+const workTabs = [
+  ...caseStudies.map((c) => ({
+    href: `/work/${c.slug}/`,
+    label: c.title,
+    kind: "Automation · " + c.clinic,
+    title: c.title,
+    text: c.solution,
+    image: c.image,
+    imageH: 560,
+    fit: "contain",
+    cta: "View case study",
+  })),
+  ...(site
+    ? [{
+        href: "/work/#websites",
+        label: "Website projects",
+        kind: `Web design · ${websites.length} live sites`,
+        title: "Websites I designed and built",
+        text: "Product sites for SaaS companies, a lead-generation site and a personal portfolio, built with WordPress and Elementor.",
+        image: site.image,
+        imageH: 750,
+        fit: "cover",
+        cta: "See the websites",
+      }]
+    : []),
+];
+const work = caseStudies.map((c) => ({ href: `/work/${c.slug}/`, label: c.title }));
 
 const path = Astro.url.pathname;
 const sec = (id: string) => base + "#" + id;
@@ -31,32 +86,46 @@ const onPage = (prefix: string) => (path.startsWith(prefix) ? "page" : undefined
           <button class="mega-trigger" type="button" aria-expanded="false" aria-controls="mega-services" data-sec="services">
             Services<span class="chev" aria-hidden="true"></span>
           </button>
-          <div class="mega" id="mega-services" hidden>
-            <div class="mega-grid">
-              <div class="mega-main">
-                <p class="mega-eyebrow">What I automate</p>
-                <ul class="mega-list mega-list--2">
-                  {services.map((s) => (
-                    <li>
-                      <a href={sec("services")}>
-                        <span class="mega-num">{s.n}</span>
-                        <span class="mega-txt"><b>{s.label}</b><span>{s.text}</span></span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <div class="mega-foot">
-                  <a href={sec("why")}>How I approach a build</a>
-                  <a href={sec("faq")}>Common questions</a>
-                </div>
+          <div class="mega mega--services" id="mega-services" hidden>
+            <div class="mega-tabs">
+              <p class="mega-eyebrow">What I automate</p>
+              <ul>
+                {services.map((s, i) => (
+                  <li>
+                    <a class="mega-tab" href={sec("services")} data-pane={`svc-${i}`} data-active={i === 0 ? "" : undefined}>
+                      <span class="mega-num">{s.n}</span>
+                      <span class="mega-txt"><b>{s.label}</b></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div class="mega-foot">
+                <a href={sec("why")}>How I approach a build</a>
+                <a href={sec("faq")}>FAQ</a>
               </div>
-              <aside class="mega-card">
-                <p class="mega-eyebrow">Not sure where to start?</p>
-                <p class="mega-card-h">Most clinics begin with one workflow.</p>
-                <p class="mega-card-p">A 30-minute call to find the job that costs your front desk the most time.</p>
-                <a class="btn btn--secondary" href={CAL_URL}>Book a discovery call</a>
-              </aside>
             </div>
+            <div class="mega-panes">
+              {services.map((s, i) => (
+                <div class="mega-pane" data-pane={`svc-${i}`} hidden={i !== 0}>
+                  <p class="mega-eyebrow">Service {s.n}</p>
+                  <p class="mega-pane-h">{s.title}</p>
+                  <p class="mega-pane-p">{s.text}</p>
+                  <ul class="mega-points">
+                    {s.points.map((pt) => <li>{pt}</li>)}
+                  </ul>
+                  <div class="mega-pane-links">
+                    <a class="mega-more" href={sec("services")}>See the service <span aria-hidden="true">&rarr;</span></a>
+                    {s.caseHref && <a class="mega-more mega-more--soft" href={s.caseHref}>Related case study <span aria-hidden="true">&rarr;</span></a>}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <aside class="mega-card">
+              <p class="mega-eyebrow">Not sure where to start?</p>
+              <p class="mega-card-h">Most clinics begin with one workflow.</p>
+              <p class="mega-card-p">A 30-minute call to find the job that costs your front desk the most time.</p>
+              <a class="btn btn--secondary" href={CAL_URL}>Book a discovery call</a>
+            </aside>
           </div>
         </li>
 
@@ -64,26 +133,37 @@ const onPage = (prefix: string) => (path.startsWith(prefix) ? "page" : undefined
           <button class="mega-trigger" type="button" aria-expanded="false" aria-controls="mega-work" data-sec="work" aria-current={onPage("/work/")}>
             Work<span class="chev" aria-hidden="true"></span>
           </button>
-          <div class="mega" id="mega-work" hidden>
-            <div class="mega-grid">
-              <div class="mega-main">
-                <p class="mega-eyebrow">Clinic automations</p>
-                <ul class="mega-list mega-list--cols" style={`--cols: ${work.length}`}>
-                  {work.map((w, i) => (
-                    <li>
-                      <a href={w.href}>
-                        <span class="mega-num">{String(i + 1).padStart(2, "0")}</span>
-                        <span class="mega-txt"><b>{w.label}</b><span>{w.text}</span></span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+          <div class="mega mega--work" id="mega-work" hidden>
+            <div class="mega-tabs">
+              <p class="mega-eyebrow">Selected work</p>
+              <ul>
+                {workTabs.map((w, i) => (
+                  <li>
+                    <a class="mega-tab" href={w.href} data-pane={`work-${i}`} data-active={i === 0 ? "" : undefined}>
+                      <span class="mega-num">{String(i + 1).padStart(2, "0")}</span>
+                      <span class="mega-txt"><b>{w.label}</b><span>{w.kind}</span></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div class="mega-foot">
+                <a href="/work/">All work <span aria-hidden="true">&rarr;</span></a>
               </div>
-              <aside class="mega-side">
-                <p class="mega-eyebrow">More work</p>
-                <a class="mega-side-link" href="/work/#websites"><b>Website projects</b><span>Design and development for client sites.</span></a>
-                <a class="mega-side-link" href="/work/"><b>All work <span aria-hidden="true">&rarr;</span></b><span>Every case study on one page.</span></a>
-              </aside>
+            </div>
+            <div class="mega-panes">
+              {workTabs.map((w, i) => (
+                <div class="mega-pane mega-pane--media" data-pane={`work-${i}`} hidden={i !== 0}>
+                  <a class={`mega-shot mega-shot--${w.fit}`} href={w.href} tabindex="-1" aria-hidden="true">
+                    <img src={w.image} alt="" width="1200" height={w.imageH} loading="lazy" decoding="async" />
+                  </a>
+                  <div class="mega-pane-body">
+                    <p class="mega-eyebrow">{w.kind}</p>
+                    <p class="mega-pane-h">{w.title}</p>
+                    <p class="mega-pane-p">{w.text}</p>
+                    <a class="mega-more" href={w.href}>{w.cta} <span aria-hidden="true">&rarr;</span></a>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </li>
