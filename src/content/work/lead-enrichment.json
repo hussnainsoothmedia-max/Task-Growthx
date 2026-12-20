@@ -1,0 +1,75 @@
+{
+  "order": 4,
+  "title": "Lead enrichment that finds the right person and their work email",
+  "clinic": "Dental group partnerships",
+  "image": "/images/work/lead-enrichment.webp",
+  "imageAlt": "Screenshot of the n8n workflow: a Lead Enrichment webhook and a Lead Enrichment chat trigger feed a Prepare Agent Input node and an AI Agent with an OpenAI model, Simple Memory, an output format parser and three Hunter.io HTTP tools for person details, email lookup by name and domain, and LinkedIn handle. An If node decides whether to append the lead to a Google Sheet, and a second If node returns the result to the webhook or to the chat.",
+  "challenge": "Reaching local employers for corporate dental plans means finding the right contact at each company, and researching each one by hand is slow.",
+  "solution": "Send a name, company or domain from a form or a chat, and an AI agent looks up the person, their work email and LinkedIn profile, then saves qualified leads to a sheet.",
+  "lead": "An AI agent that takes a name, company or domain, finds the contact's details, work email and LinkedIn profile through Hunter.io, and adds the qualified ones to a lead sheet.",
+  "channels": "Webhook (forms, CRM), n8n Chat",
+  "tools": [
+    "n8n",
+    "OpenAI",
+    "Hunter.io",
+    "Google Sheets",
+    "n8n Chat"
+  ],
+  "problem": [
+    "Dental groups grow by signing up local employers for staff dental plans. The person who decides is usually in HR or operations, and finding them means searching LinkedIn, guessing email formats and copying details into a spreadsheet.",
+    "Done by hand, a list of fifty companies takes days, emails bounce because they were guessed, and the same company gets researched twice."
+  ],
+  "painPoints": [
+    "Hours spent finding the right contact",
+    "Guessed emails that bounce",
+    "Lead details spread over tabs and notes",
+    "No single list of who was found"
+  ],
+  "steps": [
+    {
+      "title": "Ask",
+      "node": "Webhook + Chat trigger",
+      "text": "A lead comes in from a form or CRM through a webhook, or someone types a name and company into the chat."
+    },
+    {
+      "title": "Prepare",
+      "node": "Set",
+      "text": "Both sources are put into the same shape, so the agent always gets the same fields."
+    },
+    {
+      "title": "Enrich",
+      "node": "AI Agent + Hunter.io",
+      "text": "The agent decides which lookups it needs: person details, the work email from name and domain, and the LinkedIn handle."
+    },
+    {
+      "title": "Structure",
+      "node": "Output parser",
+      "text": "The result comes back in a fixed format: name, role, company, email, email confidence and LinkedIn URL."
+    },
+    {
+      "title": "Save",
+      "node": "If + Google Sheets",
+      "text": "Leads with enough verified details are added to the lead sheet. Incomplete ones are returned but not saved."
+    },
+    {
+      "title": "Reply",
+      "node": "If + Respond to Webhook",
+      "text": "The result goes back where the request came from: a JSON response for the webhook, a readable answer in the chat."
+    }
+  ],
+  "before": [
+    "Each contact researched by hand",
+    "Email addresses guessed from patterns",
+    "Lead data copied into sheets one by one"
+  ],
+  "after": [
+    "A contact is enriched in seconds",
+    "Emails come from Hunter.io with a confidence score",
+    "Qualified leads land in one sheet automatically"
+  ],
+  "safeguards": [
+    "Only leads with enough verified details are saved",
+    "The output parser keeps every result in the same fields",
+    "Only business contact details are looked up, not personal data"
+  ]
+}

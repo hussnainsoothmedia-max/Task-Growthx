@@ -1,0 +1,70 @@
+{
+  "order": 6,
+  "title": "Research assistant that answers with live Google results",
+  "clinic": "Practice manager",
+  "image": "/images/work/research-agent.webp",
+  "imageAlt": "Screenshot of the n8n workflow: a webhook receives a POST request, a code node normalizes the question and an If node checks a question was sent. Without one, the workflow responds with a 400. With one, an AI Agent named perplexity uses a Google Gemini chat model, Simple Memory and three tools, Think, Calculator and SerpApi Google search, then responds with a 200.",
+  "challenge": "Practice managers spend time searching for supplier prices, new rules and local competitors, then piecing the answers together.",
+  "solution": "Ask a question through an API or an internal tool, and an AI agent searches Google, works out any numbers and returns one answer with its sources.",
+  "lead": "A research API: send a question, and an AI agent searches Google in real time, does the maths when needed, remembers the conversation and returns a sourced answer.",
+  "channels": "API (webhook), internal tools",
+  "tools": [
+    "n8n",
+    "Google Gemini",
+    "SerpApi",
+    "Calculator",
+    "Think tool"
+  ],
+  "problem": [
+    "Running a practice raises questions all week: what does this material cost from other suppliers, what changed in a regulation, what do nearby clinics charge for whitening. Each one means several searches and some notes.",
+    "A normal chatbot answers from old training data and can't say where an answer came from, so it can't be trusted for anything current."
+  ],
+  "painPoints": [
+    "Many searches for one answer",
+    "Chatbots give out-of-date information",
+    "Answers without sources can't be checked",
+    "Price comparisons done in a spreadsheet"
+  ],
+  "steps": [
+    {
+      "title": "Receive",
+      "node": "Webhook + Code",
+      "text": "A question arrives as a POST request. A code step cleans it and reads the session ID so follow-up questions keep their context."
+    },
+    {
+      "title": "Validate",
+      "node": "If + Respond (400)",
+      "text": "If the request has no question, the workflow returns a clear 400 error instead of running the agent."
+    },
+    {
+      "title": "Search",
+      "node": "AI Agent + SerpApi",
+      "text": "The agent searches Google through SerpApi for current results, and can search again when the first results are not enough."
+    },
+    {
+      "title": "Reason",
+      "node": "Think + Calculator",
+      "text": "The agent plans its answer step by step and uses the calculator for prices, totals and percentages instead of guessing numbers."
+    },
+    {
+      "title": "Answer",
+      "node": "Google Gemini + Respond (200)",
+      "text": "Gemini writes one answer with the sources it used, and the workflow returns it as JSON."
+    }
+  ],
+  "before": [
+    "Several searches and notes for one question",
+    "Answers based on outdated information",
+    "Numbers worked out by hand"
+  ],
+  "after": [
+    "One question, one answer with sources",
+    "Answers come from current search results",
+    "Prices and totals are calculated, not estimated"
+  ],
+  "safeguards": [
+    "Empty or invalid requests are rejected with a 400 before any AI step runs",
+    "Answers list their sources so they can be checked",
+    "It is not used for clinical or patient advice"
+  ]
+}

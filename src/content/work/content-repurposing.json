@@ -1,0 +1,72 @@
+{
+  "order": 5,
+  "title": "New blog posts turned into LinkedIn posts with their own image",
+  "clinic": "Clinic marketing",
+  "image": "/images/work/content-repurposing.webp",
+  "imageAlt": "Screenshot of the n8n workflow: an RSS trigger detects new articles, a Config node sets the options, a Content Repurpose step with an OpenAI chat model writes the post, OpenAI generates an image, the image is uploaded to Cloudinary, a Set node prepares the data, Airtable upserts a record, and a Switch sends it to a LinkedIn create post node.",
+  "challenge": "The clinic publishes articles, but turning each one into a social post and an image is a separate job that rarely gets done.",
+  "solution": "When a new article appears in the feed, AI rewrites it as a LinkedIn post, creates an image for it, logs everything in Airtable and publishes the post.",
+  "lead": "A workflow that watches the clinic's blog feed and turns every new article into a LinkedIn post with a generated image, with a record of each post in Airtable.",
+  "channels": "Blog RSS feed, LinkedIn",
+  "tools": [
+    "n8n",
+    "RSS",
+    "OpenAI",
+    "OpenAI image generation",
+    "Cloudinary",
+    "Airtable",
+    "LinkedIn"
+  ],
+  "problem": [
+    "A clinic that writes good articles usually shares them once, if at all. Each article could become a LinkedIn post, but that means rewriting it in a different tone, making an image and posting it.",
+    "That second step takes as long as the first, so most articles are never seen outside the website."
+  ],
+  "painPoints": [
+    "Articles are written but never shared",
+    "Every social post needs its own image",
+    "No record of what was posted where",
+    "Posting depends on someone remembering"
+  ],
+  "steps": [
+    {
+      "title": "Detect",
+      "node": "RSS trigger",
+      "text": "The workflow checks the blog feed and starts as soon as a new article is published."
+    },
+    {
+      "title": "Rewrite",
+      "node": "LLM + OpenAI",
+      "text": "Using the tone and length set in the config step, AI turns the article into a short LinkedIn post with a hook and a link back."
+    },
+    {
+      "title": "Illustrate",
+      "node": "OpenAI image + Cloudinary",
+      "text": "An image is generated for the post and uploaded to Cloudinary, which gives it a permanent public link."
+    },
+    {
+      "title": "Log",
+      "node": "Set + Airtable",
+      "text": "The article, post text and image link are saved to Airtable. The record is updated, not duplicated, if the article runs again."
+    },
+    {
+      "title": "Publish",
+      "node": "Switch + LinkedIn",
+      "text": "A switch sends the post to the right channel. LinkedIn is connected now; other platforms are added as new branches."
+    }
+  ],
+  "before": [
+    "Articles stay on the website only",
+    "Images made by hand for each post",
+    "No list of what has been shared"
+  ],
+  "after": [
+    "Every new article becomes a LinkedIn post",
+    "Each post gets its own image automatically",
+    "Airtable holds a record of every post"
+  ],
+  "safeguards": [
+    "Every post is logged in Airtable before it is published",
+    "Images are stored on Cloudinary, so posts never link to an expiring file",
+    "Tone and length are set in one config step, so output stays consistent"
+  ]
+}

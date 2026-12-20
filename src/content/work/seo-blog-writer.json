@@ -1,0 +1,77 @@
+{
+  "order": 3,
+  "title": "SEO blog drafts written from live search results",
+  "clinic": "Dental clinic marketing",
+  "image": "/images/work/seo-blog-writer.webp",
+  "imageAlt": "Screenshot of the n8n workflow: a 9 am schedule and a manual trigger read a Google Sheet, a code node picks the next pending topic and an If node stops with a Pushover alert when none is found. SerpAPI search results are normalized and passed to an AI Agent with a Groq chat model, a Google Gemini fallback model and a Structured Output Parser. HTTP requests fetch a Pexels image and create a draft post on the website, an If node checks the draft, then the sheet is updated and a Pushover message reports success or failure.",
+  "challenge": "A clinic blog needs regular, well-researched posts to rank, and nobody at the practice has time to research and write them.",
+  "solution": "Every morning the workflow takes the next topic from a sheet, studies what already ranks for it, writes an SEO draft with a cover image and saves it to the website as a draft for review.",
+  "lead": "A daily content workflow that researches each topic on Google, writes a structured SEO draft with AI, adds a cover image and saves it to the clinic's website as a draft, never as a live post.",
+  "channels": "Clinic website, Google Sheets, Pushover",
+  "tools": [
+    "n8n",
+    "SerpAPI",
+    "Groq",
+    "Google Gemini",
+    "Pexels",
+    "Google Sheets",
+    "Pushover"
+  ],
+  "problem": [
+    "Patients search for things like \"is teeth whitening safe\" or \"how long does an implant last\" before they choose a clinic. A clinic that answers those questions on its own blog gets found; most clinics post a few times and then stop.",
+    "Writing a useful post means checking what already ranks, working out what to cover and finding an image. That takes hours, so the blog goes quiet and the topics list just grows."
+  ],
+  "painPoints": [
+    "The blog stops after a few posts",
+    "Research for every post takes hours",
+    "Posts are written without checking what ranks",
+    "No one tracks which topics are done"
+  ],
+  "steps": [
+    {
+      "title": "Pick",
+      "node": "Schedule + Google Sheets + Code",
+      "text": "At 9 am the workflow reads the topic sheet and takes the next topic marked pending. If there is none, it sends a Pushover alert and stops."
+    },
+    {
+      "title": "Research",
+      "node": "SerpAPI + Code",
+      "text": "It searches Google for the topic through SerpAPI and keeps the useful parts of the top results: titles, snippets and related questions."
+    },
+    {
+      "title": "Write",
+      "node": "AI Agent + Groq + Gemini",
+      "text": "An AI agent writes the post from that research and returns a fixed structure: title, slug, meta description and body. If Groq fails, Gemini takes over."
+    },
+    {
+      "title": "Illustrate",
+      "node": "HTTP Request (Pexels)",
+      "text": "A matching cover photo is fetched from Pexels using the post's subject."
+    },
+    {
+      "title": "Save",
+      "node": "HTTP Request + If",
+      "text": "The post is created on the website as a draft. The workflow checks the draft exists before it marks the topic done in the sheet."
+    },
+    {
+      "title": "Report",
+      "node": "Google Sheets + Pushover",
+      "text": "The sheet row is updated with the result and a Pushover message says whether the draft was created or what failed."
+    }
+  ],
+  "before": [
+    "Blog posts written by hand, when someone has time",
+    "Topics chosen without looking at search results",
+    "No record of which topics were covered"
+  ],
+  "after": [
+    "A researched draft waits for review every morning",
+    "Each draft is based on what currently ranks",
+    "The sheet shows the status of every topic"
+  ],
+  "safeguards": [
+    "Posts are saved as drafts, so a person reviews every one before it goes live",
+    "A second AI model takes over if the first is unavailable",
+    "The topic is only marked done after the draft is confirmed, and every run sends a success or failure alert"
+  ]
+}
