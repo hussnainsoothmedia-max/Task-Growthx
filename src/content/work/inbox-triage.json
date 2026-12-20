@@ -1,0 +1,70 @@
+{
+  "order": 5,
+  "title": "Every incoming message sent to the right team",
+  "clinic": "Multi-location dental group",
+  "image": "/images/work/inbox-triage.svg",
+  "imageAlt": "n8n workflow: a webhook receives a message, code nodes normalize it and remove personal data, an AI agent with a fallback model checks it against a Google Sheet for repeats, new messages are saved and classified by a second AI step, and a switch posts each one to the Finance, Booking, Tech, Sales or Management Slack channel.",
+  "challenge": "Messages about bills, bookings, website problems, treatment enquiries and complaints all land in one inbox, and someone has to read and forward each one.",
+  "solution": "Each message is cleaned, stripped of personal data, checked for repeats, logged, then classified by AI and posted to the Slack channel of the team that handles it.",
+  "lead": "A triage workflow that reads every incoming message, removes personal data before any AI sees it, skips repeats, and posts it to the team that should answer.",
+  "channels": "Website forms, Slack",
+  "tools": [
+    "n8n",
+    "Google Gemini",
+    "Anthropic Claude",
+    "Google Sheets",
+    "Slack"
+  ],
+  "problem": [
+    "A dental group with several locations gets messages about everything: a question on an invoice, a request to move an appointment, a broken booking page, a patient asking about implants, a complaint for the practice manager. They arrive in one shared inbox.",
+    "Someone has to read each message, work out who it is for and forward it. When that person is busy, messages wait, the same enquiry sent twice gets answered twice, and complaints reach management late."
+  ],
+  "painPoints": [
+    "One shared inbox for every kind of message",
+    "Forwarding by hand delays the answer",
+    "The same enquiry handled twice",
+    "Complaints reach management late"
+  ],
+  "steps": [
+    {
+      "title": "Receive",
+      "node": "Webhook + Code",
+      "text": "Messages arrive from the website forms through a webhook, and a code step puts every source into the same shape: sender, subject, message and time."
+    },
+    {
+      "title": "Protect",
+      "node": "Code",
+      "text": "Before any AI step, personal details such as phone numbers, emails and dates of birth are removed or masked, so the models only see what they need."
+    },
+    {
+      "title": "Check",
+      "node": "AI Agent + Google Sheets",
+      "text": "An AI agent compares the message with what has already been logged and flags repeats. If Gemini is unavailable, a Claude model takes over."
+    },
+    {
+      "title": "Log",
+      "node": "Google Sheets",
+      "text": "New messages are saved to a sheet, so the team has one record of everything that came in. Repeats are skipped."
+    },
+    {
+      "title": "Route",
+      "node": "AI Agent + Switch + Slack",
+      "text": "A second AI step decides who the message is for, and it is posted to the Finance, Booking, Tech, Sales or Management channel in Slack."
+    }
+  ],
+  "before": [
+    "One person reads and forwards every message",
+    "Repeated enquiries are answered more than once",
+    "Complaints sit in the inbox with everything else"
+  ],
+  "after": [
+    "Each message reaches the right team on its own",
+    "Repeats are caught before anyone replies",
+    "Management sees complaints in their own channel"
+  ],
+  "safeguards": [
+    "Personal details are removed before any AI model sees the message",
+    "A second AI model takes over if the first is unavailable",
+    "Every message is logged, so nothing is lost if a Slack post fails"
+  ]
+}
