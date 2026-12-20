@@ -218,6 +218,66 @@
   }
 }
 
+/* Mega menu: the "See the ..." / "Related case study" / "All work" links are
+   small soft buttons too. The service-menu footer links (How I approach a
+   build, FAQ) stay quiet text links so the panel doesn't fill with buttons. */
+:root .nav-shell .mega-more,
+:root .nav-shell .mega-foot .mega-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background-image: var(--btn-soft);
+  background-size: 150% 100%;
+  background-position: 0% 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 121, 111, 0.14), 0 6px 16px -10px rgba(0, 40, 36, 0.55);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink, #102321);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-position 0.4s ease,
+    box-shadow 0.2s ease;
+}
+:root .nav-shell .mega-more:hover,
+:root .nav-shell .mega-foot .mega-all:hover {
+  background-position: 100% 50%;
+  color: var(--ink, #102321);
+  box-shadow: inset 0 0 0 1px rgba(0, 121, 111, 0.22), 0 10px 22px -12px rgba(0, 40, 36, 0.6);
+}
+:root .nav-shell .mega-more:focus-visible,
+:root .nav-shell .mega-foot .mega-all:focus-visible {
+  outline: 2px solid var(--btn-focus);
+  outline-offset: 3px;
+}
+:root .nav-shell .mega-foot .mega-all span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+:root .nav-shell .mega-foot .mega-all:hover span {
+  transform: translateX(3px);
+}
+/* "Related case study" sits next to "See the service": same button, a lighter fill */
+:root .nav-shell .mega-more--soft {
+  background-image: none;
+  background-color: #ffffff;
+  font-weight: 600;
+}
+:root .nav-shell .mega-pane-links {
+  gap: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .nav-shell .mega-more,
+  :root .nav-shell .mega-foot .mega-all,
+  :root .nav-shell .mega-foot .mega-all span {
+    transition: none;
+  }
+}
+
 /* Header: the "Book a discovery call" button lives in the burger menu below
    960px (the base rule in global.css loses to the :root .btn display above). */
 @media (max-width: 960px) {
