@@ -64,13 +64,13 @@ html {
 }
 
 /* links: the current one sits in a small glass pill */
-.nav-shell .nav-links a {
+.nav-shell .nav-links > li > a {
   border-radius: 12px;
   color: #3f5350;
 }
-.nav-shell .nav-links a:hover,
-.nav-shell .nav-links a[aria-current="true"],
-.nav-shell .nav-links a[aria-current="page"] {
+.nav-shell .nav-links > li > a:hover,
+.nav-shell .nav-links > li > a[aria-current="true"],
+.nav-shell .nav-links > li > a[aria-current="page"] {
   color: var(--ink);
   background: rgba(255, 255, 255, 0.72);
   box-shadow:
@@ -135,4 +135,282 @@ html {
     width: 42px;
     height: 42px;
   }
+}
+
+/* =================== Mega menu ===================
+   Services and Work open a glass panel that spans the bar's full width.
+   Each trigger is a button (disclosure pattern); the panel is hidden until
+   opened by click, hover (mouse only) or the Down arrow. See nav.js. */
+
+.nav-shell .nav-links > li {
+  position: static;
+}
+.nav-shell .nav-links > li > a,
+.nav-shell .mega-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: #3f5350;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.nav-shell .mega-trigger:hover,
+.nav-shell .mega-trigger[aria-expanded="true"],
+.nav-shell .mega-trigger[aria-current] {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 1px 3px rgba(0, 40, 36, 0.08);
+}
+.nav-shell .nav-links > li > a:focus-visible,
+.nav-shell .mega-trigger:focus-visible,
+.nav-shell .mega a:focus-visible,
+.nav-shell .m-group:focus-visible {
+  outline: 2px solid var(--accent-ai);
+  outline-offset: 2px;
+}
+
+/* small chevron, drawn with borders so there is no icon dependency */
+.nav-shell .chev {
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.6;
+  transition: transform 0.2s ease;
+}
+.nav-shell [aria-expanded="true"] > .chev {
+  transform: translateY(3px) rotate(-135deg);
+}
+
+/* the panel */
+.nav-shell .mega {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 2;
+  padding: 10px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 20px;
+  /* solid: a backdrop-filter nested inside the glass bar cannot blur the page behind it */
+  background: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 48px -20px rgba(0, 40, 36, 0.35),
+    0 2px 6px -2px rgba(0, 40, 36, 0.08);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+/* invisible bridge over the 8px gap so the pointer can travel from trigger to panel */
+.nav-shell .mega::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+}
+.nav-shell .has-mega.open .mega {
+  opacity: 1;
+  transform: none;
+}
+
+.nav-shell .mega-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 10px;
+}
+.nav-shell .mega-main {
+  padding: 14px 10px 10px;
+}
+.nav-shell .mega-eyebrow {
+  margin: 0 0 8px;
+  padding-inline: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+.nav-shell .mega-list {
+  display: grid;
+  gap: 2px;
+}
+.nav-shell .mega-list--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.nav-shell .mega-list--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 8px;
+}
+
+/* a row: number + title + one line */
+.nav-shell .mega-list a,
+.nav-shell .mega-side-link,
+.nav-shell .mega-foot a {
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.nav-shell .mega-list a,
+.nav-shell .mega-side-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: 14px;
+  box-shadow: none;
+}
+.nav-shell .mega-list a:hover,
+.nav-shell .mega-side-link:hover {
+  background: var(--canvas);
+  box-shadow: none;
+}
+.nav-shell .mega-num {
+  flex: none;
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-ai);
+}
+.nav-shell .mega-txt,
+.nav-shell .mega-side-link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.nav-shell .mega-txt b,
+.nav-shell .mega-side-link b {
+  font-weight: 600;
+  letter-spacing: -0.1px;
+}
+.nav-shell .mega-txt span,
+.nav-shell .mega-side-link span:not([aria-hidden]) {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.nav-shell .mega-foot {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}
+.nav-shell .mega-foot a {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.nav-shell .mega-foot a:hover {
+  color: var(--ink);
+  background: var(--canvas);
+  box-shadow: none;
+}
+
+/* right column: dark CTA card (Services) or plain side links (Work) */
+.nav-shell .mega-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border-radius: 14px;
+  background: var(--inverse-canvas);
+  color: var(--inverse-ink);
+}
+.nav-shell .mega-card .mega-eyebrow {
+  padding: 0;
+  color: var(--accent-ai);
+}
+.nav-shell .mega-card-h {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+.nav-shell .mega-card-p {
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.68);
+}
+.nav-shell .mega-card .btn {
+  margin-top: auto;
+  justify-content: center;
+}
+.nav-shell .mega-side {
+  padding: 14px 10px 10px;
+  border-radius: 14px;
+  background: var(--canvas);
+}
+.nav-shell .mega-side-link:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 1180px) {
+  .nav-shell .mega-grid {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-shell .mega {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* =================== Mobile menu groups =================== */
+.nav-shell .m-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: none;
+  font: inherit;
+  font-size: 20px;
+  letter-spacing: -0.2px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.nav-shell .m-group .chev {
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+}
+.nav-shell .mobile-menu .m-sub {
+  padding: 4px 0 8px 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+.nav-shell .mobile-menu .m-sub a:not(.btn) {
+  padding: 10px 0;
+  border-bottom: 0;
+  font-size: 16px;
+  color: var(--ink-muted);
 }

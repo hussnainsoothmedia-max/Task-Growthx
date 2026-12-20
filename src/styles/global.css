@@ -334,7 +334,7 @@
     display: flex;
     gap: var(--space-xxs);
   }
-  .nav-links a {
+  .nav-links > li > a {
     display: inline-block;
     padding: 8px 12px;
     border-radius: var(--radius-md);
@@ -345,11 +345,11 @@
       color 0.2s ease,
       background-color 0.2s ease;
   }
-  .nav-links a:hover {
+  .nav-links > li > a:hover {
     color: var(--ink);
     background: var(--surface-1);
   }
-  .nav-links a[aria-current="true"] {
+  .nav-links > li > a[aria-current="true"] {
     color: var(--ink);
     background: var(--surface-1);
   }
@@ -1541,7 +1541,7 @@
     .nav-links {
       gap: 0;
     }
-    .nav-links a {
+    .nav-links > li > a {
       padding: 8px 9px;
     }
     .hero-grid {
@@ -2445,11 +2445,11 @@
     border-radius: 8px;
   }
 
-  /* Menu: 8 links fit from 1201px; below that they move into the burger menu */
-  .nav-links a[aria-current="page"] {
+  /* Menu: the 5 links fit from 1025px; below that they move into the burger menu */
+  .nav-links > li > a[aria-current="page"] {
     color: var(--ink);
   }
-  @media (max-width: 1200px) {
+  @media (max-width: 1024px) {
     .nav-links {
       display: none;
     }

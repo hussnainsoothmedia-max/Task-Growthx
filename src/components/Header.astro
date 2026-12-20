@@ -1,61 +1,131 @@
 ---
 import { CAL_URL } from "../config";
+import { caseStudies } from "../data/caseStudies";
 const { base = "" } = Astro.props;
 
-// Menu items in page order. `sec` links to a homepage section; `href` to a page.
-const items = [
-  { label: "Home", sec: "hero" },
-  { label: "Services", sec: "services" },
-  { label: "Work", sec: "work" },
-  { label: "Approach", sec: "why" },
-  { label: "Process", sec: "process" },
-  { label: "About", sec: "about" },
-  { label: "FAQ", sec: "faq" },
-  { label: "Blog", href: "/blog/" },
+// Five top-level items. Services and Work open a mega panel; the rest are plain links.
+// `sec` links to a homepage section (and drives the scroll highlight); `href` to a page.
+const services = [
+  { n: "01", label: "Online booking", text: "Patients book from web, Google or WhatsApp." },
+  { n: "02", label: "Reminders & no-shows", text: "One-tap confirm, cancelled slots to the waitlist." },
+  { n: "03", label: "Patient recall", text: "Personal check-up messages, then a review request." },
+  { n: "04", label: "AI front-desk assistant", text: "Answers hours, prices and directions. Clinical goes to staff." },
 ];
+const work = caseStudies.slice(0, 3).map((c) => ({ href: `/work/${c.slug}/`, label: c.title, text: c.clinic }));
+
 const path = Astro.url.pathname;
-const link = (it: (typeof items)[number]) => (it.href ? it.href : base + "#" + it.sec);
-const current = (it: (typeof items)[number]) => (it.href && path.startsWith(it.href) ? "page" : undefined);
+const sec = (id: string) => base + "#" + id;
+const onPage = (prefix: string) => (path.startsWith(prefix) ? "page" : undefined);
 ---
 <header class="nav-shell" id="top">
   <div class="wrap">
     <nav class="nav" aria-label="Main">
-      <a class="nav-brand" href={base + "#hero"} aria-label="Hussnain Ahmad home">
-        <svg
-          class="logo"
-          viewBox="0 0 380 64"
-          role="img"
-          aria-label="Hussnain Ahmad"
-        >
+      <a class="nav-brand" href={sec("hero")} aria-label="Hussnain Ahmad home">
+        <svg class="logo" viewBox="0 0 380 64" role="img" aria-label="Hussnain Ahmad">
           <use href="#tgx-logo"></use>
         </svg>
       </a>
+
       <ul class="nav-links">
-        {items.map((it) => (
-          <li><a href={link(it)} data-sec={it.sec} aria-current={current(it)}>{it.label}</a></li>
-        ))}
+        <li class="has-mega">
+          <button class="mega-trigger" type="button" aria-expanded="false" aria-controls="mega-services" data-sec="services">
+            Services<span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="mega" id="mega-services" hidden>
+            <div class="mega-grid">
+              <div class="mega-main">
+                <p class="mega-eyebrow">What I automate</p>
+                <ul class="mega-list mega-list--2">
+                  {services.map((s) => (
+                    <li>
+                      <a href={sec("services")}>
+                        <span class="mega-num">{s.n}</span>
+                        <span class="mega-txt"><b>{s.label}</b><span>{s.text}</span></span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div class="mega-foot">
+                  <a href={sec("why")}>How I approach a build</a>
+                  <a href={sec("faq")}>Common questions</a>
+                </div>
+              </div>
+              <aside class="mega-card">
+                <p class="mega-eyebrow">Not sure where to start?</p>
+                <p class="mega-card-h">Most clinics begin with one workflow.</p>
+                <p class="mega-card-p">A 30-minute call to find the job that costs your front desk the most time.</p>
+                <a class="btn btn--secondary" href={CAL_URL}>Book a discovery call</a>
+              </aside>
+            </div>
+          </div>
+        </li>
+
+        <li class="has-mega">
+          <button class="mega-trigger" type="button" aria-expanded="false" aria-controls="mega-work" data-sec="work" aria-current={onPage("/work/")}>
+            Work<span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="mega" id="mega-work" hidden>
+            <div class="mega-grid">
+              <div class="mega-main">
+                <p class="mega-eyebrow">Clinic automations</p>
+                <ul class="mega-list mega-list--3">
+                  {work.map((w, i) => (
+                    <li>
+                      <a href={w.href}>
+                        <span class="mega-num">{String(i + 1).padStart(2, "0")}</span>
+                        <span class="mega-txt"><b>{w.label}</b><span>{w.text}</span></span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <aside class="mega-side">
+                <p class="mega-eyebrow">More work</p>
+                <a class="mega-side-link" href="/work/#websites"><b>Website projects</b><span>Design and development for client sites.</span></a>
+                <a class="mega-side-link" href="/work/"><b>All work <span aria-hidden="true">&rarr;</span></b><span>Every case study on one page.</span></a>
+              </aside>
+            </div>
+          </div>
+        </li>
+
+        <li><a href={sec("process")} data-sec="process">Process</a></li>
+        <li><a href={sec("about")} data-sec="about">About</a></li>
+        <li><a href="/blog/" aria-current={onPage("/blog/")}>Blog</a></li>
       </ul>
+
       <div class="nav-actions">
         <a class="btn btn--primary" href={CAL_URL}
           >Book a discovery call
           <span class="arr" aria-hidden="true">&rarr;</span></a
         >
-        <button
-          class="menu-btn"
-          id="menu-btn"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          aria-label="Open menu"
-        >
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
           <span></span>
         </button>
       </div>
     </nav>
+
     <div class="mobile-menu" id="mobile-menu" hidden>
       <ul>
-        {items.map((it) => <li><a href={link(it)} aria-current={current(it)}>{it.label}</a></li>)}
-        <li><a href="/contact/">Contact</a></li>
+        <li>
+          <button class="m-group" type="button" aria-expanded="false" aria-controls="m-services">Services<span class="chev" aria-hidden="true"></span></button>
+          <ul class="m-sub" id="m-services" hidden>
+            {services.map((s) => <li><a href={sec("services")}>{s.label}</a></li>)}
+            <li><a href={sec("why")}>How I approach a build</a></li>
+          </ul>
+        </li>
+        <li>
+          <button class="m-group" type="button" aria-expanded="false" aria-controls="m-work">Work<span class="chev" aria-hidden="true"></span></button>
+          <ul class="m-sub" id="m-work" hidden>
+            {work.map((w) => <li><a href={w.href}>{w.label}</a></li>)}
+            <li><a href="/work/#websites">Website projects</a></li>
+            <li><a href="/work/">All work</a></li>
+          </ul>
+        </li>
+        <li><a href={sec("process")}>Process</a></li>
+        <li><a href={sec("about")}>About</a></li>
+        <li><a href="/blog/" aria-current={onPage("/blog/")}>Blog</a></li>
+        <li><a href={sec("faq")}>FAQ</a></li>
+        <li><a href="/contact/" aria-current={onPage("/contact/")}>Contact</a></li>
       </ul>
       <a class="btn btn--primary" href={CAL_URL}>Book a discovery call</a>
     </div>

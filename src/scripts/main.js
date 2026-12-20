@@ -41,18 +41,19 @@ import "./nav.js";
 
     if ("IntersectionObserver" in window) {
       // Active nav link
-      var links = document.querySelectorAll(".nav-links a[data-sec]");
+      var links = document.querySelectorAll(".nav-links [data-sec]");
       var map = {
-        hero: "hero",
-        trust: "hero",
-        problem: "hero",
+        // sections with no menu item of their own clear the highlight
+        hero: "none",
+        trust: "none",
+        problem: "none",
         services: "services",
         work: "work",
-        why: "why",
+        why: "none",
         process: "process",
         about: "about",
-        faq: "faq",
-        contact: "contact",
+        faq: "none",
+        contact: "none",
       };
       var io3 = new IntersectionObserver(
         function (entries) {
