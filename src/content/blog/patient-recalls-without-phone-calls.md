@@ -43,4 +43,4 @@ Use each patient's preferred channel, honour opt-outs immediately, and keep clin
 
 ---
 
-There is a full version of this in the [recalls and reviews case study](/work/recalls-and-reviews/).
+You can see the workflows I have built on the [work page](/work/).

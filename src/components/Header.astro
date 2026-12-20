@@ -68,7 +68,7 @@ const onPage = (prefix: string) => (path.startsWith(prefix) ? "page" : undefined
             <div class="mega-grid">
               <div class="mega-main">
                 <p class="mega-eyebrow">Clinic automations</p>
-                <ul class="mega-list mega-list--3">
+                <ul class="mega-list mega-list--cols" style={`--cols: ${work.length}`}>
                   {work.map((w, i) => (
                     <li>
                       <a href={w.href}>

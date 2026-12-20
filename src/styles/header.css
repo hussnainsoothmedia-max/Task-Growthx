@@ -253,8 +253,8 @@ html {
   display: grid;
   gap: 2px;
 }
-.nav-shell .mega-list--3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.nav-shell .mega-list--cols {
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   gap: 8px;
 }
 .nav-shell .mega-list--2 {

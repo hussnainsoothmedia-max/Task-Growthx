@@ -1,6 +1,6 @@
 // Projects ("Selected work"). Each project is one JSON file in
 // src/content/work/, edited from the admin panel at /admin.
-// The file name is the URL: enquiry-to-booking.json -> /work/enquiry-to-booking/
+// The file name is the URL: knowledge-assistant.json -> /work/knowledge-assistant/
 // The home page cards, the Work page and every case study page read from here.
 
 export interface CaseStep {

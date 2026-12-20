@@ -46,4 +46,4 @@ Begin with booking and the most common questions only. Read the conversations fo
 
 ---
 
-The [enquiry-to-booking case study](/work/enquiry-to-booking/) shows how I set these limits in a real workflow. Questions? [Get in touch](/contact/).
+The [clinic knowledge assistant case study](/work/knowledge-assistant/) shows how I keep an AI assistant to the clinic's own information and hand the rest to staff. Questions? [Get in touch](/contact/).

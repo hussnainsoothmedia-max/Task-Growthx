@@ -40,3 +40,8 @@
     Header set Access-Control-Allow-Origin "*"
   </FilesMatch>
 </IfModule>
+
+# Removed demo case studies: send old links to the work page
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/work/(enquiry-to-booking|reminders-refill-slots|recalls-and-reviews)/?$ /work/
+</IfModule>
