@@ -1,0 +1,71 @@
+{
+  "order": 4,
+  "title": "AI assistant that answers from your clinic's own documents",
+  "clinic": "Dental clinic front desk",
+  "image": "/images/work/knowledge-assistant.svg",
+  "imageAlt": "n8n RAG workflow in two lanes: uploaded clinic documents are split, embedded with Gemini and stored in Pinecone; a patient's chat message goes to an AI agent that searches the same Pinecone index and replies with the answer and its source.",
+  "challenge": "Reception answers the same questions about hours, prices, insurance and aftercare all day, and a generic chatbot makes answers up.",
+  "solution": "The clinic uploads its own documents, and an AI agent answers patients only from what those documents say, passing anything else to the team.",
+  "lead": "A chat assistant that learns from the clinic's own price list, FAQs and policies, answers patients from those documents only, and hands the rest to staff.",
+  "channels": "Website chat",
+  "tools": [
+    "n8n",
+    "Google Gemini",
+    "Gemini embeddings",
+    "Pinecone",
+    "n8n Chat",
+    "n8n Form"
+  ],
+  "problem": [
+    "Most messages a clinic gets are not bookings. They are questions: are you open on Saturday, how much is a cleaning, do you take my insurance, what should I do after an extraction. Reception answers them one by one, often the same question many times a day.",
+    "A general-purpose chatbot doesn't know the clinic's prices or policies, so it guesses. A wrong price or a made-up policy costs more trust than no answer at all."
+  ],
+  "painPoints": [
+    "Same questions answered by hand all day",
+    "Answers differ depending on who replies",
+    "Generic chatbots invent prices and policies",
+    "Updating a bot means calling a developer"
+  ],
+  "steps": [
+    {
+      "title": "Upload",
+      "node": "n8n Form",
+      "text": "Staff upload the clinic's documents through a simple form: price list, opening hours, treatment FAQs, insurance and aftercare sheets."
+    },
+    {
+      "title": "Learn",
+      "node": "Data Loader + Gemini embeddings",
+      "text": "Each document is split into short passages, turned into embeddings with Gemini and stored in a Pinecone index."
+    },
+    {
+      "title": "Ask",
+      "node": "Chat trigger",
+      "text": "A patient asks a question in the website chat. The conversation keeps its context, so follow-up questions make sense."
+    },
+    {
+      "title": "Search",
+      "node": "AI Agent + Pinecone",
+      "text": "The agent searches the same index for the passages that match the question, using the same embedding model the documents were stored with."
+    },
+    {
+      "title": "Answer",
+      "node": "Google Gemini",
+      "text": "The reply is written only from the passages it found. If the documents don't cover the question, or it is clinical, the patient is pointed to the team."
+    }
+  ],
+  "before": [
+    "Reception answers every question by hand",
+    "Answers depend on who is on shift",
+    "Changing what a bot says needs a developer"
+  ],
+  "after": [
+    "Common questions are answered at any hour",
+    "Every answer comes from the clinic's own documents",
+    "Staff change answers by uploading a new document"
+  ],
+  "safeguards": [
+    "The agent answers only from the clinic's documents and says so when it doesn't know",
+    "Clinical questions are never answered by the AI and go to the team",
+    "Only staff can upload documents to the knowledge base"
+  ]
+}

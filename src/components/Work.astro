@@ -15,7 +15,9 @@ import "../styles/work.css";
 
     <div class="work-grid">
       {caseStudies.map((cs, i) => {
-        const wide = i === 0;
+        // first card is wide; the last one too when it would sit alone in its row
+        const last = caseStudies.length - 1;
+        const wide = i === 0 || (i === last && last % 2 === 1);
         const shot = (
           <a class="project-shot" href={`/work/${cs.slug}/`} tabindex="-1" aria-hidden="true">
             <img src={cs.image} alt="" width="1200" height="560" loading="lazy" decoding="async" />
