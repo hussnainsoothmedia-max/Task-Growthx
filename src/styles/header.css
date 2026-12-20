@@ -1,0 +1,138 @@
+/* =================== Header: liquid glass ===================
+   The nav floats as a rounded glass bar: a translucent frosted fill, a bright
+   top edge and a soft highlight, so the page shows through as you scroll
+   (light sections and the dark page heroes alike). Loaded after global.css. */
+
+:root {
+  --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.42) 100%);
+  --glass-fill-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.74) 100%);
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(16, 35, 33, 0.06),
+    0 12px 32px -14px rgba(0, 40, 36, 0.28),
+    0 2px 6px -2px rgba(0, 40, 36, 0.08);
+}
+html {
+  scroll-padding-top: 96px;
+}
+
+.nav-shell {
+  top: env(safe-area-inset-top, 0px);
+  background: transparent;
+  padding: 10px 0 8px;
+}
+.nav-shell.scrolled {
+  box-shadow: none;
+}
+
+/* the bar */
+.nav-shell .nav {
+  position: relative;
+  isolation: isolate;
+  height: 64px;
+  padding: 0 10px 0 18px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: var(--glass-shadow);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+/* specular highlight: light caught on the upper-left of the glass */
+.nav-shell .nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 120% at 12% -30%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(60% 90% at 100% 130%, rgba(0, 169, 157, 0.1) 0%, rgba(0, 169, 157, 0) 60%);
+}
+.nav-shell.scrolled .nav {
+  background: var(--glass-fill-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(16, 35, 33, 0.06),
+    0 18px 40px -16px rgba(0, 40, 36, 0.35),
+    0 2px 6px -2px rgba(0, 40, 36, 0.1);
+}
+
+/* links: the current one sits in a small glass pill */
+.nav-shell .nav-links a {
+  border-radius: 12px;
+  color: #3f5350;
+}
+.nav-shell .nav-links a:hover,
+.nav-shell .nav-links a[aria-current="true"],
+.nav-shell .nav-links a[aria-current="page"] {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 1px 3px rgba(0, 40, 36, 0.08);
+}
+
+:root .nav-shell .nav-actions .btn {
+  border-radius: 14px;
+}
+
+/* burger button */
+.nav-shell .menu-btn {
+  border: 1px solid var(--glass-edge);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* mobile menu: its own glass sheet under the bar */
+.nav-shell .mobile-menu {
+  margin-top: 8px;
+  padding: 6px 20px 20px;
+  border: 1px solid var(--glass-edge);
+  border-top-color: var(--glass-edge);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.8) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: var(--glass-shadow);
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+}
+.nav-shell .mobile-menu li:last-child a:not(.btn) {
+  border-bottom: 0;
+}
+
+/* browsers without backdrop-filter get a near-solid bar so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-shell .nav,
+  .nav-shell .mobile-menu {
+    background: rgba(255, 255, 255, 0.95);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nav-shell .nav,
+  .nav-shell .mobile-menu {
+    background: rgba(255, 255, 255, 0.97);
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-shell {
+    padding-top: 8px;
+  }
+  .nav-shell .nav {
+    height: 58px;
+    padding: 0 7px 0 14px;
+    border-radius: 18px;
+  }
+  .nav-shell .menu-btn {
+    width: 42px;
+    height: 42px;
+  }
+}
