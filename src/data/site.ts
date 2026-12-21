@@ -25,6 +25,7 @@ export const BUSINESS = {
     "https://www.linkedin.com/in/hussnaincode/",
     "https://www.instagram.com/hussnaincode/",
     "https://www.youtube.com/@HussnainCode",
+    "https://dribbble.com/hussnaincode",
   ] as string[],
 };
 

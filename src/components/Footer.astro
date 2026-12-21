@@ -1,18 +1,13 @@
 ---
 import { CAL_URL } from "../config";
 import { BUSINESS, PHONE_DISPLAY, WHATSAPP_URL } from "../data/site";
+import { net } from "../data/social";
 import "../styles/whatsapp.css";
+import "../styles/footer.css";
 const { base = "" } = Astro.props;
 
-// "https://www.linkedin.com/in/x" -> "LinkedIn"
-const NAMES: Record<string, string> = {
-  linkedin: "LinkedIn", instagram: "Instagram", youtube: "YouTube", github: "GitHub",
-  x: "X", twitter: "X", facebook: "Facebook", upwork: "Upwork", tiktok: "TikTok", fiverr: "Fiverr",
-};
-const label = (u: string) => {
-  const host = new URL(u).hostname.replace(/^www\./, "").split(".")[0];
-  return NAMES[host] ?? host.charAt(0).toUpperCase() + host.slice(1);
-};
+const location = [BUSINESS.address.city, "Pakistan"].filter(Boolean).join(", ");
+const year = new Date().getFullYear();
 ---
 <footer class="footer" aria-labelledby="foot-h">
   <div class="wrap">
@@ -20,23 +15,37 @@ const label = (u: string) => {
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="foot-logo" href={base + "#hero"}>
-          <img src="/favicon.svg" alt="" width="32" height="32" />
+          <img src="/favicon.svg" alt="" width="36" height="36" />
           <span>Hussnain Ahmad</span>
         </a>
         <p>AI automation for dental clinics: online booking, reminders, recalls and front-desk workflows, built on n8n.</p>
+        <a class="btn btn--secondary foot-cta" href={CAL_URL}>Book a discovery call</a>
+        {BUSINESS.sameAs.length > 0 && (
+          <ul class="foot-social" aria-label="Profiles">
+            {BUSINESS.sameAs.map((u) => {
+              const n = net(u);
+              return (
+                <li>
+                  <a href={u} target="_blank" rel="me noopener" aria-label={n.name} title={n.name}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={n.icon} /></svg>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
+      <nav class="foot-col" aria-labelledby="foot-nav-h">
+        <h3 id="foot-nav-h">Navigation</h3>
+        <ul><li><a href={base + "#hero"}>Home</a></li><li><a href="/about/">About</a></li><li><a href={base + "#services"}>Services</a></li><li><a href={base + "#process"}>Process</a></li><li><a href={base + "#work"}>Selected work</a></li><li><a href="/blog/">Blog</a></li></ul>
+      </nav>
       <div class="foot-col">
-        <h4>Navigation</h4>
-        <ul><li><a href={base + "#hero"}>Home</a></li><li><a href="/about/">About</a></li><li><a href={base + "#services"}>Services</a></li><li><a href={base + "#process"}>Process</a></li><li><a href={base + "#work"}>Selected work</a></li><li><a href="/contact/">Contact</a></li></ul>
-      </div>
-      <div class="foot-col">
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul><li><a href={base + "#services"}>Online booking</a></li><li><a href={base + "#services"}>Reminders &amp; no-shows</a></li><li><a href={base + "#services"}>Recall &amp; reactivation</a></li><li><a href={base + "#services"}>AI front-desk assistant</a></li></ul>
       </div>
       <div class="foot-col">
-        <h4>Contact</h4>
+        <h3>Contact</h3>
         <ul>
-          <li><a href={CAL_URL}>Book a discovery call</a></li>
           {BUSINESS.email && <li><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></li>}
           {WHATSAPP_URL && (
             <li>
@@ -47,14 +56,15 @@ const label = (u: string) => {
               </a>
             </li>
           )}
-          <li><a href="/contact/">Contact</a></li>
+          {location && <li class="foot-loc">{location}</li>}
+          <li><a href="/contact/">All contact options</a></li>
         </ul>
       </div>
     </div>
     <p class="foot-word" aria-hidden="true">Hussnain<span>.</span></p>
     <div class="foot-base">
-      <span>&copy; 2026 Hussnain Ahmad. All rights reserved.</span>
-      <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+      <span>&copy; {year} Hussnain Ahmad. All rights reserved.</span>
+      <span class="foot-legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#" class="foot-top">Back to top <span aria-hidden="true">&uarr;</span></a></span>
     </div>
   </div>
 </footer>
