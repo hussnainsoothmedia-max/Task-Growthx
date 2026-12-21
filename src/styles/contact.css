@@ -200,7 +200,7 @@ a.ct-method:hover .ct-go,
 }
 .ct-social-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-md);
 }
 .ct-social-card {
@@ -248,7 +248,8 @@ a.ct-method:hover .ct-go,
 }
 
 @media (max-width: 1100px) {
-  .ct-methods {
+  .ct-methods,
+  .ct-social-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
