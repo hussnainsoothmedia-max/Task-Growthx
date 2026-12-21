@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Signal Lab Recorder (demo only)",
+  "version": "0.1.0",
+  "description": "Reads price ticks already shown in your own Quotex DEMO tab and sends them to Signal Lab on localhost. Never trades.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://localhost:3000/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Signal Lab" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://qxbroker.com/*",
+        "https://*.qxbroker.com/*",
+        "https://quotex.com/*",
+        "https://*.quotex.com/*",
+        "https://quotex.io/*",
+        "https://*.quotex.io/*",
+        "https://market-qx.pro/*",
+        "https://*.market-qx.pro/*"
+      ],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://qxbroker.com/*",
+        "https://*.qxbroker.com/*",
+        "https://quotex.com/*",
+        "https://*.quotex.com/*",
+        "https://quotex.io/*",
+        "https://*.quotex.io/*",
+        "https://market-qx.pro/*",
+        "https://*.market-qx.pro/*"
+      ],
+      "js": ["parser.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

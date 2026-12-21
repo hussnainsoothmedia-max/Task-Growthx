@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Signal Lab</title>
+  <style>
+    body { font: 13px/1.45 system-ui, sans-serif; width: 300px; margin: 12px; color: #111; }
+    h1 { font-size: 14px; margin: 0 0 8px; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; }
+    dt { color: #555; }
+    dd { margin: 0; font-variant-numeric: tabular-nums; }
+    .bad { color: #b91c1c; font-weight: 600; }
+    .ok { color: #15803d; font-weight: 600; }
+    .note { margin-top: 10px; color: #555; font-size: 12px; }
+    #error { margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Signal Lab recorder</h1>
+  <dl>
+    <dt>Server</dt><dd id="server">checking…</dd>
+    <dt>Demo page</dt><dd id="demo">–</dd>
+    <dt>Frames seen</dt><dd id="frames">–</dd>
+    <dt>Ticks parsed</dt><dd id="parsed">–</dd>
+    <dt>Ticks sent</dt><dd id="sent">–</dd>
+    <dt>Queued / dropped</dt><dd id="queue">–</dd>
+    <dt>Format errors</dt><dd id="schema">–</dd>
+  </dl>
+  <div id="error" class="bad"></div>
+  <p class="note">Records only. Never places trades. Demo pages only.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

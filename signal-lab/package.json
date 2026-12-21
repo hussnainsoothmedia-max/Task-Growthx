@@ -1,0 +1,16 @@
+{
+  "name": "signal-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Records Quotex DEMO chart ticks locally and honestly tests whether simple signals beat breakeven. Research tool only; never trades.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node --watch --disable-warning=ExperimentalWarning src/server.js",
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\"",
+    "import": "node scripts/import-csv.js"
+  }
+}
