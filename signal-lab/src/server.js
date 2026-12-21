@@ -10,6 +10,9 @@
 //   POST /api/heartbeat  {...capture stats}
 //   POST /api/import/csv  raw CSV body (see src/csv.js)
 //   PUT  /api/assets/:asset  {market_type: "OTC" | "REAL"}   manual override
+//   GET  /api/strategies                  the signals under test
+//   GET  /api/signals?asset=&strategy=&status=&limit=   signal log (never traded)
+//   GET  /api/signals/summary             raw counts per strategy x expiry x OTC/REAL
 
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
@@ -19,6 +22,8 @@ import { Ingestor } from './ingest.js';
 import { parseCsv } from './csv.js';
 import { buildLiveCandle } from './candles.js';
 import { MARKET_TYPES } from './assets.js';
+import { SignalEngine } from './engine.js';
+import { STRATEGIES } from './strategies.js';
 
 class HttpError extends Error {
   constructor(status, message) {
@@ -71,7 +76,11 @@ function originAllowed(origin) {
 export function createApp(cfg = loadConfig(), { log = console } = {}) {
   const store = openStore(cfg.dbPath);
   const ingestor = new Ingestor(store, cfg, { log });
+  const engine = new SignalEngine(store, cfg, { log });
+  ingestor.onAssetUpdated = (asset) => engine.step(asset);
   const { q } = store;
+  // Catch up on data recorded before this start (or before the engine existed).
+  for (const a of q.listAssets.all()) engine.step(a.asset);
 
   async function handle(req, res) {
     const url = new URL(req.url, 'http://localhost');
@@ -84,9 +93,10 @@ export function createApp(cfg = loadConfig(), { log = console } = {}) {
     if (req.method === 'GET' && path === '/') {
       return send(res, 200, {
         app: 'signal-lab',
-        stage: 1,
-        note: 'Research tool. Records demo chart data. Never places trades. Dashboard arrives in stage 3.',
-        endpoints: ['/api/health', '/api/status', '/api/quality', '/api/candles?asset=EURUSD_otc&tf=1m', '/api/errors'],
+        stage: 2,
+        note: 'Research tool. Records demo chart data and logs test signals. Never places trades. Results page arrives in stage 3.',
+        endpoints: ['/api/health', '/api/status', '/api/quality', '/api/candles?asset=EURUSD_otc&tf=1m', '/api/errors',
+          '/api/strategies', '/api/signals', '/api/signals/summary'],
       });
     }
     if (req.method === 'GET' && path === '/api/health') return send(res, 200, { ok: true });
@@ -167,6 +177,28 @@ export function createApp(cfg = loadConfig(), { log = console } = {}) {
       return send(res, 200, { kind: 'ticks', ...summary });
     }
 
+    if (req.method === 'GET' && path === '/api/strategies') {
+      return send(res, 200, {
+        signalTf: cfg.signalTf,
+        expiries: cfg.expiries,
+        strategies: STRATEGIES.map((s) => ({ id: s.id, label: s.label, lookback: s.lookback, baseline: !!s.baseline })),
+      });
+    }
+
+    if (req.method === 'GET' && path === '/api/signals') {
+      const p = url.searchParams;
+      const limit = Math.min(Number(p.get('limit')) || 200, 5000);
+      const rows = q.listSignals.all(p.get('asset'), p.get('strategy'), p.get('status'), limit);
+      return send(res, 200, rows.map((r) => ({ ...r })));
+    }
+
+    if (req.method === 'GET' && path === '/api/signals/summary') {
+      return send(res, 200, {
+        note: 'Counts only. Win rates are shown in stage 3 together with n, a 95% confidence interval and the breakeven line.',
+        rows: q.signalSummary.all().map((r) => ({ ...r })),
+      });
+    }
+
     const m = path.match(/^\/api\/assets\/(.+)$/);
     if (req.method === 'PUT' && m) {
       const asset = decodeURIComponent(m[1]);
@@ -188,7 +220,7 @@ export function createApp(cfg = loadConfig(), { log = console } = {}) {
     });
   });
 
-  return { server, store, ingestor, close: () => new Promise((r) => server.close(() => { store.close(); r(); })) };
+  return { server, store, ingestor, engine, close: () => new Promise((r) => server.close(() => { store.close(); r(); })) };
 }
 
 // Run directly: node src/server.js

@@ -45,5 +45,10 @@ export function loadConfig(env = process.env) {
     minClockSamples: 5,
 
     maxBodyBytes: 50 * 1024 * 1024,
+
+    // Signals are evaluated at every close of a candle of this timeframe...
+    signalTf: env.SIGNAL_TF || '1m',
+    // ...and each signal is tested at each of these expiries (multiples of signalTf).
+    expiries: (env.EXPIRIES || '1m,5m,15m').split(',').map((s) => s.trim()),
   };
 }

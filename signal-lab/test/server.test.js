@@ -63,3 +63,29 @@ test('market type can be overridden', async () => {
   const status = await (await fetch(base + '/api/status')).json();
   assert.equal(status.assets.find((a) => a.asset === 'GOLD').market_type, 'OTC');
 });
+
+test('signal endpoints: strategies, log with filters, summary with counts only', async () => {
+  const strategies = await (await fetch(`${base}/api/strategies`)).json();
+  assert.deepEqual(strategies.strategies.map((s) => s.id), ['rsi14_meanrev', 'ema9_21_cross', 'prev_candle', 'random']);
+  assert.deepEqual(strategies.expiries, ['1m', '5m', '15m']);
+
+  const ticks = [];
+  let p = 1.2;
+  for (let t = 0; t < 40 * 60_000; t += 500) {
+    p = +(p + (Math.sin(t / 7_000) * 0.00005)).toFixed(6);
+    ticks.push({ asset: 'USDJPY', ts: T0 + 3_600_000 + t, price: p });
+  }
+  assert.equal((await postJson('/api/ticks', { source: 'test', ticks })).status, 200);
+
+  const log = await (await fetch(`${base}/api/signals?asset=USDJPY&strategy=random&limit=5`)).json();
+  assert.equal(log.length, 5);
+  assert.ok(log.every((s) => s.asset === 'USDJPY' && s.strategy === 'random' && s.market_type === 'REAL'));
+
+  const all = await (await fetch(`${base}/api/signals?limit=5000`)).json();
+  assert.ok(all.some((s) => s.asset === 'EURUSD_otc'), 'no filter returns every asset');
+
+  const summary = await (await fetch(`${base}/api/signals/summary`)).json();
+  const row = summary.rows.find((r) => r.strategy === 'random' && r.expiry_ms === 60_000 && r.market_type === 'REAL');
+  assert.equal(row.total, row.wins + row.losses + row.ties + row.voids + row.pending);
+  assert.ok(!('win_rate' in row), 'no win rate without n and CI (stage 3)');
+});

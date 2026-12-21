@@ -39,6 +39,12 @@ export class Ingestor {
     this.assets = new Map(); // asset -> in-memory state
     this.lastSessionId = null;
     this.capture = null; // last heartbeat from the extension
+    this.onAssetUpdated = null; // called with an asset name after its candles change (signal engine)
+  }
+
+  #notify(assets) {
+    if (!this.onAssetUpdated) return;
+    for (const a of assets) this.onAssetUpdated(a);
   }
 
   #state(asset) {
@@ -155,6 +161,7 @@ export class Ingestor {
       }
       for (const asset of touched) this.finalize(asset);
     });
+    this.#notify(touched);
 
     return summary;
   }
@@ -196,6 +203,7 @@ export class Ingestor {
   importCandles(rows) {
     const summary = { received: rows.length, accepted: 0, conflict: 0 };
     const { q } = this.store;
+    const touched = new Set();
     this.store.transaction(() => {
       for (const r of rows) {
         const res = q.insertCandleIfAbsent.run(r.asset, r.tfMs, r.start, r.open, r.high, r.low, r.close,
@@ -208,8 +216,10 @@ export class Ingestor {
         q.upsertAsset.run(r.asset, r.marketType ?? classifyMarket(r.asset), r.start, r.start + r.tfMs);
         if (r.marketType) q.setMarketType.run(r.marketType, r.asset);
         summary.accepted++;
+        touched.add(r.asset);
       }
     });
+    this.#notify(touched);
     return summary;
   }
 
