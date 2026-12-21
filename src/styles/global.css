@@ -1439,70 +1439,6 @@
     border: 1px solid var(--hairline);
   }
 
-  /* ---------- Footer ---------- */
-  .footer {
-    padding-block: var(--space-section) var(--space-xl);
-  }
-  .foot-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
-    gap: var(--space-xl);
-    padding-bottom: var(--space-xxl);
-  }
-  .foot-brand {
-    display: grid;
-    gap: var(--space-md);
-    align-content: start;
-  }
-  .foot-brand p {
-    font-size: 14px;
-    color: var(--ink-muted);
-    max-width: 34ch;
-  }
-  .foot-col h4 {
-    font-size: 13px;
-    margin-bottom: var(--space-sm);
-  }
-  .foot-col ul {
-    display: grid;
-    gap: var(--space-xs);
-  }
-  .foot-col a,
-  .foot-col li {
-    font-size: 14px;
-    color: var(--ink-muted);
-    text-decoration: none;
-  }
-  .foot-col a:hover {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .foot-word {
-    font: 500 clamp(64px, 20vw, 300px)/0.8 var(--font-sans);
-    letter-spacing: -0.06em;
-    margin: var(--space-lg) 0 0;
-    white-space: nowrap;
-    overflow: hidden;
-    user-select: none;
-  }
-  .foot-word > span:last-child {
-    color: var(--accent-ai);
-  }
-  .foot-base {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    padding-top: var(--space-lg);
-    border-top: 1px solid var(--hairline);
-    font-size: 12px;
-    color: var(--ink-muted);
-  }
-  .foot-base a {
-    color: var(--ink-muted);
-  }
-
   /* ---------- Reveal ---------- */
   /* GSAP helpers: words sit in a clipping mask so they can rise into place */
   .w {
@@ -1513,10 +1449,6 @@
     margin-bottom: -0.12em;
   }
   .wi {
-    display: inline-block;
-    will-change: transform;
-  }
-  .foot-word .ch {
     display: inline-block;
     will-change: transform;
   }
@@ -1600,12 +1532,6 @@
     .work-grid {
       grid-template-columns: minmax(0, 1fr);
     }
-    .foot-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .foot-brand {
-      grid-column: 1 / -1;
-    }
   }
   @media (max-width: 600px) {
     :root {
@@ -1641,9 +1567,6 @@
     .facts {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-md);
-    }
-    .foot-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .flow-log .row {
       grid-template-columns: 58px minmax(0, 1fr);
@@ -2426,23 +2349,6 @@
   .contact-list ul {
     padding-left: 0;
     list-style: none;
-  }
-
-  /* Footer brand: icon + name */
-  .foot-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    justify-self: start;
-    color: var(--ink);
-    text-decoration: none;
-    font: 500 22px/1 var(--font-sans);
-    letter-spacing: -0.4px;
-  }
-  .foot-logo img {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
   }
 
   /* Menu: the 5 links fit from 1025px; below that they move into the burger menu */
