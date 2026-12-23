@@ -2,7 +2,7 @@
 # including every save from the admin panel (/admin).
 #
 # One-time setup in GitHub: Settings -> Secrets and variables -> Actions
-#   Secrets:   FTP_SERVER     (e.g. ftp.hussnainahmad.com, from Hostinger -> Files -> FTP Accounts)
+#   Secrets:   FTP_SERVER     (the FTP IP address, from Hostinger -> Files -> FTP Accounts)
 #              FTP_USERNAME
 #              FTP_PASSWORD
 #   Variable:  FTP_SERVER_DIR (optional, the folder the site lives in on the FTP account,
@@ -35,10 +35,38 @@ jobs:
 
       - run: npm run build
 
+      # Cleans up common paste mistakes in FTP_SERVER (ftp://, :21, slashes, spaces) and
+      # says what kind of value it is. The value itself is never printed.
+      - name: Check FTP server address
+        id: ftp
+        env:
+          RAW: ${{ secrets.FTP_SERVER }}
+        run: |
+          host=$(printf '%s' "$RAW" | tr -d '[:space:]' | sed -E 's#^[A-Za-z]+://##; s#/.*$##; s#^.*@##; s#:[0-9]*$##' | tr -cd 'A-Za-z0-9.-')
+          if [ -z "$host" ]; then
+            echo "::error::FTP_SERVER is empty. Save it under Repository secrets."
+            exit 1
+          fi
+          echo "::add-mask::$host"
+          [ "$host" = "$RAW" ] || echo "::notice::FTP_SERVER had extra characters. They were removed for this run."
+          octet='(25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])'
+          if printf '%s' "$host" | grep -Eq "^($octet\.){3}$octet$"; then
+            echo "::notice::FTP_SERVER is an IP address."
+          elif printf '%s' "$host" | grep -Eq '^[0-9.]+$'; then
+            echo "::error::FTP_SERVER looks like an IP address but is not a complete one."
+            exit 1
+          elif getent hosts "$host" >/dev/null; then
+            echo "::notice::FTP_SERVER is a hostname and it was found."
+          else
+            echo "::error::FTP_SERVER is a hostname that does not exist, not an IP address. Save the FTP IP from Hostinger instead."
+            exit 1
+          fi
+          echo "host=$host" >> "$GITHUB_OUTPUT"
+
       - name: Upload to Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          server: ${{ steps.ftp.outputs.host }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
