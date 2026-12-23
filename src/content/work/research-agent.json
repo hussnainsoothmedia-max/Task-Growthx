@@ -1,6 +1,8 @@
 {
   "order": 6,
   "title": "Research assistant that answers with live Google results",
+  "seoTitle": "n8n AI research agent with Google",
+  "seoDescription": "An n8n AI research agent: send a question, and it searches Google in real time, does the maths when needed and returns a sourced answer.",
   "clinic": "Practice manager",
   "image": "/images/work/research-agent.webp",
   "imageAlt": "Screenshot of the n8n workflow: a webhook receives a POST request, a code node normalizes the question and an If node checks a question was sent. Without one, the workflow responds with a 400. With one, an AI Agent named perplexity uses a Google Gemini chat model, Simple Memory and three tools, Think, Calculator and SerpApi Google search, then responds with a 200.",

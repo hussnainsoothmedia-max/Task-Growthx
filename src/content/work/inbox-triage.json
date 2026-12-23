@@ -1,6 +1,8 @@
 {
   "order": 2,
   "title": "Every incoming message sent to the right team",
+  "seoTitle": "AI message triage for clinics in n8n",
+  "seoDescription": "An n8n workflow that reads every incoming clinic message, removes personal data before AI sees it, skips repeats and posts it to the right team in Slack.",
   "clinic": "Multi-location dental group",
   "image": "/images/work/inbox-triage.webp",
   "imageAlt": "Screenshot of the n8n workflow: a webhook, two code nodes that normalize the data and reduce personal details, an AI Agent with Google Gemini and Anthropic chat models and a Google Sheets duplicate check, a Save data sheet node and an If node; new messages go to a second AI Agent, a code node and a Switch that posts to the Finance, Booking Support, Tech, Sales or Management Slack channel.",

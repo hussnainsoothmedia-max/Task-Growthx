@@ -49,7 +49,7 @@ export function baseGraph() {
       areaServed: BUSINESS.areaServed,
       sameAs: BUSINESS.sameAs,
       contactPoint,
-      knowsAbout: ["n8n", "Workflow automation", "AI agents", "Dental practice management", "Appointment scheduling"],
+      knowsAbout: ["n8n", "Workflow automation", "AI agents", "Dental practice management", "Appointment scheduling", "Dental appointment reminders", "Patient recall", "WhatsApp automation", "AI receptionist"],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Dental clinic automation services",

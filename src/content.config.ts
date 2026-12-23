@@ -11,6 +11,8 @@ const blog = defineCollection({
   // Empty optional fields from the admin panel ("" or null) count as "not set"
   schema: z.object({
     title: z.string(),
+    // Browser tab and Google title; falls back to title
+    seoTitle: z.preprocess(empty, z.string().optional()),
     description: z.string(),
     date: z.coerce.date(),
     updated: z.preprocess(empty, z.coerce.date().optional()),

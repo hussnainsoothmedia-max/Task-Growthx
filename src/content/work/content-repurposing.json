@@ -1,6 +1,8 @@
 {
   "order": 5,
   "title": "New blog posts turned into LinkedIn posts with their own image",
+  "seoTitle": "n8n blog to LinkedIn automation",
+  "seoDescription": "An n8n workflow that turns every new blog article into a LinkedIn post with an AI-generated image, and logs each post in Airtable.",
   "clinic": "Clinic marketing",
   "image": "/images/work/content-repurposing.webp",
   "imageAlt": "Screenshot of the n8n workflow: an RSS trigger detects new articles, a Config node sets the options, a Content Repurpose step with an OpenAI chat model writes the post, OpenAI generates an image, the image is uploaded to Cloudinary, a Set node prepares the data, Airtable upserts a record, and a Switch sends it to a LinkedIn create post node.",

@@ -13,6 +13,8 @@ export interface CaseStudy {
   slug: string;
   order: number;
   title: string;
+  seoTitle?: string; // browser tab and Google title; falls back to title
+  seoDescription?: string; // Google description; falls back to lead
   clinic: string;
   image: string;
   imageAlt: string;

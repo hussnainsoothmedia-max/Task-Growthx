@@ -47,6 +47,7 @@ collections:
     public_folder: /images/blog
     fields:
       - { name: title, label: "Title", widget: string }
+      - { name: seoTitle, label: "Google title", widget: string, required: false, hint: "Optional. Shown in Google and the browser tab. Start with the phrase people search for, about 40 characters. Leave empty to use the title." }
       - { name: description, label: "Summary", widget: text, hint: "1-2 sentences. Shown on the blog card and in Google results." }
       - { name: date, label: "Publish date", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
       - { name: updated, label: "Updated date", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "Only if you changed the post later." }
@@ -78,6 +79,8 @@ collections:
     sortable_fields: [order, title]
     fields:
       - { name: title, label: "Title", widget: string, hint: "Shown on the card and as the case study heading." }
+      - { name: seoTitle, label: "Google title", widget: string, required: false, hint: "Optional. Shown in Google and the browser tab. Start with the phrase people search for, about 40 characters. Leave empty to use the title." }
+      - { name: seoDescription, label: "Google description", widget: text, required: false, hint: "Optional. Up to 155 characters. Leave empty to use the summary." }
       - { name: order, label: "Order", widget: number, value_type: int, default: 10, min: 1, hint: "Lower numbers come first. The first project is the large card on the homepage." }
 
       - { name: challenge, label: "Problem (short)", widget: text, hint: "One or two sentences. Shown on the project card." }

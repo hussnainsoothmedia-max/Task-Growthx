@@ -1,6 +1,8 @@
 {
   "order": 1,
   "title": "AI assistant that answers from your clinic's own documents",
+  "seoTitle": "AI chatbot for dental clinics (n8n RAG)",
+  "seoDescription": "An AI chatbot for dental clinics, built in n8n with Gemini and Pinecone. It answers patients only from the clinic's own price list, FAQs and policies.",
   "clinic": "Dental clinic front desk",
   "image": "/images/work/knowledge-assistant.webp",
   "imageAlt": "Screenshot of the n8n workflow. Top: a chat trigger feeds an AI Agent that uses a Google Gemini chat model, Simple Memory and a Pinecone Vector Store tool. Bottom: a form submission inserts documents into Pinecone through a Default Data Loader, with Google Gemini embeddings shared by both parts.",

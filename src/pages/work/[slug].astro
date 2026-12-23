@@ -32,10 +32,11 @@ const ICON = {
   flow: "M4.5 6.5h5v5h-5v-5ZM14.5 12.5h5v5h-5v-5ZM9.5 9h3a2 2 0 0 1 2 2v1.5",
   steps: "M5 7h14M5 12h14M5 17h9",
 };
-const pageTitle = `${cs.title} · Case study · Hussnain Ahmad`;
+const pageTitle = `${cs.seoTitle || cs.title} · Hussnain Ahmad`;
+const pageDescription = cs.seoDescription || cs.lead;
 const url = `${SITE_URL}/work/${cs.slug}/`;
 const schema = [
-  webPage(url, pageTitle, cs.lead),
+  webPage(url, pageTitle, pageDescription),
   caseStudyArticle(cs, url),
   breadcrumbs([
     { name: "Home", url: `${SITE_URL}/` },
@@ -45,7 +46,7 @@ const schema = [
 ];
 ---
 
-<Layout title={pageTitle} description={cs.lead} ogTitle={`${cs.title} · Hussnain Ahmad`} ogType="article" schema={schema}>
+<Layout title={pageTitle} description={pageDescription} ogTitle={`${cs.title} · Hussnain Ahmad`} ogType="article" schema={schema}>
   <a class="skip" href="#main">Skip to content</a>
   <Header base="/" />
   <main id="main" class="csx">

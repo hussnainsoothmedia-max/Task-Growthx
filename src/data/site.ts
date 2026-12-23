@@ -31,22 +31,22 @@ export const BUSINESS = {
 
 export const SERVICES = [
   {
-    name: "Online booking & scheduling automation",
+    name: "Dental appointment booking automation",
     description:
       "Patients book from your website, Google profile or WhatsApp, and the appointment lands in your schedule without a phone call.",
   },
   {
-    name: "Reminders & no-show prevention",
+    name: "Appointment reminders & no-show prevention",
     description:
       "SMS and WhatsApp reminders patients confirm in one tap, with cancelled slots offered to the waitlist.",
   },
   {
-    name: "Patient recall & reactivation",
+    name: "Dental patient recall & reactivation",
     description:
       "Weekly personal messages to patients due for a check-up, with a booking link and a review request after the visit.",
   },
   {
-    name: "AI front-desk assistant",
+    name: "AI receptionist for WhatsApp & web chat",
     description:
       "Answers common questions about hours, prices and directions, and passes anything clinical to your team.",
   },
@@ -55,6 +55,10 @@ export const SERVICES = [
 // Same questions and answers as the FAQ section (src/components/Faq.astro).
 // Keep them in sync: structured data must match what visitors see.
 export const FAQS = [
+  {
+    q: "What does an AI receptionist for a dental clinic do?",
+    a: "It answers common questions about hours, prices and directions, sorts messages by urgency and helps patients book. Anything clinical goes straight to your team.",
+  },
   {
     q: "Does it work with our practice management software?",
     a: "Usually, yes. Many systems have an API or can sync through a calendar. If yours can't connect directly, I'll explain the options on the first call and you decide.",

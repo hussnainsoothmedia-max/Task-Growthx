@@ -69,7 +69,7 @@ const schema = [
 ];
 ---
 
-<Layout title={`${d.title} · Hussnain Ahmad`} description={d.description} ogType="article" schema={schema} image={img(d.image)} imageAlt={d.imageAlt}>
+<Layout title={`${d.seoTitle ?? d.title} · Hussnain Ahmad`} ogTitle={d.title} description={d.description} ogType="article" schema={schema} image={img(d.image)} imageAlt={d.imageAlt}>
   <a class="skip" href="#main">Skip to content</a>
   <div class="bp-progress" aria-hidden="true"><b id="bp-bar"></b></div>
   <Header base="/" />
