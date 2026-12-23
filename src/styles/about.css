@@ -116,15 +116,13 @@
 .ab-services .eyebrow {
   color: rgba(255, 255, 255, 0.65);
 }
-.ab-services .ab-link {
-  color: var(--inverse-ink);
-}
 .ab-service-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-md);
 }
 .ab-service {
+  position: relative;
   display: grid;
   gap: var(--space-sm);
   align-content: start;
@@ -146,6 +144,15 @@
 .ab-service h3 {
   font-size: 18px;
   line-height: 1.3;
+}
+.ab-service h3 a {
+  text-decoration: none;
+}
+.ab-service h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-xl);
 }
 .ab-service p {
   font-size: 14px;

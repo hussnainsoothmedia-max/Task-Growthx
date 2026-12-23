@@ -1,0 +1,59 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import ServiceVisual from "../../components/ServiceVisual.astro";
+import { servicePages, type ServicePage } from "../../data/services";
+import { faqPage, servicePage } from "../../data/schema";
+import { BUSINESS, SITE_URL, WHATSAPP_URL } from "../../data/site";
+import "../../styles/services.css";
+import "../../styles/about.css";
+export function getStaticPaths() { return servicePages.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props as { s: ServicePage };
+const path = `/services/${s.slug}/`;
+const url = `${SITE_URL}${path}`;
+const others = servicePages.filter((o) => o.slug !== s.slug);
+const cls = { Patient: "pt", Automation: "au", "Your team": "hu" };
+const ctas = [
+  { label: "Book a discovery call", href: BUSINESS.bookingUrl },
+  ...(WHATSAPP_URL ? [{ label: "Message on WhatsApp", href: WHATSAPP_URL, kind: "wa" as const, external: true }] : []),
+];
+---
+<PageLayout title={s.seoTitle} heading={s.name} eyebrow={s.name} path={path} extraSchema={[servicePage(s, url), faqPage(url, s.faqs)]} description={s.description} heroTitle={s.heroTitle} heroLead={s.lead} ctas={ctas}>
+  <div slot="hero" class="sp-hero"><ServiceVisual kind={s.visual} /></div>
+
+  <section class="section sp-first" aria-labelledby="p-h"><div class="wrap sp-split">
+    <h2 class="display-md" id="p-h">{s.problemTitle}</h2>
+    <div class="sp-text"><p class="body-lg">{s.problem[0]}</p><p>{s.problem[1]}</p></div>
+  </div></section>
+
+  <section class="section sp-white" aria-labelledby="s-h"><div class="wrap">
+    <h2 class="display-md" id="s-h">{s.stepsTitle}</h2>
+    <ol class="sp-steps">{s.steps.map((x) => <li><h3>{x.t}</h3><p>{x.d}</p><span class={`sp-who ${cls[x.who]}`}>{x.who}</span></li>)}</ol>
+  </div></section>
+
+  <section class="section" aria-labelledby="m-h"><div class="wrap">
+    <div class="section-head"><h2 class="display-md" id="m-h">{s.messagesTitle}</h2><p class="body-lg muted">{s.messagesLead}</p></div>
+    <div class="sp-msgs">{s.messages.map((m) => (
+      <figure><figcaption>{m.when}</figcaption><blockquote>{m.text}</blockquote>{m.options && <div class="sv-opts">{m.options.map((o) => <span>{o}</span>)}</div>}</figure>
+    ))}</div>
+  </div></section>
+
+  <section class="section sp-white" aria-labelledby="h-h"><div class="wrap">
+    <h2 class="display-md" id="h-h">Who does what</h2>
+    <div class="sp-who2">
+      <div class="a"><h3>The automation handles</h3><ul>{s.handles.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="t"><h3>Your team handles</h3><ul>{s.team.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+  </div></section>
+
+  <section class="section" aria-labelledby="f-h"><div class="wrap faq-grid">
+    <div class="sp-faqside"><h2 class="display-md" id="f-h">Questions clinics ask</h2>
+      <a class="sp-rel" href={s.related.href}><span>{s.related.label}</span><b>{s.related.title}</b></a></div>
+    <div>{s.faqs.map((f, i) => <details class="faq" open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </div></section>
+
+  <section class="section" style="padding-top:0"><div class="wrap">
+    <div class="ab-cta"><div><h2 class="display-md">Want this running in your clinic?</h2><p>In a free 30-minute call we look at how your front desk works today and whether this is the right first workflow.</p></div>
+      <div class="ab-cta-actions"><a class="ab-cta-btn" href={BUSINESS.bookingUrl}>Book a discovery call <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>
+    <nav class="sp-others" aria-labelledby="o-h"><h2 id="o-h">Other services</h2><ul>{others.map((o) => <li><a href={`/services/${o.slug}/`}><b>{o.name}</b><span>{o.card}</span></a></li>)}</ul></nav>
+  </div></section>
+</PageLayout>

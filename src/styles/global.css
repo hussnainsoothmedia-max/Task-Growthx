@@ -715,164 +715,11 @@
   .pcard { min-height: 0; }
 }
 
-/* ---------- Services ---------- */
+/* ---------- White section background (homepage About) ---------- */
   .services {
     background: var(--surface-1);
   }
-  .svc-list {
-    border-top: 1px solid var(--hairline);
-  }
-  .svc {
-    display: grid;
-    grid-template-columns: 72px minmax(0, 5fr) minmax(0, 5fr);
-    gap: var(--space-xl);
-    padding-block: var(--space-xl);
-    border-bottom: 1px solid var(--hairline);
-    align-items: start;
-  }
-  .svc-num {
-    font: 500 14px/1.6 var(--font-sans);
-    color: var(--ink-muted);
-    font-variant-numeric: tabular-nums;
-    padding-top: 4px;
-  }
-  .svc-body {
-    display: grid;
-    gap: var(--space-sm);
-    align-content: start;
-  }
-  .svc-body h3 {
-    font-size: clamp(24px, 2.4vw, 32px);
-    line-height: 1.15;
-    letter-spacing: -0.6px;
-  }
-  .svc-body > p {
-    color: var(--ink-muted);
-    max-width: 46ch;
-  }
-  .svc details {
-    margin-top: var(--space-xs);
-  }
-  .svc summary {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    list-style: none;
-    cursor: pointer;
-    font: 500 15px/1.2 var(--font-sans);
-    padding: 10px 0;
-  }
-  .svc summary::-webkit-details-marker {
-    display: none;
-  }
-  .svc summary .plus {
-    position: relative;
-    width: 18px;
-    height: 18px;
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius-xs);
-  }
-  .svc summary .plus::before,
-  .svc summary .plus::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 8px;
-    height: 1.5px;
-    background: var(--ink);
-    transform: translate(-50%, -50%);
-    transition: transform 0.2s ease;
-  }
-  .svc summary .plus::after {
-    transform: translate(-50%, -50%) rotate(90deg);
-  }
-  .svc details[open] summary .plus::after {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  .svc details ul {
-    display: grid;
-    gap: var(--space-xs);
-    padding: var(--space-xs) 0 0;
-  }
-  .svc details li {
-    display: grid;
-    grid-template-columns: 16px minmax(0, 1fr);
-    gap: var(--space-xs);
-    color: var(--ink);
-    font-size: 15px;
-  }
-  .svc details li::before {
-    content: "\2192";
-    color: var(--ink-muted);
-  }
-  .svc-visual {
-    background: var(--canvas);
-    border-radius: var(--radius-xl);
-    padding: var(--space-lg);
-    min-height: 200px;
-    display: grid;
-    align-content: center;
-    gap: var(--space-sm);
-  }
-
-  /* mini visuals */
-  .mini-flow {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    flex-wrap: wrap;
-  }
-  .node {
-    display: grid;
-    gap: 1px;
-    padding: 10px 12px;
-    background: var(--surface-1);
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius-md);
-    min-width: 0;
-  }
-  .node b {
-    font: 500 13px/1.3 var(--font-sans);
-  }
-  .node .mono {
-    font-size: 11px;
-    color: var(--ink-muted);
-  }
-  .node.ai {
-    border-color: var(--ink);
-  }
-  .node .row-t {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-xs);
-  }
-  .arrow {
-    color: var(--ink-subtle);
-    font-size: 14px;
-  }
-  .mini-cap {
-    font-size: 12px;
-    color: var(--ink-muted);
-  }
-  .pipe {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-xs);
-  }
-  .pipe-col {
-    display: grid;
-    gap: 6px;
-    align-content: start;
-  }
-  .pipe-col > span {
-    font: 500 12px/1.4 var(--font-sans);
-    color: var(--ink-muted);
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--hairline);
-    margin-bottom: 2px;
-  }
+  /* small chip, used on the About and case study pages */
   .chip {
     padding: 7px 9px;
     background: var(--surface-1);
@@ -884,50 +731,6 @@
   .chip .mono {
     display: block;
     font-size: 10.5px;
-    color: var(--ink-muted);
-  }
-  .chip.moving {
-    border-color: var(--ink);
-  }
-  .hub {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
-    align-items: center;
-    gap: 0;
-  }
-  .hub-tools {
-    display: grid;
-    gap: 6px;
-  }
-  .hub-lines {
-    height: 100%;
-    min-height: 120px;
-  }
-  .hub-lines svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .hub-lines path {
-    fill: none;
-    stroke: var(--ink-tertiary);
-    stroke-width: 1.2;
-  }
-  .prompt {
-    background: var(--surface-1);
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius-md);
-    padding: 12px;
-    display: grid;
-    gap: 8px;
-  }
-  .prompt .mono {
-    font-size: 11.5px;
-    color: var(--ink);
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-  .prompt .mono .k {
     color: var(--ink-muted);
   }
 
@@ -1520,12 +1323,6 @@
     .why-head {
       position: static;
     }
-    .svc {
-      grid-template-columns: 48px minmax(0, 1fr);
-    }
-    .svc-visual {
-      grid-column: 2;
-    }
     .facts {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1543,13 +1340,6 @@
     }
     .cta-row .btn {
       flex: 1 1 100%;
-    }
-    .svc {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-md);
-    }
-    .svc-visual {
-      grid-column: 1;
     }
     .steps {
       grid-template-columns: minmax(0, 1fr);
@@ -1581,9 +1371,6 @@
     .week {
       padding: var(--space-lg);
     }
-    .pipe {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
     .flow-bar {
       padding: 12px var(--space-md);
     }
@@ -1596,16 +1383,6 @@
     .why-list li {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-xs);
-    }
-    .mini-flow {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 6px;
-    }
-    .mini-flow .arrow {
-      align-self: center;
-      transform: rotate(90deg);
-      line-height: 1;
     }
   }
 

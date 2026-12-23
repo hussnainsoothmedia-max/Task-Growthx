@@ -32,21 +32,25 @@ export const BUSINESS = {
 export const SERVICES = [
   {
     name: "Dental appointment booking automation",
+    url: `${SITE_URL}/services/dental-appointment-booking/`,
     description:
       "Patients book from your website, Google profile or WhatsApp, and the appointment lands in your schedule without a phone call.",
   },
   {
     name: "Appointment reminders & no-show prevention",
+    url: `${SITE_URL}/services/dental-appointment-reminders/`,
     description:
       "SMS and WhatsApp reminders patients confirm in one tap, with cancelled slots offered to the waitlist.",
   },
   {
     name: "Dental patient recall & reactivation",
+    url: `${SITE_URL}/services/dental-patient-recall/`,
     description:
       "Weekly personal messages to patients due for a check-up, with a booking link and a review request after the visit.",
   },
   {
     name: "AI receptionist for WhatsApp & web chat",
+    url: `${SITE_URL}/services/ai-dental-receptionist/`,
     description:
       "Answers common questions about hours, prices and directions, and passes anything clinical to your team.",
   },
@@ -81,7 +85,8 @@ export const FAQS = [
   },
 ];
 
-// Every page, for the sitemap and llms.txt
+// Main pages, for the sitemap and llms.txt. Service pages, case studies and posts are
+// added there from their own data, so this file stays small (it ships to the browser).
 export const PAGES = [
   { path: "/", title: "Home", summary: "AI automation for dental clinics: services, process, selected work and FAQ." },
   { path: "/work/", title: "Selected work", summary: "All demonstration case studies: booking, reminders, recalls and reviews." },

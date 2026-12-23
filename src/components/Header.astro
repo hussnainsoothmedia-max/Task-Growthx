@@ -9,6 +9,7 @@ const { base = "" } = Astro.props;
 const services = [
   {
     n: "01",
+    href: "/services/dental-appointment-booking/",
     label: "Online booking",
     title: "Dental appointment booking automation",
     text: "Patients book from your website, Google profile or WhatsApp, and the appointment lands in your schedule without a phone call.",
@@ -16,6 +17,7 @@ const services = [
   },
   {
     n: "02",
+    href: "/services/dental-appointment-reminders/",
     label: "Reminders & no-shows",
     title: "Appointment reminders & no-show prevention",
     text: "SMS and WhatsApp reminders patients confirm in one tap, with cancelled slots offered to the waitlist.",
@@ -23,6 +25,7 @@ const services = [
   },
   {
     n: "03",
+    href: "/services/dental-patient-recall/",
     label: "Patient recall",
     title: "Dental patient recall & reactivation",
     text: "Personal messages to patients due for a check-up, with a booking link and a review request after the visit.",
@@ -30,6 +33,7 @@ const services = [
   },
   {
     n: "04",
+    href: "/services/ai-dental-receptionist/",
     label: "AI receptionist",
     title: "AI receptionist for WhatsApp & web chat",
     text: "Answers common questions about hours, prices and directions from your own documents, and passes anything clinical to your team.",
@@ -85,7 +89,7 @@ const onPage = (prefix: string) => (path.startsWith(prefix) ? "page" : undefined
 
       <ul class="nav-links">
         <li class="has-mega">
-          <button class="mega-trigger" type="button" aria-expanded="false" aria-controls="mega-services" data-sec="services">
+          <button class="mega-trigger" type="button" aria-expanded="false" aria-controls="mega-services" data-sec="services" aria-current={onPage("/services/")}>
             Services<span class="chev" aria-hidden="true"></span>
           </button>
           <div class="mega mega--services" id="mega-services" hidden>
@@ -94,7 +98,7 @@ const onPage = (prefix: string) => (path.startsWith(prefix) ? "page" : undefined
               <ul>
                 {services.map((s, i) => (
                   <li>
-                    <a class="mega-tab" href={sec("services")} data-pane={`svc-${i}`} data-active={i === 0 ? "" : undefined}>
+                    <a class="mega-tab" href={s.href} data-pane={`svc-${i}`} data-active={i === 0 ? "" : undefined}>
                       <span class="mega-num">{s.n}</span>
                       <span class="mega-txt"><b>{s.label}</b></span>
                     </a>
@@ -116,7 +120,7 @@ const onPage = (prefix: string) => (path.startsWith(prefix) ? "page" : undefined
                     {s.points.map((pt) => <li>{pt}</li>)}
                   </ul>
                   <div class="mega-pane-links">
-                    <a class="mega-more" href={sec("services")}>See the service <span aria-hidden="true">&rarr;</span></a>
+                    <a class="mega-more" href={s.href}>See the service <span aria-hidden="true">&rarr;</span></a>
                     {s.caseHref && <a class="mega-more mega-more--soft" href={s.caseHref}>Related case study <span aria-hidden="true">&rarr;</span></a>}
                   </div>
                 </div>
@@ -191,7 +195,7 @@ const onPage = (prefix: string) => (path.startsWith(prefix) ? "page" : undefined
         <li>
           <button class="m-group" type="button" aria-expanded="false" aria-controls="m-services">Services<span class="chev" aria-hidden="true"></span></button>
           <ul class="m-sub" id="m-services" hidden>
-            {services.map((s) => <li><a href={sec("services")}>{s.label}</a></li>)}
+            {services.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
             <li><a href={sec("why")}>How I approach a build</a></li>
           </ul>
         </li>

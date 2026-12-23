@@ -1,6 +1,6 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
-import { BUSINESS, SERVICES, WHATSAPP_URL } from "../data/site";
+import { BUSINESS, SERVICES, SITE_URL, WHATSAPP_URL } from "../data/site";
 import { caseStudies } from "../data/caseStudies";
 import "../styles/about.css";
 
@@ -116,7 +116,7 @@ const tools = ["n8n", "OpenAI", "WhatsApp Business API", "Twilio SMS", "Google C
         {SERVICES.map((s, i) => (
           <div class="ab-service">
             <span class="ab-num">0{i + 1}</span>
-            <h3>{s.name}</h3>
+            <h3><a href={s.url.replace(SITE_URL, "")}>{s.name}</a></h3>
             <p>{s.description}</p>
           </div>
         ))}
