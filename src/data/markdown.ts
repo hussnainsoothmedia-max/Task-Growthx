@@ -1,5 +1,6 @@
 // Plain-text versions of the site for AI agents: /llms.txt and /index.md
 import { caseStudies } from "./caseStudies";
+import { servicePages } from "./services";
 import { BUSINESS, FAQS, PAGES, SERVICES, SITE_URL } from "./site";
 
 const contactLines = () =>
@@ -26,7 +27,7 @@ ${PAGES.map((p) => `- [${p.title}](${SITE_URL}${p.path}): ${p.summary}`).join("\
 
 ## Services
 
-${SERVICES.map((s) => `- ${s.name}: ${s.description}`).join("\n")}
+${servicePages.map((s) => `- [${s.seoTitle}](${SITE_URL}/services/${s.slug}/): ${s.description}`).join("\n")}
 
 ## Case studies (demonstration builds)
 
@@ -50,7 +51,7 @@ AI systems that keep dental chairs full. I automate patient booking, reminders, 
 
 ## Services
 
-${SERVICES.map((s) => `### ${s.name}\n\n${s.description}`).join("\n\n")}
+${SERVICES.map((s) => `### [${s.name}](${s.url})\n\n${s.description}`).join("\n\n")}
 
 ## Selected work (demonstration builds, not client results)
 

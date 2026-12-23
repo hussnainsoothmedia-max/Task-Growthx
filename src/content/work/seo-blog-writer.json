@@ -1,6 +1,8 @@
 {
   "order": 3,
   "title": "SEO blog drafts written from live search results",
+  "seoTitle": "n8n SEO blog automation workflow",
+  "seoDescription": "An n8n SEO blog automation that researches each topic on Google, writes a structured draft with AI, adds a cover image and saves it for review.",
   "clinic": "Dental clinic marketing",
   "image": "/images/work/seo-blog-writer.webp",
   "imageAlt": "Screenshot of the n8n workflow: a 9 am schedule and a manual trigger read a Google Sheet, a code node picks the next pending topic and an If node stops with a Pushover alert when none is found. SerpAPI search results are normalized and passed to an AI Agent with a Groq chat model, a Google Gemini fallback model and a Structured Output Parser. HTTP requests fetch a Pexels image and create a draft post on the website, an If node checks the draft, then the sheet is updated and a Pushover message reports success or failure.",

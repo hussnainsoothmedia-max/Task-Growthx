@@ -1,5 +1,6 @@
 ---
 title: "Patient recalls: bringing overdue patients back without a phone call"
+seoTitle: "Dental patient recall without phone calls"
 description: "How to turn a growing recall list into a weekly routine that runs on its own, with personal messages, a booking link and a gentle follow-up."
 date: 2026-11-14
 image: "/images/blog/patient-recalls-without-phone-calls.png"

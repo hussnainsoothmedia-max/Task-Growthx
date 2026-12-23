@@ -1,5 +1,6 @@
 ---
 title: "5 front-desk tasks a dental clinic can automate first"
+seoTitle: "Dental front-desk automation: 5 tasks"
 description: "Not sure where to start with automation? These five reception tasks are repetitive, rule-based and low-risk, which makes them the best first candidates."
 date: 2026-11-20
 image: "/images/blog/front-desk-tasks-to-automate-first.png"

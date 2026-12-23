@@ -1,0 +1,38 @@
+---
+// Small sample screens, one per service. Decorative: the text beside them says the same thing.
+interface Props { kind: "booking" | "reminders" | "recall" | "inbox" }
+const { kind } = Astro.props;
+---
+<div class={`sv sv--${kind}`} aria-hidden="true">
+  {kind === "booking" && (
+    <>
+      <p class="sv-in">Hi, can I book a cleaning next week?</p>
+      <p class="sv-out">Yes. Which time suits you?</p>
+      <div class="sv-opts"><span class="on">Tue 09:30</span><span>Wed 14:00</span><span>Thu 11:00</span></div>
+      <div class="sv-done"><i></i><b>Cleaning, Tue 09:30</b><span>Added to schedule</span></div>
+    </>
+  )}
+  {kind === "reminders" && (
+    <ul class="sv-day">
+      <li><time>09:00</time><b>Check-up</b><span class="ok">Confirmed</span></li>
+      <li><time>10:30</time><b><s>Filling</s> Cleaning</b><span class="new">Filled from waitlist</span></li>
+      <li><time>12:00</time><b>Whitening</b><span class="ok">Confirmed</span></li>
+      <li><time>14:00</time><b>Crown fit</b><span class="hu">No reply, call</span></li>
+    </ul>
+  )}
+  {kind === "recall" && (
+    <>
+      <div class="sv-due"><span><b>Bilal</b>6 months</span><span><b>Hina, Zayan</b>7 months</span><span><b>Sana</b>14 months</span></div>
+      <p class="sv-out">Hi Bilal, it's time for your six-month check-up. Would you like to pick a time?</p>
+      <div class="sv-opts"><span class="on">See open times</span></div>
+    </>
+  )}
+  {kind === "inbox" && (
+    <ul class="sv-box">
+      <li><p>Are you open on Saturday?</p><span class="ok">Answered</span></li>
+      <li class="urgent"><p>My tooth has ached since last night</p><span class="hu">Urgent, sent to reception</span></li>
+      <li><p>How much is a cleaning?</p><span class="ok">Answered</span></li>
+      <li><p>I'd like a refund</p><span class="hu">Sent to practice team</span></li>
+    </ul>
+  )}
+</div>

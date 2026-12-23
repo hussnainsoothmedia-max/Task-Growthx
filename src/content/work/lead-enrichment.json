@@ -1,6 +1,8 @@
 {
   "order": 4,
   "title": "Lead enrichment that finds the right person and their work email",
+  "seoTitle": "n8n lead enrichment with Hunter.io",
+  "seoDescription": "An n8n lead enrichment agent that takes a name, company or domain, finds the work email and LinkedIn profile, and saves qualified leads to a sheet.",
   "clinic": "Dental group partnerships",
   "image": "/images/work/lead-enrichment.webp",
   "imageAlt": "Screenshot of the n8n workflow: a Lead Enrichment webhook and a Lead Enrichment chat trigger feed a Prepare Agent Input node and an AI Agent with an OpenAI model, Simple Memory, an output format parser and three Hunter.io HTTP tools for person details, email lookup by name and domain, and LinkedIn handle. An If node decides whether to append the lead to a Google Sheet, and a second If node returns the result to the webhook or to the chat.",

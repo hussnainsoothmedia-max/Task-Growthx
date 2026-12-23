@@ -117,7 +117,7 @@ import "./nav.js";
       // Cards and rows, staggered within each group
       revealGroup(".logo-marquee, .industries");
       revealGroup(".pcard");
-      revealGroup(".svc");
+      revealGroup(".svx-card");
       revealGroup(".work-grid > .project");
       revealGroup(".why-list li");
       revealGroup(".faq");

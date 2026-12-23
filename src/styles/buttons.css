@@ -32,8 +32,7 @@
 :root .ab-cta-link,
 :root .bp-related-head a,
 :root .bp-authorbox .links a,
-:root .problem-close a,
-:root .svc summary {
+:root .problem-close a {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -67,7 +66,6 @@
 :root .bp-related-head a:hover,
 :root .bp-authorbox .links a:hover,
 :root .problem-close a:hover,
-:root .svc summary:hover,
 :root .post-card:hover .post-more,
 :root .ab-work-card:hover .ab-link,
 :root .csx-more-card:hover .csx-link {
@@ -88,8 +86,7 @@
 :root .ab-cta-link:active,
 :root .bp-related-head a:active,
 :root .bp-authorbox .links a:active,
-:root .problem-close a:active,
-:root .svc summary:active {
+:root .problem-close a:active {
   opacity: 1;
   box-shadow: 0 3px 8px -6px rgba(0, 40, 36, 0.55);
 }
@@ -99,8 +96,7 @@
 :root .case-link:focus-visible,
 :root .ab-link:focus-visible,
 :root .csx-link:focus-visible,
-:root .wa-btn:focus-visible,
-:root .svc summary:focus-visible {
+:root .wa-btn:focus-visible {
   outline: 2px solid var(--btn-focus);
   outline-offset: 3px;
 }
@@ -124,7 +120,6 @@
 :root .bp-related-head a,
 :root .bp-authorbox .links a,
 :root .problem-close a,
-:root .svc summary,
 :root .wa-btn {
   min-height: 38px;
   padding: 8px 16px;
@@ -163,8 +158,7 @@
 :root .ab-cta-link,
 :root .bp-related-head a,
 :root .bp-authorbox .links a,
-:root .problem-close a,
-:root .svc summary {
+:root .problem-close a {
   background-image: var(--btn-soft);
   box-shadow: inset 0 0 0 1px rgba(0, 121, 111, 0.14);
   color: var(--ink, #102321);
@@ -183,11 +177,6 @@
 :root .post-more .arr {
   display: inline-block;
   transition: transform 0.2s ease;
-}
-
-/* Learn more toggle: keep its plus icon, drop the old outline box */
-:root .svc summary .plus {
-  border-color: rgba(16, 35, 33, 0.25);
 }
 
 /* Old link-specific layout that no longer applies */
@@ -212,8 +201,7 @@
   :root .ab-cta-link,
   :root .bp-related-head a,
   :root .bp-authorbox .links a,
-  :root .problem-close a,
-  :root .svc summary {
+  :root .problem-close a {
     transition: none;
   }
 }

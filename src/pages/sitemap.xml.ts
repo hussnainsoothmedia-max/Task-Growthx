@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { caseStudies } from "../data/caseStudies";
+import { servicePages } from "../data/services";
 import { PAGES, SITE_URL } from "../data/site";
 import { getPosts } from "../data/blog";
 
@@ -10,6 +11,7 @@ export const GET: APIRoute = async () => {
   const posts = await getPosts();
   const entries = [
     ...PAGES.map((p) => ({ path: p.path, lastmod: today })),
+    ...servicePages.map((s) => ({ path: `/services/${s.slug}/`, lastmod: today })),
     ...caseStudies.map((c) => ({ path: `/work/${c.slug}/`, lastmod: today })),
     ...posts.map((p) => ({
       path: `/blog/${p.id}/`,

@@ -1,5 +1,6 @@
 ---
 title: "What n8n is, and why I build clinic automations on it"
+seoTitle: "n8n for dental clinics, explained"
 description: "A plain-language explanation of n8n for clinic owners: what it does, why it suits dental practices, and what owning your workflows really means."
 date: 2026-11-18
 image: "/images/blog/why-we-build-on-n8n.png"

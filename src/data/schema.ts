@@ -2,6 +2,7 @@
 // its founder and the website; pages add their own nodes on top.
 import { BUSINESS, FAQS, SERVICES, SITE_URL } from "./site";
 import type { CaseStudy } from "./caseStudies";
+import type { ServicePage } from "./services";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -49,13 +50,13 @@ export function baseGraph() {
       areaServed: BUSINESS.areaServed,
       sameAs: BUSINESS.sameAs,
       contactPoint,
-      knowsAbout: ["n8n", "Workflow automation", "AI agents", "Dental practice management", "Appointment scheduling"],
+      knowsAbout: ["n8n", "Workflow automation", "AI agents", "Dental practice management", "Appointment scheduling", "Dental appointment reminders", "Patient recall", "WhatsApp automation", "AI receptionist"],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Dental clinic automation services",
         itemListElement: SERVICES.map((s) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name: s.name, description: s.description, provider: { "@id": ORG_ID } },
+          itemOffered: { "@type": "Service", name: s.name, description: s.description, url: s.url, provider: { "@id": ORG_ID } },
         })),
       },
     }),
@@ -94,15 +95,28 @@ export function webPage(url: string, name: string, description: string, type = "
   };
 }
 
-export function faqPage(url: string) {
+export function faqPage(url: string, faqs: { q: string; a: string }[] = FAQS) {
   return {
     "@type": "FAQPage",
     "@id": `${url}#faq`,
-    mainEntity: FAQS.map((f) => ({
+    mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
+  };
+}
+
+export function servicePage(s: ServicePage, url: string) {
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: s.seoTitle,
+    serviceType: s.name,
+    description: s.description,
+    url,
+    provider: { "@id": ORG_ID },
+    audience: { "@type": "Audience", audienceType: "Dental clinics" },
   };
 }
 

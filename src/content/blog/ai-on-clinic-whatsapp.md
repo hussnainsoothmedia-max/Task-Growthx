@@ -1,5 +1,6 @@
 ---
 title: "Should an AI answer your clinic's WhatsApp? Where to draw the line"
+seoTitle: "WhatsApp AI chatbot for dental clinics"
 description: "AI can take a lot of routine messages off reception. Here is what it should handle, what it must never handle, and how to keep your team in control."
 date: 2026-11-10
 image: "/images/blog/ai-on-clinic-whatsapp.png"

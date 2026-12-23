@@ -1,5 +1,6 @@
 ---
 title: "How to set up appointment reminders patients actually answer"
+seoTitle: "Dental appointment reminders that work"
 description: "A practical guide for dental clinics: when to send reminders, what to write, and how to turn a cancellation into a refilled slot instead of an empty chair."
 date: 2026-11-21
 image: "/images/blog/appointment-reminders-patients-answer.png"
