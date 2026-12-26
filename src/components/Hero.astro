@@ -1,26 +1,73 @@
 ---
-import HeroVideo from "./HeroVideo.astro";
+import "../styles/hero.css";
+import Pill from "./Pill.astro";
 import { CAL_URL } from "../config";
+
+// Background photo: TDG Philippines on Unsplash, free under the Unsplash License
+// https://unsplash.com/photos/dentist-talking-to-patient-in-a-modern-dental-office-Bg81yWKZlMg
+// Mirrored so the faces sit clear of the headline. Phones get a tighter crop.
+const img = "/images/hero/clinic";
+
+// Illustration only: the card is labelled "Sample week". Bar heights in px.
+const week = [
+  { d: "M", h: 34 },
+  { d: "T", h: 50 },
+  { d: "W", h: 42 },
+  { d: "T", h: 64 },
+  { d: "F", h: 56 },
+  { d: "S", h: 74, on: true },
+  { d: "S", h: 80, on: true },
+];
 ---
 
 <section class="hero" id="hero" aria-labelledby="hero-h">
-  <div class="wrap">
-    <div class="hero-grid">
+  <div class="hero-stage">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width: 720px)" type="image/webp" srcset={`${img}-mobile-800.webp 800w, ${img}-mobile-1200.webp 1200w`} sizes="100vw" />
+        <img
+          src={`${img}-1600.webp`}
+          srcset={`${img}-1200.webp 1200w, ${img}-1600.webp 1600w, ${img}-2400.webp 2400w`}
+          sizes="(max-width: 960px) 127vw, min(100vw, 2200px)"
+          width="2400"
+          height="1995"
+          alt="Dentist talking with a patient in the treatment room"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+    </div>
+
+    <div class="wrap hero-in">
       <div class="hero-copy">
-        <span class="eyebrow rv">AI automation for dental clinics</span>
-        <h1 class="display-xl rv" id="hero-h">AI systems that keep dental chairs full.</h1>
-        <p class="body-lg muted rv">I automate patient booking, appointment reminders, recalls and follow-ups, so your front desk can focus on the patients in the room.</p>
-        <div class="cta-row rv">
-          <a class="btn btn--primary" href={CAL_URL}>Let's talk <span class="arr" aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn--secondary" href="#services">See the services</a>
+        <p class="hero-eye"><i aria-hidden="true"></i>AI automation for dental clinics</p>
+        <h1 class="hero-title" id="hero-h"><span>AI systems that keep</span> <span class="hero-accent">dental chairs full.</span></h1>
+        <p class="hero-lead">I automate patient booking, appointment reminders, recalls and follow-ups, so your front desk can focus on the patients in the room.</p>
+        <div class="hero-cta">
+          <Pill href={CAL_URL} kind="white">Let's talk</Pill>
+          <Pill href="#services" kind="glass">See the services</Pill>
         </div>
       </div>
 
-      <figure class="hero-visual rv" style="margin:0">
-        <HeroVideo />
-      </figure>
+      <aside class="hero-card" aria-label="Online booking, sample week">
+        <div class="hc-top">
+          <p class="hc-status"><i aria-hidden="true"></i>Online booking</p>
+          <span class="hc-chip">Sample week</span>
+        </div>
+        <div class="hc-main">
+          <p class="hc-num">24/7</p>
+          <p class="hc-cap">Booking requests answered, evenings and weekends included</p>
+        </div>
+        <ul class="hc-bars" aria-hidden="true">
+          {week.map((b) => (
+            <li class:list={[{ on: b.on }]} style={`--h:${b.h}`}><i></i><span>{b.d}</span></li>
+          ))}
+        </ul>
+      </aside>
     </div>
+  </div>
 
+  <div class="wrap">
     <div class="facts">
       <div><b>Built on n8n and open APIs</b><span>Your clinic owns the workflows and can see every step they run.</span></div>
       <div><b>Works with your practice software</b><span>I connect your schedule, phones and messages. You keep the software you already use.</span></div>

@@ -422,27 +422,7 @@
     margin-top: var(--space-lg);
   }
 
-  /* ---------- Hero ---------- */
-  .hero {
-    padding-block: var(--space-xxl) var(--space-section);
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: var(--space-xxl);
-    align-items: center;
-  }
-  .hero-copy {
-    display: grid;
-    gap: var(--space-lg);
-    align-content: center;
-  }
-  .hero-copy h1 {
-    max-width: 12ch;
-  }
-  .hero-copy .body-lg {
-    max-width: 44ch;
-  }
+  /* ---------- Button row ---------- */
   .cta-row {
     display: flex;
     flex-wrap: wrap;
@@ -1279,12 +1259,6 @@
     .nav-links > li > a {
       padding: 8px 9px;
     }
-    .hero-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .hero-copy h1 {
-      max-width: 14ch;
-    }
     .steps,
     .track {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1334,9 +1308,6 @@
     :root {
       --gutter: 16px;
       --space-section: 64px;
-    }
-    .hero {
-      padding-top: var(--space-xl);
     }
     .cta-row .btn {
       flex: 1 1 100%;
@@ -1749,7 +1720,7 @@
     }
   }
 
-  /* ---------- Hero: workflow "video" ---------- */
+  /* ---------- n8n workflow "video" (homepage, Demo.astro) ---------- */
   .hv {
     background: #0d0d0d;
     border-radius: var(--radius-xl);
@@ -2045,18 +2016,6 @@
     .hv-node.is-run .spin,
     .hv-status[data-mode="run"] i {
       animation: none;
-    }
-  }
-
-  /* Hero headline: always 2 lines */
-  .hero-copy h1 {
-    max-width: none;
-    font-size: clamp(30px, calc(3.9vw - 4px), 58px);
-    text-wrap: balance;
-  }
-  @media (max-width: 1100px) {
-    .hero-copy h1 {
-      font-size: clamp(30px, 7.4vw, 64px);
     }
   }
 
