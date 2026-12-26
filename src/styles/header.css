@@ -1,26 +1,24 @@
-/* =================== Header: liquid glass ===================
-   The nav floats as a rounded glass bar: a translucent frosted fill, a bright
-   top edge and a soft highlight, so the page shows through as you scroll
-   (light sections and the dark page heroes alike). Loaded after global.css. */
+/* =================== Header: white pill bar ===================
+   The nav floats as a white, fully rounded bar over whatever is behind it (the
+   homepage photo, the dark page heroes, light sections). Once the page scrolls
+   it gets slimmer; the shell keeps its height, so nothing below it moves.
+   Loaded after global.css. */
 
 :root {
-  --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.42) 100%);
-  --glass-fill-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.74) 100%);
-  --glass-edge: rgba(255, 255, 255, 0.75);
-  --glass-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(16, 35, 33, 0.06),
-    0 12px 32px -14px rgba(0, 40, 36, 0.28),
-    0 2px 6px -2px rgba(0, 40, 36, 0.08);
+  --shell-h: 100px; /* space the header takes at the top of the page */
+  --bar-h: 80px;
+  --bar-bg: #f7faf9;
+  --bar-line: #dfe9e7;
 }
 html {
-  scroll-padding-top: 96px;
+  scroll-padding-top: var(--shell-h);
 }
 
 .nav-shell {
   top: env(safe-area-inset-top, 0px);
+  height: var(--shell-h);
+  padding: 12px 0 0;
   background: transparent;
-  padding: 10px 0 8px;
 }
 .nav-shell.scrolled {
   box-shadow: none;
@@ -29,116 +27,99 @@ html {
 /* the bar */
 .nav-shell .nav {
   position: relative;
-  isolation: isolate;
-  height: 64px;
-  padding: 0 10px 0 18px;
-  border-radius: 20px;
-  border: 1px solid var(--glass-edge);
-  background: var(--glass-fill);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
-  box-shadow: var(--glass-shadow);
+  height: var(--bar-h);
+  padding: 0 12px 0 24px;
+  border-radius: 40px;
+  background: var(--bar-bg);
+  box-shadow: 0 10px 30px -18px rgba(0, 40, 36, 0.35);
   transition:
-    background 0.3s ease,
-    box-shadow 0.3s ease;
+    height 0.25s ease,
+    box-shadow 0.25s ease;
 }
-/* specular highlight: light caught on the upper-left of the glass */
-.nav-shell .nav::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    radial-gradient(90% 120% at 12% -30%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 55%),
-    radial-gradient(60% 90% at 100% 130%, rgba(0, 169, 157, 0.1) 0%, rgba(0, 169, 157, 0) 60%);
+.nav-shell .logo {
+  height: 34px;
 }
 .nav-shell.scrolled .nav {
-  background: var(--glass-fill-strong);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(16, 35, 33, 0.06),
-    0 18px 40px -16px rgba(0, 40, 36, 0.35),
-    0 2px 6px -2px rgba(0, 40, 36, 0.1);
+  box-shadow: 0 16px 36px -16px rgba(0, 40, 36, 0.4);
 }
-
-/* links: the current one sits in a small glass pill */
-.nav-shell .nav-links > li > a {
-  border-radius: 12px;
-  color: #3f5350;
-}
-.nav-shell .nav-links > li > a:hover,
-.nav-shell .nav-links > li > a[aria-current="true"],
-.nav-shell .nav-links > li > a[aria-current="page"] {
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 1px 3px rgba(0, 40, 36, 0.08);
-}
-
-:root .nav-shell .nav-actions .btn {
-  border-radius: 14px;
+@media (min-width: 961px) {
+  .nav-shell.scrolled .nav {
+    height: 66px;
+    padding-right: 5px;
+  }
 }
 
 /* burger button */
 .nav-shell .menu-btn {
-  border: 1px solid var(--glass-edge);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.6);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1);
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: #e3efed;
 }
 
-/* mobile menu: its own glass sheet under the bar */
+/* mobile menu: its own sheet under the bar */
 .nav-shell .mobile-menu {
   margin-top: 8px;
   padding: 6px 20px 20px;
-  border: 1px solid var(--glass-edge);
-  border-top-color: var(--glass-edge);
-  border-radius: 20px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.8) 100%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
-  box-shadow: var(--glass-shadow);
-  max-height: calc(100dvh - 110px);
+  border: 1px solid var(--bar-line);
+  border-radius: 28px;
+  background: #ffffff;
+  box-shadow: 0 24px 48px -20px rgba(0, 40, 36, 0.35);
+  max-height: calc(100dvh - var(--shell-h) - 16px);
   overflow-y: auto;
 }
 .nav-shell .mobile-menu li:last-child a:not(.btn) {
   border-bottom: 0;
 }
 
-/* browsers without backdrop-filter get a near-solid bar so text stays readable */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .nav-shell .nav,
-  .nav-shell .mobile-menu {
-    background: rgba(255, 255, 255, 0.95);
+@media (max-width: 960px) {
+  :root {
+    --shell-h: 92px;
+    --bar-h: 72px;
+  }
+  .nav-shell .nav {
+    padding: 0 10px 0 20px;
+  }
+  .nav-shell .nav-actions .pill {
+    height: 52px;
+  }
+  .nav-shell .nav-actions .pill-ic {
+    width: 40px;
+    height: 40px;
   }
 }
-@media (prefers-reduced-transparency: reduce) {
-  .nav-shell .nav,
-  .nav-shell .mobile-menu {
-    background: rgba(255, 255, 255, 0.97);
+/* phones: the call button lives inside the menu */
+@media (max-width: 680px) {
+  .nav-shell .nav-actions .pill {
+    display: none;
   }
 }
-
-@media (max-width: 640px) {
+@media (max-width: 600px) {
+  :root {
+    --shell-h: 76px;
+    --bar-h: 60px;
+  }
   .nav-shell {
     padding-top: 8px;
   }
+  .nav-shell .wrap {
+    padding-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px));
+  }
   .nav-shell .nav {
-    height: 58px;
-    padding: 0 7px 0 14px;
-    border-radius: 18px;
+    padding: 0 6px 0 14px;
+  }
+  .nav-shell .logo {
+    height: 31px;
   }
   .nav-shell .menu-btn {
-    width: 42px;
-    height: 42px;
+    width: 48px;
+    height: 48px;
   }
 }
 
 /* =================== Mega menu ===================
-   Services and Work open a glass panel that spans the bar's full width.
+   Services and Work open a panel that spans the bar's full width.
    Each trigger is a button (disclosure pattern); the panel is hidden until
    opened by click, hover (mouse only) or the Down arrow. See nav.js. */
 
@@ -150,28 +131,31 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 13px;
+  padding: 10px 15px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 22px;
   background: transparent;
   font: inherit;
-  font-size: 14px;
-  color: #3f5350;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
   text-decoration: none;
   cursor: pointer;
   transition:
     color 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
+    background-color 0.2s ease;
 }
+.nav-shell .nav-links > li > a:hover,
 .nav-shell .mega-trigger:hover,
-.nav-shell .mega-trigger[aria-expanded="true"],
-.nav-shell .mega-trigger[aria-current] {
+.nav-shell .mega-trigger[aria-expanded="true"] {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 1px 3px rgba(0, 40, 36, 0.08);
+  background: #e6f1ef;
+}
+/* current page or section: teal text */
+.nav-shell .nav-links > li > a[aria-current],
+.nav-shell .mega-trigger[aria-current] {
+  color: #00766c;
+  background: transparent;
 }
 .nav-shell .nav-links > li > a:focus-visible,
 .nav-shell .mega-trigger:focus-visible,
@@ -204,9 +188,8 @@ html {
   top: calc(100% + 8px);
   z-index: 2;
   padding: 10px;
-  border: 1px solid var(--glass-edge);
-  border-radius: 20px;
-  /* solid: a backdrop-filter nested inside the glass bar cannot blur the page behind it */
+  border: 1px solid var(--bar-line);
+  border-radius: 28px;
   background: #ffffff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
@@ -339,7 +322,7 @@ html {
 .nav-shell .mega-panes {
   min-width: 0;
   padding: 6px;
-  border-radius: 14px;
+  border-radius: 20px;
   background: var(--canvas);
 }
 .nav-shell .mega-pane {
@@ -460,7 +443,7 @@ html {
   display: flex;
   flex-direction: column;
   padding: 22px;
-  border-radius: 14px;
+  border-radius: 20px;
   background: var(--inverse-canvas);
   color: var(--inverse-ink);
 }
@@ -486,6 +469,13 @@ html {
   justify-content: center;
 }
 
+@media (max-width: 1100px) {
+  .nav-shell .nav-links > li > a,
+  .nav-shell .mega-trigger {
+    padding-inline: 10px;
+    font-size: 15px;
+  }
+}
 @media (max-width: 1180px) {
   .nav-shell .mega {
     grid-template-columns: 260px minmax(0, 1fr);
