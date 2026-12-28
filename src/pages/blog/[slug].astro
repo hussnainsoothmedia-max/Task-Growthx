@@ -23,6 +23,9 @@ const { post, related } = Astro.props;
 const { Content, headings } = await render(post);
 const url = `${SITE_URL}/blog/${post.id}/`;
 const d = post.data;
+// Google cuts titles at about 60 characters, so the name is only added when it fits.
+const branded = `${d.seoTitle ?? d.title} · Hussnain Ahmad`;
+const pageTitle = d.seoTitle && branded.length > 60 ? d.seoTitle : branded;
 const toc = headings.filter((h) => h.depth === 2);
 const img = (src?: string) => (src ? `${src}?v=${IMG_VERSION}` : undefined);
 
@@ -69,7 +72,7 @@ const schema = [
 ];
 ---
 
-<Layout title={`${d.seoTitle ?? d.title} · Hussnain Ahmad`} ogTitle={d.title} description={d.description} ogType="article" schema={schema} image={img(d.image)} imageAlt={d.imageAlt}>
+<Layout title={pageTitle} ogTitle={d.title} description={d.description} ogType="article" schema={schema} image={img(d.image)} imageAlt={d.imageAlt}>
   <a class="skip" href="#main">Skip to content</a>
   <div class="bp-progress" aria-hidden="true"><b id="bp-bar"></b></div>
   <Header base="/" />
