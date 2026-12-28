@@ -117,7 +117,12 @@ import "./nav.js";
       // Cards and rows, staggered within each group
       revealGroup(".logo-marquee, .industries");
       revealGroup(".pcard");
-      revealGroup(".svx-card");
+      // Services: fade without hiding, so the switches can be reached with Tab before they scroll in
+      [".svx-smile", ".svx-list > li"].forEach(function (sel) {
+        var els = gsap.utils.toArray(sel);
+        if (els.length)
+          gsap.from(els, { y: 20, opacity: 0, duration: 0.6, ease: ease, stagger: 0.08, scrollTrigger: once(els[0]) });
+      });
       revealGroup(".work-grid > .project");
       revealGroup(".why-list li");
       revealGroup(".faq");

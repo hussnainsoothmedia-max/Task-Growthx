@@ -3,6 +3,8 @@ export type Owner = "Patient" | "Automation" | "Your team";
 export interface ServicePage {
   slug: string; visual: "booking" | "reminders" | "recall" | "inbox";
   name: string; card: string;
+  // homepage section: one line, what happened on the example day, what stays with the clinic, link text
+  short: string; story: string; keep: string; cta: string;
   seoTitle: string; description: string;
   heroTitle: string; lead: string;
   problemTitle: string; problem: string[];
@@ -17,6 +19,9 @@ export const servicePages: ServicePage[] = [
     slug: "dental-appointment-booking", visual: "booking",
     name: "Dental appointment booking",
     card: "Patients book from your website, Google profile or WhatsApp. The appointment lands in your schedule without a phone call.",
+    short: "Patients book online or on WhatsApp, even after hours.",
+    story: "Sara asked for a cleaning at 21:40, after closing. Three open times went back on WhatsApp, and 09:00 is booked.",
+    keep: "You decide which treatments can be booked online.", cta: "See how booking works",
     seoTitle: "Dental appointment booking automation",
     description: "Dental appointment booking automation: patients book from your website, Google or WhatsApp, and the appointment goes straight into your schedule.",
     heroTitle: "Online dental booking\nthat works *after hours*.",
@@ -51,6 +56,9 @@ export const servicePages: ServicePage[] = [
     slug: "dental-appointment-reminders", visual: "reminders",
     name: "Appointment reminders and no-shows",
     card: "Patients confirm or reschedule in one tap. When someone cancels, the slot is offered to your waitlist.",
+    short: "Patients confirm in one tap. Cancelled slots go to your waitlist.",
+    story: "Omar cancelled from the reminder, a day early. The slot was offered to your waitlist, and Ayesha took it.",
+    keep: "Your team only calls the patients who didn't reply.", cta: "See how reminders work",
     seoTitle: "Dental appointment reminder automation",
     description: "Dental appointment reminder automation by WhatsApp, SMS and email. Patients confirm in one tap, and cancelled slots are offered to your waitlist.",
     heroTitle: "Dental appointment reminders\nthat *refill cancelled slots*.",
@@ -85,6 +93,9 @@ export const servicePages: ServicePage[] = [
     slug: "dental-patient-recall", visual: "recall",
     name: "Dental patient recall",
     card: "Patients due for a check-up get a personal message each week, with a link to pick a time.",
+    short: "Patients due for a check-up get a message with open times.",
+    story: "Bilal was overdue for a check-up. One short message with a link to open times, and 12:00 is booked.",
+    keep: "You approve the wording before anything is sent.", cta: "See how recall works",
     seoTitle: "Dental patient recall automation",
     description: "Dental patient recall automation: find patients due for a check-up each week, send a personal message and let them book without calling.",
     heroTitle: "Dental patient recall,\n*every week*, without a list.",
@@ -119,6 +130,9 @@ export const servicePages: ServicePage[] = [
     slug: "ai-dental-receptionist", visual: "inbox",
     name: "AI dental receptionist",
     card: "Answers questions about hours, prices and directions on WhatsApp and web chat. Anything clinical goes to your team.",
+    short: "Routine questions get answered on WhatsApp and web chat.",
+    story: "Hina asked what whitening costs at 23:10. The assistant answered from your price list, offered open times, and 14:45 is booked.",
+    keep: "Anything clinical goes straight to your team.", cta: "See how the receptionist works",
     seoTitle: "AI receptionist for dental clinics",
     description: "An AI receptionist for dental clinics that answers routine questions on WhatsApp and web chat, helps patients book and passes anything clinical to staff.",
     heroTitle: "An AI receptionist that knows\nwhen to *ask a person*.",
