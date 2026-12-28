@@ -4,8 +4,10 @@
   "seoTitle": "AI message triage for clinics in n8n",
   "seoDescription": "An n8n workflow that reads every incoming clinic message, removes personal data before AI sees it, skips repeats and posts it to the right team in Slack.",
   "clinic": "Multi-location dental group",
+  "tab": "Sort the inbox",
   "image": "/images/work/inbox-triage.webp",
   "imageAlt": "Screenshot of the n8n workflow: a webhook, two code nodes that normalize the data and reduce personal details, an AI Agent with Google Gemini and Anthropic chat models and a Google Sheets duplicate check, a Save data sheet node and an If node; new messages go to a second AI Agent, a code node and a Switch that posts to the Finance, Booking Support, Tech, Sales or Management Slack channel.",
+  "film": "/images/work/film/inbox-triage.webp",
   "challenge": "Messages about bills, bookings, website problems, treatment enquiries and complaints all land in one inbox, and someone has to read and forward each one.",
   "solution": "Each message is cleaned, stripped of personal data, checked for repeats, logged, then classified by AI and posted to the Slack channel of the team that handles it.",
   "lead": "A triage workflow that reads every incoming message, removes personal data before any AI sees it, skips repeats, and posts it to the team that should answer.",
@@ -31,27 +33,37 @@
     {
       "title": "Receive",
       "node": "Webhook + Code",
-      "text": "Messages arrive from the website forms through a webhook, and a code step puts every source into the same shape: sender, subject, message and time."
+      "text": "Messages arrive from the website forms through a webhook, and a code step puts every source into the same shape: sender, subject, message and time.",
+      "short": "The website form hands over each message the moment it is sent.",
+      "icon": "inbox"
     },
     {
       "title": "Protect",
       "node": "Code",
-      "text": "Before any AI step, personal details such as phone numbers, emails and dates of birth are removed or masked, so the models only see what they need."
+      "text": "Before any AI step, personal details such as phone numbers, emails and dates of birth are removed or masked, so the models only see what they need.",
+      "short": "Phone numbers, emails and birth dates are hidden before any AI reads the message.",
+      "icon": "shield"
     },
     {
       "title": "Check",
       "node": "AI Agent + Google Sheets",
-      "text": "An AI agent compares the message with what has already been logged and flags repeats. If Gemini is unavailable, a Claude model takes over."
+      "text": "An AI agent compares the message with what has already been logged and flags repeats. If Gemini is unavailable, a Claude model takes over.",
+      "short": "If the same message came in before, it is skipped, so nobody answers it twice.",
+      "icon": "copy"
     },
     {
       "title": "Log",
       "node": "Google Sheets",
-      "text": "New messages are saved to a sheet, so the team has one record of everything that came in. Repeats are skipped."
+      "text": "New messages are saved to a sheet, so the team has one record of everything that came in. Repeats are skipped.",
+      "short": "New messages are saved to a sheet, so nothing gets lost.",
+      "icon": "table"
     },
     {
       "title": "Route",
       "node": "AI Agent + Switch + Slack",
-      "text": "A second AI step decides who the message is for, and it is posted to the Finance, Booking, Tech, Sales or Management channel in Slack."
+      "text": "A second AI step decides who the message is for, and it is posted to the Finance, Booking, Tech, Sales or Management channel in Slack.",
+      "short": "AI works out who should answer and posts it in that team's Slack channel.",
+      "icon": "branch"
     }
   ],
   "before": [
@@ -68,5 +80,18 @@
     "Personal details are removed before any AI model sees the message",
     "A second AI model takes over if the first is unavailable",
     "Every message is logged, so nothing is lost if a Slack post fails"
-  ]
+  ],
+  "example": {
+    "input": {
+      "label": "A message arrives",
+      "text": "I was *charged twice* for my last visit. Please call me on [[0300 555 0142]].",
+      "note": "Website form"
+    },
+    "output": {
+      "label": "Finance gets it",
+      "intro": "#finance in Slack",
+      "title": "*Billing*: charged twice",
+      "details": "Patient reports a double charge for the last visit and asks for a call back."
+    }
+  }
 }

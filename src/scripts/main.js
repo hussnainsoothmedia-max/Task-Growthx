@@ -117,16 +117,15 @@ import "./nav.js";
       // Cards and rows, staggered within each group
       revealGroup(".logo-marquee, .industries");
       revealGroup(".pcard");
-      // Services: fade without hiding, so the switches can be reached with Tab before they scroll in
-      [".svx-smile", ".svx-list > li"].forEach(function (sel) {
+      // Services and work: fade without hiding, so the controls can be reached with Tab before they scroll in
+      [".svx-smile", ".svx-list > li", ".wx-tab", ".wx-view.on", ".wx-foot"].forEach(function (sel) {
         var els = gsap.utils.toArray(sel);
         if (els.length)
           gsap.from(els, { y: 20, opacity: 0, duration: 0.6, ease: ease, stagger: 0.08, scrollTrigger: once(els[0]) });
       });
-      revealGroup(".work-grid > .project");
       revealGroup(".why-list li");
       revealGroup(".faq");
-      reveal(".me-photo, .work-more, .demo-note");
+      reveal(".me-photo");
 
       // Process: pinned and scrubbed. Scrolling drives the track, each card rising in,
       // and an ink highlight that hands off from step to step.

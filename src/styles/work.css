@@ -1,10 +1,4 @@
-/* Work listing page (/work/) + homepage "View all work" button */
-
-.work-more {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--space-xl);
-}
+/* Work listing page (/work/) */
 
 /* ---------- Hero ---------- */
 .work-jump {
