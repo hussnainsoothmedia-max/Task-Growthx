@@ -1,12 +1,30 @@
 // Projects ("Selected work"). Each project is one JSON file in
 // src/content/work/, edited from the admin panel at /admin.
 // The file name is the URL: knowledge-assistant.json -> /work/knowledge-assistant/
-// The home page cards, the Work page and every case study page read from here.
+// The home page X-rays, the Work page and every case study page read from here.
 
 export interface CaseStep {
   title: string;
   text: string;
   node: string; // n8n node / tool used in this step
+  short?: string; // one plain sentence for the homepage; falls back to text
+  icon?: string; // a key of ICONS in workArt.ts
+}
+
+// Sample cards for the homepage X-ray. In every field *stars* mark the words the
+// workflow reads, and [[double brackets]] mark a personal detail hidden from the AI.
+export interface CaseExample {
+  input?: { label?: string; text?: string; note?: string };
+  output?: {
+    label?: string;
+    intro?: string;
+    title?: string;
+    text?: string;
+    details?: string;
+    picture?: string; // "cover" (above the title) or "post" (below the text)
+    note?: string;
+    noteType?: string; // "done" (teal) or "review" (amber: waiting for a person)
+  };
 }
 
 export interface CaseStudy {
@@ -16,8 +34,10 @@ export interface CaseStudy {
   seoTitle?: string; // browser tab and Google title; falls back to title
   seoDescription?: string; // Google description; falls back to lead
   clinic: string;
+  tab?: string; // short name on the homepage; falls back to title
   image: string;
   imageAlt: string;
+  film?: string; // small dark crop for the homepage; falls back to image
   challenge: string;
   solution: string;
   // Case study page
@@ -30,6 +50,7 @@ export interface CaseStudy {
   before: string[];
   after: string[];
   safeguards: string[];
+  example?: CaseExample; // homepage; falls back to challenge and solution
 }
 
 type CaseFile = Omit<CaseStudy, "slug">;

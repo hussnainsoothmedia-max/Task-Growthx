@@ -4,8 +4,10 @@
   "seoTitle": "n8n lead enrichment with Hunter.io",
   "seoDescription": "An n8n lead enrichment agent that takes a name, company or domain, finds the work email and LinkedIn profile, and saves qualified leads to a sheet.",
   "clinic": "Dental group partnerships",
+  "tab": "Find contacts",
   "image": "/images/work/lead-enrichment.webp",
   "imageAlt": "Screenshot of the n8n workflow: a Lead Enrichment webhook and a Lead Enrichment chat trigger feed a Prepare Agent Input node and an AI Agent with an OpenAI model, Simple Memory, an output format parser and three Hunter.io HTTP tools for person details, email lookup by name and domain, and LinkedIn handle. An If node decides whether to append the lead to a Google Sheet, and a second If node returns the result to the webhook or to the chat.",
+  "film": "/images/work/film/lead-enrichment.webp",
   "challenge": "Reaching local employers for corporate dental plans means finding the right contact at each company, and researching each one by hand is slow.",
   "solution": "Send a name, company or domain from a form or a chat, and an AI agent looks up the person, their work email and LinkedIn profile, then saves qualified leads to a sheet.",
   "lead": "An AI agent that takes a name, company or domain, finds the contact's details, work email and LinkedIn profile through Hunter.io, and adds the qualified ones to a lead sheet.",
@@ -31,32 +33,44 @@
     {
       "title": "Ask",
       "node": "Webhook + Chat trigger",
-      "text": "A lead comes in from a form or CRM through a webhook, or someone types a name and company into the chat."
+      "text": "A lead comes in from a form or CRM through a webhook, or someone types a name and company into the chat.",
+      "short": "Type a name, a company or a website. A form or CRM can ask too.",
+      "icon": "chat"
     },
     {
       "title": "Prepare",
       "node": "Set",
-      "text": "Both sources are put into the same shape, so the agent always gets the same fields."
+      "text": "Both sources are put into the same shape, so the agent always gets the same fields.",
+      "short": "The details are put in order, so every search starts the same way.",
+      "icon": "sliders"
     },
     {
       "title": "Enrich",
       "node": "AI Agent + Hunter.io",
-      "text": "The agent decides which lookups it needs: person details, the work email from name and domain, and the LinkedIn handle."
+      "text": "The agent decides which lookups it needs: person details, the work email from name and domain, and the LinkedIn handle.",
+      "short": "It looks up the person, their work email and their LinkedIn profile.",
+      "icon": "person"
     },
     {
       "title": "Structure",
       "node": "Output parser",
-      "text": "The result comes back in a fixed format: name, role, company, email, email confidence and LinkedIn URL."
+      "text": "The result comes back in a fixed format: name, role, company, email, email confidence and LinkedIn URL.",
+      "short": "Every result comes back in the same fields, with a confidence score for the email.",
+      "icon": "braces"
     },
     {
       "title": "Save",
       "node": "If + Google Sheets",
-      "text": "Leads with enough verified details are added to the lead sheet. Incomplete ones are returned but not saved."
+      "text": "Leads with enough verified details are added to the lead sheet. Incomplete ones are returned but not saved.",
+      "short": "Only leads with enough verified details go into your sheet.",
+      "icon": "table"
     },
     {
       "title": "Reply",
       "node": "If + Respond to Webhook",
-      "text": "The result goes back where the request came from: a JSON response for the webhook, a readable answer in the chat."
+      "text": "The result goes back where the request came from: a JSON response for the webhook, a readable answer in the chat.",
+      "short": "The answer comes back where you asked for it.",
+      "icon": "reply"
     }
   ],
   "before": [
@@ -73,5 +87,19 @@
     "Only leads with enough verified details are saved",
     "The output parser keeps every result in the same fields",
     "Only business contact details are looked up, not personal data"
-  ]
+  ],
+  "example": {
+    "input": {
+      "label": "You name a company",
+      "text": "Who runs *staff benefits* at *Northfield Logistics*?",
+      "note": "Typed into the chat"
+    },
+    "output": {
+      "label": "You get the person",
+      "title": "Dana Reyes",
+      "details": "*HR Manager*, Northfield Logistics\n*d.reyes@northfield.example*",
+      "note": "94% email confidence, saved to your sheet",
+      "noteType": "done"
+    }
+  }
 }

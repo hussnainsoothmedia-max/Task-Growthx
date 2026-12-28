@@ -4,8 +4,10 @@
   "seoTitle": "n8n blog to LinkedIn automation",
   "seoDescription": "An n8n workflow that turns every new blog article into a LinkedIn post with an AI-generated image, and logs each post in Airtable.",
   "clinic": "Clinic marketing",
+  "tab": "Post on LinkedIn",
   "image": "/images/work/content-repurposing.webp",
   "imageAlt": "Screenshot of the n8n workflow: an RSS trigger detects new articles, a Config node sets the options, a Content Repurpose step with an OpenAI chat model writes the post, OpenAI generates an image, the image is uploaded to Cloudinary, a Set node prepares the data, Airtable upserts a record, and a Switch sends it to a LinkedIn create post node.",
+  "film": "/images/work/film/content-repurposing.webp",
   "challenge": "The clinic publishes articles, but turning each one into a social post and an image is a separate job that rarely gets done.",
   "solution": "When a new article appears in the feed, AI rewrites it as a LinkedIn post, creates an image for it, logs everything in Airtable and publishes the post.",
   "lead": "A workflow that watches the clinic's blog feed and turns every new article into a LinkedIn post with a generated image, with a record of each post in Airtable.",
@@ -33,27 +35,37 @@
     {
       "title": "Detect",
       "node": "RSS trigger",
-      "text": "The workflow checks the blog feed and starts as soon as a new article is published."
+      "text": "The workflow checks the blog feed and starts as soon as a new article is published.",
+      "short": "It notices when a new article goes up on your blog.",
+      "icon": "rss"
     },
     {
       "title": "Rewrite",
       "node": "LLM + OpenAI",
-      "text": "Using the tone and length set in the config step, AI turns the article into a short LinkedIn post with a hook and a link back."
+      "text": "Using the tone and length set in the config step, AI turns the article into a short LinkedIn post with a hook and a link back.",
+      "short": "AI turns the article into a short post in the tone you set.",
+      "icon": "pen"
     },
     {
       "title": "Illustrate",
       "node": "OpenAI image + Cloudinary",
-      "text": "An image is generated for the post and uploaded to Cloudinary, which gives it a permanent public link."
+      "text": "An image is generated for the post and uploaded to Cloudinary, which gives it a permanent public link.",
+      "short": "An image is made for the post and stored for good.",
+      "icon": "image"
     },
     {
       "title": "Log",
       "node": "Set + Airtable",
-      "text": "The article, post text and image link are saved to Airtable. The record is updated, not duplicated, if the article runs again."
+      "text": "The article, post text and image link are saved to Airtable. The record is updated, not duplicated, if the article runs again.",
+      "short": "The text and image are recorded in Airtable before anything is published.",
+      "icon": "table"
     },
     {
       "title": "Publish",
       "node": "Switch + LinkedIn",
-      "text": "A switch sends the post to the right channel. LinkedIn is connected now; other platforms are added as new branches."
+      "text": "A switch sends the post to the right channel. LinkedIn is connected now; other platforms are added as new branches.",
+      "short": "The post goes out on LinkedIn. Other channels can be added later.",
+      "icon": "send"
     }
   ],
   "before": [
@@ -70,5 +82,19 @@
     "Every post is logged in Airtable before it is published",
     "Images are stored on Cloudinary, so posts never link to an expiring file",
     "Tone and length are set in one config step, so output stays consistent"
-  ]
+  ],
+  "example": {
+    "input": {
+      "label": "An article goes live",
+      "text": "*5 signs you need a night guard*",
+      "note": "New on your blog"
+    },
+    "output": {
+      "label": "A LinkedIn post goes out",
+      "details": "*Waking up with a sore jaw?* It may be more than a bad pillow. Five signs worth checking.",
+      "picture": "post",
+      "note": "Logged in Airtable",
+      "noteType": "done"
+    }
+  }
 }

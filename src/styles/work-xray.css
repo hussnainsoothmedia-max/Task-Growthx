@@ -1,0 +1,148 @@
+/* Homepage "Selected work": each project is a row of teeth with an X-ray plate that slides over it.
+   Outside the plate: what people see. Inside it: the workflow, drawn as braces.
+   --f is the plate position in steps (0 = first tooth) and --n the number of steps.
+   Everything else follows from those two. */
+@property --f { syntax: "<number>"; inherits: true; initial-value: 0; }
+.wx { --film: #031719; --mint: #a9dcd4; --teal: #007a71; --tint: #d3e7e3; }
+.wx .section-head { margin-bottom: 36px; }
+
+/* six films: pick a project */
+.wx-mount { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.wx-tab { display: grid; gap: 10px; padding: 0; border: 0; background: none; font: 500 15px/1.3 var(--font-sans); letter-spacing: -0.1px; color: var(--ink-muted); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.wx-film { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--film); box-shadow: 0 0 0 3px #fff; transition: box-shadow 0.25s, transform 0.25s; }
+.wx-film img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0.72; transition: opacity 0.25s; }
+.wx-film::after { content: ""; position: absolute; inset: 0; background: #12806f; mix-blend-mode: color; opacity: 0.75; }
+.wx-tab > :last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.wx-tab:hover { color: var(--ink); } .wx-tab:hover .wx-film img { opacity: 1; }
+.wx-tab[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+.wx-tab[aria-selected="true"] .wx-film { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--accent-ai); }
+.wx-tab[aria-selected="true"] .wx-film img { opacity: 1; }
+.wx-tab:focus-visible { outline: 0; } .wx-tab:focus-visible .wx-film { outline: 2px solid var(--ink); outline-offset: 8px; }
+
+/* the light box */
+.wx-view:not(.on) { display: none; }
+.wx-view { margin-top: 28px; background: var(--tint); border-radius: var(--radius-xxl); }
+.wx-top { display: flex; justify-content: space-between; align-items: center; gap: 20px 40px; padding: 30px 32px 26px; }
+.wx-top h3 { font-size: clamp(22px, 2.3vw, 29px); line-height: 1.2; letter-spacing: -0.7px; text-wrap: balance; }
+:root .wx-top .btn { flex: none; background-image: linear-gradient(120deg, #fff, #f3fbf9 60%, #dff3ee); }
+.wx-stage { --in: 270px; --out: 300px; --gap: 24px; --pad: 32px; --h: 344px; --f: -0.6; position: relative; display: grid; min-height: var(--h); container-type: inline-size; transition: --f 0.7s cubic-bezier(0.3, 0.9, 0.3, 1); touch-action: pan-y; cursor: pointer; }
+.wx-stage.drag { transition: none; user-select: none; -webkit-user-select: none; }
+.wx-stage > * { --pw: calc(var(--cell) * 2.87); --cell: calc((100cqw - 2 * var(--pad) - var(--in) - var(--out) - 2 * var(--gap)) / var(--n)); --c: calc(var(--pad) + var(--in) + var(--gap) + (var(--f) + 0.5) * var(--cell)); }
+.wx-layer { isolation: isolate; grid-area: 1 / 1; min-width: 0; display: grid; grid-template-columns: var(--in) minmax(0, 1fr) var(--out); gap: var(--gap); padding: 0 var(--pad) 24px; align-items: start; }
+.wx-xray { background: radial-gradient(90% 120% at 50% 32%, #0f4a49, #06292a 48%, var(--film) 82%); clip-path: inset(0 calc(100cqw - var(--c) - var(--pw) / 2) 0 calc(var(--c) - var(--pw) / 2) round 20px); }
+
+/* what comes in, what comes out */
+.wx-end { position: relative; z-index: 1; padding-top: 10px; }
+.wx-end > p { font-size: 15px; font-weight: 600; letter-spacing: -0.1px; margin: 0 0 12px 2px; }
+.wx-card { overflow-wrap: anywhere; min-height: 128px; padding: 18px 20px; border-radius: 16px; background: #fff; box-shadow: 0 14px 34px -26px rgba(0, 50, 45, 0.7); font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+.wx-card > * + * { margin-top: 10px; } .wx-card q + q { margin-top: 4px; }
+.wx-card q, .wx-card b { display: block; quotes: none; color: var(--ink); font-size: 18px; line-height: 1.42; letter-spacing: -0.25px; font-weight: 500; text-wrap: pretty; }
+.wx-card b { font-weight: 600; }
+.wx-card small { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.wx-card .done { color: var(--teal); font-weight: 500; }
+.wx-card .review { color: #6b4e00; font-weight: 500; }
+.wx-card .review::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #e5a92b; }
+.wx-card .pic { display: block; height: 84px; margin: 12px -8px 0; border-radius: 10px; background: linear-gradient(160deg, #bfe3dd, #6fb9ae); overflow: hidden; }
+.wx-card .pic:first-child { margin-top: -6px; } .wx-card .pic svg { display: block; width: 100%; height: 100%; }
+.wx-card mark { background: none; color: inherit; border-radius: 4px; padding: 2px 3px; margin: 0 -3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-color 0.4s; }
+.wx-card .pii { position: relative; white-space: nowrap; }
+/* the same cards on the film: soft tissue, with the parts the workflow reads lit up */
+.wx-xray .wx-end > p { color: #fff; }
+.wx-xray .wx-card { background: rgba(178, 226, 219, 0.13); box-shadow: inset 0 0 0 1.5px rgba(205, 250, 242, 0.42); color: #a5cdc7; }
+.wx-xray .wx-card q, .wx-xray .wx-card b, .wx-xray .wx-card .done, .wx-xray .wx-card .review { color: #b9dcd7; }
+.wx-xray .wx-card mark { color: #042022; background: #d4fff7; }
+.wx-xray .wx-card .pic { background: rgba(178, 226, 219, 0.2); } .wx-xray .wx-card .pic svg { opacity: 0.4; }
+.wx-xray .wx-card .pii { color: transparent; } .wx-xray .pii::after { content: "•••• ••• ••••"; position: absolute; inset: 2px 0 0; color: #042022; text-align: center; }
+
+/* teeth */
+.wx-teeth { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding-top: 40px; }
+.wx-teeth svg { display: block; width: 100%; max-width: none; height: auto; overflow: visible; }
+.wx-teeth .wx-gum, .wx-teeth .wx-bone { position: absolute; left: calc(var(--cell) / -2); top: 40px; width: calc(100% + var(--cell)); }
+.wx-gum path { fill: url(#wx-gum); } .wx-bone path { fill: url(#wx-bone); }
+.wx-teeth .wx-gum, .wx-teeth .wx-bone { -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.wx-plain .wx-tooth { clip-path: inset(0 0 58% 0); }
+.wx-wire { fill: none; stroke: #7fb3ad; stroke-width: 3; transition: stroke 0.3s; } .wx-wire.lit { stroke: #e9fffb; }
+.wx-teeth::before, .wx-teeth::after { content: none; position: absolute; top: calc(40px + var(--cell) * 0.5083 - 1.5px); width: var(--gap); height: 3px; background: #7fb3ad; }
+.wx-xray .wx-teeth::before { content: ""; right: 100%; background: #e9fffb; } .wx-xray .wx-teeth::after { content: ""; left: 100%; } .wx-xray .wx-teeth.done::after { background: #e9fffb; }
+.wx-brk { transform-origin: 60px 56px; transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.wx-brk .body { fill: #8fbab4; transition: fill 0.3s; } .wx-brk .glow { opacity: 0; transition: opacity 0.3s; }
+.wx-brk .ico { fill: none; stroke: #042022; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.lit .wx-brk .body { fill: #d3eeea; } .now .wx-brk .body { fill: #fff; } .now .wx-brk { transform: scale(1.14); } .now .wx-brk .glow { opacity: 1; }
+
+/* the plate itself */
+.wx-plate { position: absolute; top: 0; left: 0; width: var(--pw); height: 100%; transform: translateX(calc(var(--c) - var(--pw) / 2)); border-radius: 20px; box-shadow: 0 0 0 5px #fff, 0 30px 50px -22px rgba(0, 40, 36, 0.75); cursor: grab; }
+.drag .wx-plate { cursor: grabbing; }
+.wx-plate i { position: absolute; right: 16px; bottom: 16px; width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); }
+.wx-tool { position: absolute; left: 18px; right: 18px; bottom: 26px; text-align: center; font-size: 13px; color: var(--mint); }
+.wx-grip { position: absolute; left: 50%; bottom: -19px; margin-left: -34px; width: 68px; height: 38px; display: flex; align-items: center; justify-content: center; gap: 16px; border-radius: 19px; background: #fff; color: var(--ink); box-shadow: 0 6px 16px -6px rgba(0, 40, 36, 0.5); }
+.wx-grip svg { width: 9px; height: 14px; }
+
+/* steps: one button under each tooth, then what that step does */
+.wx-steps { padding: 30px 32px 34px; }
+.wx-rail { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0 calc(300px + 24px) 0 calc(270px + 24px); }
+.wx-rail button { min-height: 44px; padding: 0; border: 0; background: none; font: 500 15px/1.2 var(--font-sans); color: #3f5754; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.wx-rail button:hover { color: var(--ink); } .wx-rail button[aria-current] { color: var(--ink); font-weight: 600; }
+.wx-rail button span { padding: 5px 0; border-bottom: 2px solid transparent; } .wx-rail button[aria-current] span { border-color: var(--teal); }
+.wx-says { display: grid; justify-items: center; align-content: start; min-height: 58px; margin-top: 8px; }
+.wx-says p { grid-area: 1 / 1; max-width: 34em; font-size: 20px; line-height: 1.45; letter-spacing: -0.3px; text-align: center; text-wrap: balance; visibility: hidden; opacity: 0; transition: opacity 0.15s, visibility 0s 0.15s; }
+.wx-says p.show { visibility: visible; opacity: 1; transition: opacity 0.3s 0.1s; }
+.wx-says strong { display: none; }
+.wx-nav { display: none; }
+
+.wx-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; margin-top: 28px; }
+.wx-foot p { color: var(--ink-muted); font-size: 16px; }
+
+@media (max-width: 1239px) {
+  .wx-stage { --in: 224px; --out: 244px; --gap: 18px; --pad: 26px; } .wx-top { padding-inline: 26px; } .wx-rail { margin: 0 calc(244px + 18px) 0 calc(224px + 18px); }
+  .wx-stage { --h: 306px; } .wx-steps { padding-inline: 26px; } .wx-card { padding: 16px; } .wx-card q, .wx-card b { font-size: 17px; } .wx-rail button { font-size: 14px; letter-spacing: -0.2px; }
+}
+/* Tablet: the two cards sit side by side and one wide film shows every tooth under them.
+   Keep this query the same as STACKED in work.js. */
+@media (max-width: 999px) {
+  .wx-view.on { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; padding: 28px; }
+  .wx-stage, .wx-plain { display: contents; } .wx-stage { --f: 0; }
+  .wx-top { grid-column: 1 / -1; padding: 0 0 22px; }
+  .wx-plain .wx-teeth, .wx-xray .wx-end { display: none; }
+  .wx-end { display: grid; grid-template-rows: auto 1fr; padding: 0; }
+  .wx-xray, .wx-plate { grid-column: 1 / -1; grid-row: 3; margin-top: 26px; border-radius: 20px; }
+  .wx-xray { position: relative; inset: auto; display: block; height: 330px; padding: 0; clip-path: none; overflow: hidden; touch-action: pan-y; cursor: grab; --cell: min(100cqw / var(--n), 150px); container-type: inline-size; }
+  .wx-xray .wx-teeth { width: calc(var(--n) * var(--cell)); padding-top: 34px; --top: 34px; margin-inline: auto; }
+  .wx-xray .wx-teeth::before, .wx-xray .wx-teeth::after { width: 100cqw; top: calc(34px + var(--cell) * 0.5083 - 1.5px); }
+  .wx-plate { position: relative; width: auto; height: auto; transform: none; pointer-events: none; box-shadow: 0 0 0 4px #fff, 0 22px 36px -24px rgba(0, 40, 36, 0.7); }
+  .wx-teeth .wx-bone { top: 34px; }
+  .wx-tool { left: 0; right: 0; bottom: 0; padding: 40px 14px 14px; border-radius: 0 0 20px 20px; background: linear-gradient(transparent, rgba(3, 23, 25, 0.92) 62%); } .wx-grip { display: none; }
+  .wx-steps { grid-column: 1 / -1; padding: 16px 0 0; } .wx-rail { width: 100%; max-width: calc(var(--n) * 150px); margin: 0 auto; }
+  .wx-mount { gap: 14px; } .wx-tab { font-size: 14px; letter-spacing: -0.2px; }
+  /* no plate over the cards here, so the cards show what the workflow reads at the first and last step */
+  .wx-view[data-at="first"] .wx-from mark, .wx-view[data-at="last"] .wx-to mark { background: #bfeee5; }
+  .wx-view:not([data-at="first"]) .wx-from .pii { color: transparent; background: #e3efec; } .wx-view:not([data-at="first"]) .wx-from .pii::after { content: "•••• ••• ••••"; position: absolute; inset: 2px 0 0; color: var(--ink); text-align: center; }
+}
+@media (max-width: 767px) { .wx-mount { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 14px; } }
+/* Phone: what comes in, the film (swipe it), the step, what comes out. Same query as PHONE in work.js. */
+@media (max-width: 640px) {
+  .wx .section-head { gap: 14px; margin-bottom: 26px; } .wx .section-head .body-lg { font-size: 17px; }
+  .wx-mount { gap: 16px 12px; } .wx-tab { gap: 8px; font-size: 14px; letter-spacing: -0.2px; } .wx-film { border-radius: 10px; }
+  .wx-tab[aria-selected="true"] .wx-film { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--accent-ai); }
+  .wx-view.on { grid-template-columns: minmax(0, 1fr); margin-top: 24px; padding: 22px 16px 18px; border-radius: 20px; }
+  .wx-top { display: contents; } .wx-top h3 { order: 0; margin-bottom: 20px; font-size: 22px; letter-spacing: -0.5px; }
+  .wx-from { order: 1; } .wx-xray { order: 2; } .wx-plate { order: 2; } .wx-steps { order: 3; } .wx-to { order: 4; } :root .wx-top .btn { order: 5; margin-top: 18px; }
+  .wx-xray, .wx-plate { grid-row: 3; margin-top: 20px; } .wx-xray { height: 262px; --cell: 124px; } .wx-xray .wx-teeth { margin: 0; padding-top: 26px; transform: translateX(calc(50cqw - (var(--f) + 0.5) * var(--cell))); }
+  .wx-stage { transition-duration: 0.45s; } .wx-xray .wx-bone { top: 26px !important; } .wx-xray .wx-teeth::before, .wx-xray .wx-teeth::after { top: calc(26px + var(--cell) * 0.5083 - 1.5px); }
+  .wx-card { min-height: 0; padding: 16px; } .wx-card q, .wx-card b { font-size: 17px; }
+  .wx-steps { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 14px; padding: 10px 0 22px; }
+  .wx-rail { gap: 5px; } .wx-rail button { position: relative; overflow: hidden; text-indent: -200px; }
+  .wx-rail button span { position: absolute; left: 0; right: 0; top: 50%; height: 5px; margin-top: -2px; padding: 0; border: 0; border-radius: 3px; background: #a3c4be; } .wx-rail button[aria-current] span { background: var(--teal); }
+  .wx-nav { display: flex; gap: 8px; grid-column: 2; grid-row: 1; }
+  .wx-nav button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; } .wx-nav button:disabled { opacity: 0.45; cursor: default; } .wx-nav svg { width: 9px; height: 14px; }
+  .wx-says { grid-column: 1 / -1; justify-items: start; min-height: 101px; margin-top: 10px; } .wx-says p { font-size: 17px; text-align: left; text-wrap: pretty; letter-spacing: -0.15px; } .wx-says strong { display: block; font-weight: 600; font-size: 19px; }
+  .wx-foot { flex-direction: column; align-items: stretch; text-align: center; margin-top: 22px; }
+}
+@media (max-width: 380px) { .wx-mount { column-gap: 10px; } .wx-tab { font-size: 13px; letter-spacing: -0.3px; } }
+@media (prefers-reduced-motion: reduce) { .wx-stage, .wx-card mark, .wx-xray .wx-teeth, .wx-says p, .wx-brk, .wx-film { transition: none !important; } }
+/* Without JavaScript every project is open, with its steps as a plain list */
+@media (scripting: none) {
+  .wx-mount, .wx-rail, .wx-nav, .wx-grip { display: none !important; }
+  .wx .wx-view { display: block; margin-top: 28px; }
+  .wx-says { gap: 12px; } .wx-says p { grid-area: auto; visibility: visible; opacity: 1; font-size: 17px; } .wx-says strong { display: inline; }
+}
+@media (scripting: none) and (max-width: 999px) { .wx .wx-view { display: grid; } }

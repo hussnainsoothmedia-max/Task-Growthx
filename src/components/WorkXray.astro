@@ -1,0 +1,108 @@
+---
+// One project in the homepage "Selected work": what comes in, the workflow drawn as a row of
+// teeth, what comes out. It is drawn twice, once as people see it and once as an X-ray, and
+// the plate shows the X-ray copy where it lies (styles/work-xray.css, scripts/work.js).
+import type { CaseStudy } from "../data/caseStudies";
+import { ICONS, ridge, toothFor } from "../data/workArt";
+
+interface Props {
+  project: CaseStudy;
+  id: string;
+  tabId: string;
+  on: boolean;
+}
+const { project, id, tabId, on } = Astro.props;
+const { steps, example } = project;
+const count = steps.length;
+const gumBox = `-60 0 ${count * 120 + 120} 262`;
+
+const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const rich = (s: string) =>
+  escape(s)
+    .replace(/\*([^*]+)\*/g, "<mark>$1</mark>")
+    .replace(/\[\[(.+?)\]\]/g, '<mark class="pii">$1</mark>');
+const lines = (s?: string) => (s ?? "").split("\n").map((l) => l.trim()).filter(Boolean).map(rich);
+
+// Projects without sample cards show the problem and the solution instead
+const input = example?.input?.text ? example.input : null;
+const output = example?.output && (example.output.title || example.output.text || example.output.details) ? example.output : null;
+---
+<div class:list={["wx-view", on && "on"]} id={id} role="tabpanel" aria-labelledby={tabId} data-at="first" style={`--n:${count}`}>
+  <div class="wx-top">
+    <h3>{project.title}</h3>
+    <a class="btn btn--tertiary" href={`/work/${project.slug}/`}>View case study <span class="arr" aria-hidden="true">&rarr;</span><span class="visually-hidden">: {project.title}</span></a>
+  </div>
+
+  <div class="wx-stage">
+    {[false, true].map((film) => (
+      <div class:list={["wx-layer", film ? "wx-xray" : "wx-plain"]} aria-hidden={film ? "true" : undefined}>
+        <div class="wx-end wx-from">
+          <p>{input ? input.label || "What comes in" : "The problem"}</p>
+          <div class="wx-card">
+            {input ? lines(input.text).map((t) => <q set:html={t} />) : <p>{project.challenge}</p>}
+            {input?.note && <small>{input.note}</small>}
+          </div>
+        </div>
+
+        <div class="wx-teeth" aria-hidden="true">
+          {film && <svg class="wx-bone" viewBox={gumBox}><path d={ridge(count, 112, 134)} /></svg>}
+          {steps.map((s, i) => film ? (
+            <svg class:list={["wx-tooth", i === 0 && "now lit"]} viewBox="0 0 120 262">
+              <use href={`#wx-film-${toothFor(i, count)}`} />
+              <path class:list={["wx-wire", i === 0 && "lit"]} d="M-1 61C22 61 38 56 60 56" />
+              <path class="wx-wire" d="M60 56C82 56 98 61 121 61" />
+              <g class="wx-brk">
+                <circle class="glow" cx="60" cy="56" r="56" fill="url(#wx-glow)" />
+                <rect class="body" x="36" y="32" width="48" height="48" rx="11" />
+                <path d="M36 52h5v9h-5zM79 52h5v9h-5z" fill="#042022" opacity=".55" />
+                <path class="ico" transform="translate(48 44)" d={ICONS[s.icon ?? ""] ?? ICONS.gear} />
+              </g>
+            </svg>
+          ) : (
+            <svg class="wx-tooth" viewBox="0 0 120 262"><use href={`#wx-tooth-${toothFor(i, count)}`} /></svg>
+          ))}
+          {!film && <svg class="wx-gum" viewBox={gumBox}><path d={ridge(count, 76, 106)} /></svg>}
+        </div>
+
+        <div class="wx-end wx-to">
+          <p>{output ? output.label || "What comes out" : "What it does"}</p>
+          <div class="wx-card">
+            {output?.intro && <p set:html={rich(output.intro)} />}
+            {output?.picture === "cover" && (
+              <span class="pic"><svg viewBox="0 0 300 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M60 92C70 40 110 26 150 26s80 14 90 66Z" fill="#fff" opacity=".9" /><path d="M104 92V38M136 92V28M168 92V28M198 92V38" stroke="#8fcabf" stroke-width="2.5" /></svg></span>
+            )}
+            {output?.title && <b set:html={rich(output.title)} />}
+            {output ? lines(output.text).map((t) => <q set:html={t} />) : <p>{project.solution}</p>}
+            {lines(output?.details).map((t) => <p set:html={t} />)}
+            {output?.picture === "post" && (
+              <span class="pic"><svg viewBox="0 0 300 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M98 22c0-9 20-9 21 0 2 22 12 31 31 31s29-9 31-31c1-9 21-9 21 0 0 32-20 50-52 50S98 54 98 22Z" fill="#fff" opacity=".92" /></svg></span>
+            )}
+            {output?.note && <small class={output.noteType}>{output.note}</small>}
+          </div>
+        </div>
+      </div>
+    ))}
+
+    <div class="wx-plate" aria-hidden="true">
+      <i></i>
+      <span class="wx-tool">{steps[0]?.node}</span>
+      <span class="wx-grip">
+        <svg viewBox="0 0 9 14"><use href="#wx-prev" /></svg>
+        <svg viewBox="0 0 9 14"><use href="#wx-next" /></svg>
+      </span>
+    </div>
+  </div>
+
+  <div class="wx-steps">
+    <div class="wx-rail" role="group" aria-label="Steps in this automation">
+      {steps.map((s, i) => <button type="button" aria-current={i === 0 ? "step" : undefined} data-tool={s.node}><span>{s.title}</span></button>)}
+    </div>
+    <div class="wx-says">
+      {steps.map((s, i) => <p class={i === 0 ? "show" : undefined}><strong>{s.title}</strong> {s.short || s.text}</p>)}
+    </div>
+    <div class="wx-nav">
+      <button type="button" class="wx-back" aria-label="Previous step" disabled><svg viewBox="0 0 9 14" aria-hidden="true"><use href="#wx-prev" /></svg></button>
+      <button type="button" class="wx-fwd" aria-label="Next step"><svg viewBox="0 0 9 14" aria-hidden="true"><use href="#wx-next" /></svg></button>
+    </div>
+  </div>
+</div>

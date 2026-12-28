@@ -1,57 +1,61 @@
 ---
+// The first six projects as X-ray films. Picking one shows what goes in and what comes out,
+// and an X-ray plate that slides over a row of teeth to show the workflow steps inside.
+import "../styles/work-xray.css";
+import WorkXray from "./WorkXray.astro";
 import { caseStudies } from "../data/caseStudies";
-import "../styles/work.css";
----
+import { TEETH } from "../data/workArt";
 
-<section class="section" id="work" aria-labelledby="work-h">
+const projects = caseStudies.filter((c) => c.steps.length).slice(0, 6);
+const count = ["No", "One", "Two", "Three", "Four", "Five", "Six"][projects.length];
+---
+<section class="section wx" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <div class="section-head">
       <div class="stack">
         <span class="eyebrow">Selected work</span>
-        <h2 class="display-lg" id="work-h">Example builds for common clinic problems.</h2>
+        <h2 class="display-lg" id="work-h">{count} clinic automations, and an X-ray of each.</h2>
       </div>
-      <p class="body-lg muted">Each one is a demo project I built to show how I would solve a problem most clinics have. None of them are client results.</p>
+      <p class="body-lg muted">See what goes in and what comes out, then slide the X-ray across to see how it works. All {count.toLowerCase()} are demo builds with sample data, not client results.</p>
     </div>
 
-    <div class="work-grid">
-      {caseStudies.map((cs, i) => {
-        // first card is wide; the last one too when it would sit alone in its row
-        const last = caseStudies.length - 1;
-        const wide = i === 0 || (i === last && last % 2 === 1);
-        const shot = (
-          <a class="project-shot" href={`/work/${cs.slug}/`} tabindex="-1" aria-hidden="true">
-            <img src={cs.image} alt="" width="1200" height="560" loading="lazy" decoding="async" />
-          </a>
-        );
-        const body = (
-          <>
-            <div class="project-meta">
-              <span class="badge badge--line">Demo build</span>
-              <span class="badge badge--neutral">{cs.clinic}</span>
-            </div>
-            <h3>{cs.title}</h3>
-            <a class="case-link" href={`/work/${cs.slug}/`}>
-              View case study <span class="visually-hidden">: {cs.title}</span>
-              <span class="arr" aria-hidden="true">&rarr;</span>
-            </a>
-          </>
-        );
-        return wide ? (
-          <article class="project project--wide rv">
-            <div class="copy">{body}</div>
-            {shot}
-          </article>
-        ) : (
-          <article class="project rv">
-            {shot}
-            {body}
-          </article>
-        );
-      })}
+    <div class="wx-mount" role="tablist" aria-label="Choose an automation">
+      {projects.map((p, i) => (
+        <button class="wx-tab" type="button" role="tab" id={`wx-tab-${i}`} aria-controls={`wx-panel-${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+          <span class="wx-film">{(p.film || p.image) && <img src={p.film || p.image} alt="" width="480" height="270" loading="lazy" decoding="async" />}</span>
+          <span>{p.tab || p.title}</span>
+        </button>
+      ))}
     </div>
-    <p class="demo-note">On a discovery call I can walk you through a live version of any of these.</p>
-    <div class="work-more">
+
+    {projects.map((p, i) => <WorkXray project={p} id={`wx-panel-${i}`} tabId={`wx-tab-${i}`} on={i === 0} />)}
+
+    <div class="wx-foot">
+      <p>On a discovery call I can walk you through a live version of any of these.</p>
       <a class="btn btn--secondary" href="/work/">View all work <span class="arr" aria-hidden="true">&rarr;</span></a>
     </div>
+    <p class="visually-hidden" aria-live="polite" id="wx-live"></p>
   </div>
+
+  {/* Shapes and colours shared by every X-ray above */}
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="wx-enamel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset=".3" stop-color="#fff" /><stop offset=".45" stop-color="#d6e9e5" /></linearGradient>
+    <linearGradient id="wx-round"><stop offset="0" stop-color="#a9ccc5" stop-opacity=".34" /><stop offset=".3" stop-color="#a9ccc5" stop-opacity="0" /><stop offset=".72" stop-color="#a9ccc5" stop-opacity="0" /><stop offset="1" stop-color="#a9ccc5" stop-opacity=".34" /></linearGradient>
+    <linearGradient id="wx-gum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94c4bc" /><stop offset=".35" stop-color="#afd4cd" /><stop offset="1" stop-color="#d3e7e3" /></linearGradient>
+    <linearGradient id="wx-dentin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2f3ee" stop-opacity=".78" /><stop offset=".3" stop-color="#a5d3cd" stop-opacity=".52" /><stop offset="1" stop-color="#8dc0ba" stop-opacity=".2" /></linearGradient>
+    <linearGradient id="wx-bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0ca" stop-opacity=".3" /><stop offset="1" stop-color="#9fd0ca" stop-opacity="0" /></linearGradient>
+    <radialGradient id="wx-glow"><stop offset="0" stop-color="#d4fff7" stop-opacity=".85" /><stop offset=".45" stop-color="#a5f0e4" stop-opacity=".35" /><stop offset="1" stop-color="#a5f0e4" stop-opacity="0" /></radialGradient>
+    {Object.entries(TEETH).map(([name, t]) => (
+      <>
+        <g id={`wx-tooth-${name}`}><path d={t.body} fill="url(#wx-enamel)" stroke="#a5cac3" stroke-width="1.5" /><path d={t.body} fill="url(#wx-round)" /></g>
+        <g id={`wx-film-${name}`}><path d={t.body} fill="#03191b" stroke="#03191b" stroke-width="7" opacity=".5" /><path d={t.body} fill="url(#wx-dentin)" stroke="#d8fbf5" stroke-opacity=".38" stroke-width="1.5" /><path d={t.canals} fill="none" stroke="#03191b" stroke-opacity=".42" stroke-width="5" stroke-linecap="round" /></g>
+      </>
+    ))}
+    <path id="wx-prev" d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path id="wx-next" d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </defs></svg>
 </section>
+
+<script>
+  import "../scripts/work.js";
+</script>

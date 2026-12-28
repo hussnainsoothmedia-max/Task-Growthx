@@ -53,7 +53,11 @@ never part of the GitHub repo.
 - **Edit a project:** Projects → pick one → change fields → Publish.
 - **Add a project:** Projects → New Project. The URL comes from the title
   (e.g. "Website booking" becomes `/work/website-booking/`).
-- **Order:** lower number first. Number 1 is the large card on the homepage.
+- **Order:** lower number first. The homepage shows the first six projects.
+- **Homepage example:** the two sample cards beside the X-ray. Use sample data only.
+  Put `*stars*` around the words the workflow reads, and `[[double brackets]]` around
+  a personal detail that is hidden from the AI. Without an example, the homepage shows
+  the short problem and solution instead. Five or six workflow steps look best.
 - **Images:** upload a wide screenshot (about 1200 × 560). It is saved to
   `public/images/work/`.
 - Changes show on the live site after the GitHub Action finishes (usually 2–4 minutes).

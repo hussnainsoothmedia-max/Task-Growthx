@@ -4,8 +4,10 @@
   "seoTitle": "n8n AI research agent with Google",
   "seoDescription": "An n8n AI research agent: send a question, and it searches Google in real time, does the maths when needed and returns a sourced answer.",
   "clinic": "Practice manager",
+  "tab": "Look things up",
   "image": "/images/work/research-agent.webp",
   "imageAlt": "Screenshot of the n8n workflow: a webhook receives a POST request, a code node normalizes the question and an If node checks a question was sent. Without one, the workflow responds with a 400. With one, an AI Agent named perplexity uses a Google Gemini chat model, Simple Memory and three tools, Think, Calculator and SerpApi Google search, then responds with a 200.",
+  "film": "/images/work/film/research-agent.webp",
   "challenge": "Practice managers spend time searching for supplier prices, new rules and local competitors, then piecing the answers together.",
   "solution": "Ask a question through an API or an internal tool, and an AI agent searches Google, works out any numbers and returns one answer with its sources.",
   "lead": "A research API: send a question, and an AI agent searches Google in real time, does the maths when needed, remembers the conversation and returns a sourced answer.",
@@ -31,27 +33,37 @@
     {
       "title": "Receive",
       "node": "Webhook + Code",
-      "text": "A question arrives as a POST request. A code step cleans it and reads the session ID so follow-up questions keep their context."
+      "text": "A question arrives as a POST request. A code step cleans it and reads the session ID so follow-up questions keep their context.",
+      "short": "Your question comes in with the earlier ones, so follow-ups make sense.",
+      "icon": "inbox"
     },
     {
       "title": "Validate",
       "node": "If + Respond (400)",
-      "text": "If the request has no question, the workflow returns a clear 400 error instead of running the agent."
+      "text": "If the request has no question, the workflow returns a clear 400 error instead of running the agent.",
+      "short": "Empty requests are stopped before any AI runs.",
+      "icon": "check"
     },
     {
       "title": "Search",
       "node": "AI Agent + SerpApi",
-      "text": "The agent searches Google through SerpApi for current results, and can search again when the first results are not enough."
+      "text": "The agent searches Google through SerpApi for current results, and can search again when the first results are not enough.",
+      "short": "It searches Google live, and searches again if the first results are thin.",
+      "icon": "search"
     },
     {
       "title": "Reason",
       "node": "Think + Calculator",
-      "text": "The agent plans its answer step by step and uses the calculator for prices, totals and percentages instead of guessing numbers."
+      "text": "The agent plans its answer step by step and uses the calculator for prices, totals and percentages instead of guessing numbers.",
+      "short": "A calculator does the sums, so prices are never guessed.",
+      "icon": "calc"
     },
     {
       "title": "Answer",
       "node": "Google Gemini + Respond (200)",
-      "text": "Gemini writes one answer with the sources it used, and the workflow returns it as JSON."
+      "text": "Gemini writes one answer with the sources it used, and the workflow returns it as JSON.",
+      "short": "You get one answer, with the sources it used.",
+      "icon": "reply"
     }
   ],
   "before": [
@@ -68,5 +80,17 @@
     "Empty or invalid requests are rejected with a 400 before any AI step runs",
     "Answers list their sources so they can be checked",
     "It is not used for clinical or patient advice"
-  ]
+  ],
+  "example": {
+    "input": {
+      "label": "You ask a question",
+      "text": "What do *nearby clinics* charge for *whitening*?",
+      "note": "From an internal tool"
+    },
+    "output": {
+      "label": "You get a sourced answer",
+      "text": "Between $250 and $400 across four clinics. The average is *$318*.",
+      "details": "With links to 4 clinic price pages"
+    }
+  }
 }
