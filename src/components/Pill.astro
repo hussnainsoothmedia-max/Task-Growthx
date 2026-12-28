@@ -1,0 +1,16 @@
+---
+// Pill button with a round arrow badge: header CTA and homepage hero.
+// kind: dark (header), white (main hero action), glass (second hero action, on photos)
+interface Props {
+  href: string;
+  kind?: "dark" | "white" | "glass";
+  class?: string;
+}
+const { href, kind = "dark", class: cls } = Astro.props;
+---
+<a class:list={["pill", `pill--${kind}`, cls]} href={href}>
+  <span><slot /></span>
+  <span class="pill-ic" aria-hidden="true">
+    <svg viewBox="0 0 20 20" width="20" height="20"><path d="M6 14 14 6M7.5 6H14v6.5"></path></svg>
+  </span>
+</a>

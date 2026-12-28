@@ -1,6 +1,7 @@
 /* =================== Buttons ===================
-   Every button is solid (no outline or "ghost" buttons), flat (no 3D ledge)
-   and filled with a soft gradient that shifts a little on hover.
+   Buttons inside the page are solid (no outline or "ghost" buttons), flat (no 3D
+   ledge) and filled with a soft gradient that shifts a little on hover.
+   The header and the homepage hero use the pill button instead (end of this file).
    Selectors start with :root so they win over older button styles.
 
    Four looks:
@@ -272,4 +273,78 @@
   :root .nav-actions .btn {
     display: none;
   }
+}
+
+/* =================== Pill button ===================
+   Header CTA and homepage hero (src/components/Pill.astro): a fully rounded
+   button with a round arrow badge. The arrow nudges up-right on hover. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  height: 56px;
+  padding: 0 6px 0 26px;
+  border-radius: 28px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.1px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.pill-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #008378;
+  color: #ffffff;
+}
+.pill-ic svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease;
+}
+.pill:hover .pill-ic svg {
+  transform: translate(2px, -2px);
+}
+.pill:focus-visible {
+  outline: 2px solid var(--btn-focus);
+  outline-offset: 3px;
+  border-radius: 28px;
+}
+.pill--dark {
+  background: #102321;
+  color: #ffffff;
+}
+.pill--dark:hover {
+  background: #1b3a37;
+}
+.pill--white {
+  background: #ffffff;
+  color: #102321;
+}
+.pill--white:hover {
+  background: #e6f5f2;
+}
+.pill--glass {
+  padding-right: 4.5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.pill--glass:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.pill--glass .pill-ic {
+  background: #ffffff;
+  color: #00766c;
 }

@@ -50,6 +50,7 @@ import "./nav.js";
         services: "services",
         work: "work",
         why: "none",
+        demo: "none",
         process: "process",
         about: "about",
         faq: "none",
@@ -102,18 +103,18 @@ import "./nav.js";
         gsap.from(els, Object.assign({}, rise, { stagger: 0.08, scrollTrigger: once(els[0]) }));
       };
 
-      // Hero: text, then the workflow video, then the facts row
+      // Hero: text, then the booking card, then the facts row
       var tl = gsap.timeline({ defaults: { ease: ease } });
       // Safety net: if the browser pauses animation frames (background tab), finish the intro.
       setTimeout(function () {
         if (tl.progress() < 1) tl.progress(1);
       }, 2500);
       tl.from(".hero-copy > *", { y: 20, autoAlpha: 0, duration: 0.6, stagger: 0.08 })
-        .from(".hero-visual", { y: 24, autoAlpha: 0, duration: 0.7 }, 0.2)
+        .from(".hero-card", { y: 24, autoAlpha: 0, duration: 0.7 }, 0.2)
         .from(".facts > div", { y: 16, autoAlpha: 0, duration: 0.5, stagger: 0.06 }, 0.5);
 
       // Section headings and intros
-      reveal(".section-head, .problem-head, .why-head, .about-copy, .faq-grid > .stack");
+      reveal(".section-head, .problem-head, .why-head, .demo-copy, .demo-visual, .about-copy, .faq-grid > .stack");
       // Cards and rows, staggered within each group
       revealGroup(".logo-marquee, .industries");
       revealGroup(".pcard");

@@ -1,4 +1,4 @@
-// Hero "video": loops an n8n execution. Nodes switch between idle, running
+// Workflow "video" on the homepage: loops an n8n execution. Nodes switch between idle, running
 // and done; edges fill green as data passes; WhatsApp messages pop in.
 import gsap from "gsap";
 
@@ -106,7 +106,7 @@ if (root) {
     userPaused = true;
     setPaused(true);
   } else {
-    // Only run while the hero is on screen
+    // Only run while it is on screen
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([e]) => {
         if (!userPaused) setPaused(!e.isIntersecting);
