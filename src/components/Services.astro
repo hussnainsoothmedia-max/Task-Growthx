@@ -1,28 +1,111 @@
 ---
+// A clinic day drawn as a row of teeth. Four appointments are missing, one per service.
+// Switching a service on closes its gap and tells what happened (scripts/services.js).
 import "../styles/services.css";
-import ServiceVisual from "./ServiceVisual.astro";
-import { servicePages } from "../data/services";
+import { servicePages, type ServicePage } from "../data/services";
+import { BUSINESS } from "../data/site";
+
+// Tooth outlines in a 100 x 134 box, stretched to each slot
+const SHAPES = {
+  central: "M50 0C72 0 86 4 91 18C95 32 100 72 99 104C98 126 90 134 74 134H26C10 134 2 126 1 104C0 72 5 32 9 18C14 4 28 0 50 0Z",
+  lateral: "M50 0C73 0 86 4 91 18C96 32 100 70 98 98C96 124 84 134 64 134H36C16 134 4 124 2 98C0 70 4 32 9 18C14 4 27 0 50 0Z",
+  canine: "M50 0C74 0 87 5 92 19C97 34 100 68 98 94C96 114 86 124 72 130C63 134 57 134 50 134C43 134 37 134 28 130C14 124 4 114 2 94C0 68 3 34 8 19C13 5 26 0 50 0Z",
+  premolar: "M50 0C74 0 87 5 92 19C97 34 100 66 98 92C95 120 78 134 50 134C22 134 5 120 2 92C0 66 3 34 8 19C13 5 26 0 50 0Z",
+};
+const SIZE = { premolar: [0.9, 0.88], canine: [0.94, 0.96], lateral: [0.86, 0.95], central: [0.98, 1] };
+
+// Sample data. Slots with `gap` start empty: `lost` says why, `from` says where the new patient came from.
+interface Slot {
+  shape: keyof typeof SHAPES; time: string; visit: string;
+  patient?: string; gap?: ServicePage["visual"]; lost?: string; from?: string;
+}
+const day: Slot[] = [
+  { shape: "premolar", time: "09:00", visit: "Cleaning", gap: "booking", lost: "Missed call", from: "WhatsApp" },
+  { shape: "canine", time: "09:45", visit: "Check-up", patient: "Maryam" },
+  { shape: "lateral", time: "10:30", visit: "Cleaning", gap: "reminders", lost: "No-show", from: "waitlist" },
+  { shape: "central", time: "11:15", visit: "Filling", patient: "Usman" },
+  { shape: "central", time: "12:00", visit: "Check-up", gap: "recall", lost: "Recall overdue", from: "recall" },
+  { shape: "lateral", time: "14:00", visit: "Crown fit", patient: "Zara" },
+  { shape: "canine", time: "14:45", visit: "Whitening", gap: "inbox", lost: "Unread message", from: "web chat" },
+  { shape: "premolar", time: "15:30", visit: "Filling", patient: "Ali" },
+];
+
+// The page is sent with the first gap already closed; the script takes over from there.
+const START = "booking";
+const services = servicePages.map((s) => {
+  const words = s.name.replace("no-shows", "no\u2011shows").split(" ");
+  return { ...s, href: `/services/${s.slug}/`, last: words.pop(), first: words.join(" ") };
+});
 ---
 <section class="section svx" id="services" aria-labelledby="svc-h">
   <div class="wrap">
     <div class="section-head">
       <div class="stack">
         <span class="eyebrow">Services</span>
-        <h2 class="display-lg" id="svc-h">Four automations for the dental front desk.</h2>
+        <h2 class="display-lg" id="svc-h">Four dental automations that close the gaps in your day.</h2>
       </div>
-      <p class="body-lg muted">Each one takes a repetitive job off reception. Most clinics start with one workflow and add more once the team trusts it.</p>
+      <p class="body-lg muted">Switch one on and see what changes. Most clinics start with one and add more once the team trusts it.</p>
     </div>
-    <div class="svx-grid">
-      {servicePages.map((s) => (
-        <article class="svx-card">
-          <div class="svx-text">
-            <h3><a href={`/services/${s.slug}/`}>{s.name}</a></h3>
-            <p>{s.card}</p>
-            <span class="svx-more" aria-hidden="true">See how it works <span class="arr">&rarr;</span></span>
+
+    <div class="svx-pin">
+      <div class="svx-smile">
+        {/* Decorative for screen readers: the switches below do the same job and announce the result */}
+        <div class="svx-row" aria-hidden="true">
+          <svg width="0" height="0" style="position:absolute"><defs>
+            <linearGradient id="svx-enamel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcedea" /><stop offset=".3" stop-color="#fff" /></linearGradient>
+          </defs></svg>
+          <div class="svx-slot edge" style="--l:.8"><div class="svx-tooth"><svg viewBox="0 0 100 134" preserveAspectRatio="none"><path d={SHAPES.premolar} /></svg></div></div>
+          {day.map((d) => (
+            <div class:list={["svx-slot", d.gap && "svx-gap", d.gap === START && "on"]} data-service={d.gap} style={`--w:${SIZE[d.shape][0]};--l:${SIZE[d.shape][1]}`}>
+              {d.gap && (
+                <div class="svx-socket">
+                  <svg viewBox="0 0 100 134" preserveAspectRatio="none"><path d={SHAPES[d.shape]} /></svg>
+                  <div class="svx-txt"><time>{d.time}</time><b>{d.lost}</b></div>
+                </div>
+              )}
+              <div class:list={["svx-tooth", d.gap && "svx-new"]}>
+                <svg viewBox="0 0 100 134" preserveAspectRatio="none"><path d={SHAPES[d.shape]} /></svg>
+                <div class="svx-txt"><time>{d.time}</time><b>{d.visit}</b><span>{d.from ? <Fragment><em>from{" "}</em>{d.from}</Fragment> : d.patient}</span></div>
+              </div>
+            </div>
+          ))}
+          <div class="svx-slot edge" style="--l:.8"><div class="svx-tooth"><svg viewBox="0 0 100 134" preserveAspectRatio="none"><path d={SHAPES.premolar} /></svg></div></div>
+        </div>
+        <div class="svx-foot">
+          <p class="svx-count">Example Tuesday, 3 gaps left</p>
+          <div class="svx-stories">
+            <div class="svx-story" data-service="none"><p>Four patients slipped away. Switch a service on to close a gap.</p></div>
+            {services.map((s) => (
+              <div class:list={["svx-story", s.visual === START && "show"]} data-service={s.visual}><p>{s.story}</p><p class="svx-keep">{s.keep}</p></div>
+            ))}
           </div>
-          <div class="svx-stage"><ServiceVisual kind={s.visual} /></div>
-        </article>
-      ))}
+          <div class="svx-go">
+            {services.map((s) => (
+              <a class:list={["btn btn--tertiary", s.visual === START && "show"]} href={s.href} data-service={s.visual}>{s.cta} <span class="arr" aria-hidden="true">&rarr;</span></a>
+            ))}
+            <a class="btn btn--tertiary" href={BUSINESS.bookingUrl} data-service="all">Book a discovery call <span class="arr" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
     </div>
+
+    <ul class="svx-list">
+      {services.map((s) => (
+        <li class:list={[s.visual === START && "on"]} data-service={s.visual}>
+          <button class="svx-sw" type="button" role="switch" aria-checked={s.visual === START ? "true" : "false"} aria-label={s.name}></button>
+          <span class="svx-state" aria-hidden="true">{s.visual === START ? "On" : "Off"}</span>
+          <h3><a href={s.href}>{s.first} <span>{s.last} <span class="arr" aria-hidden="true">&rarr;</span></span></a></h3>
+          <p class="svx-short">{s.short}</p>
+          <div class="svx-story"><div><p>{s.story}</p><p class="svx-keep">{s.keep}</p></div></div>
+        </li>
+      ))}
+    </ul>
+    <a class="btn btn--primary svx-end" href={BUSINESS.bookingUrl}>Book a discovery call <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <p class="visually-hidden" aria-live="polite" id="svx-live"></p>
+    {/* Without JavaScript: a full day, no switches, and the names and descriptions still link to each page */}
+    <noscript><style>.svx .svx-sw, .svx .svx-state, .svx .svx-foot { display: none; } .svx .svx-new { transform: none; } .svx .svx-socket { visibility: hidden; } .svx .svx-smile { padding-bottom: 28px; }</style></noscript>
   </div>
 </section>
+<script>
+  import "../scripts/services.js";
+</script>
