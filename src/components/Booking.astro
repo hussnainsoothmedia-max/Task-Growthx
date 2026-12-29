@@ -1,0 +1,31 @@
+---
+// The Cal.com calendar inside the page. src/scripts/booking.js loads it when the
+// section comes close to the screen; without JavaScript the Cal.com link still works.
+import { CAL_URL } from "../config";
+import { WHATSAPP_URL } from "../data/site";
+import "../styles/booking.css";
+---
+
+<section class="section bk" id="book" aria-labelledby="book-h">
+  <div class="wrap">
+    <div class="bk-head">
+      <span class="eyebrow">Free discovery call</span>
+      <h2 class="display-md" id="book-h">Pick a time to talk about your front desk.</h2>
+      <p class="muted">Tell me how your clinic handles bookings, reminders and follow-ups today. You'll speak with me directly, in English or Urdu.</p>
+    </div>
+
+    <div class="bk-panel">
+      <div class="bk-cal" id="book-cal" data-state="idle">
+        <div class="bk-wait" aria-hidden="true">
+          <span class="bk-wait-bar"></span>
+          <div class="bk-wait-days">{Array.from({ length: 35 }, () => <i></i>)}</div>
+        </div>
+        <div class="bk-failed" role="status"></div>
+        <div class="bk-frame" id="book-frame"></div>
+      </div>
+      <p class="bk-alt">
+        Calendar not loading? <a href={CAL_URL} target="_blank" rel="noopener" data-cal-direct>Open it on Cal.com</a>{WHATSAPP_URL && <> or <a href={WHATSAPP_URL} target="_blank" rel="noopener">message me on WhatsApp</a></>}.
+      </p>
+    </div>
+  </div>
+</section>

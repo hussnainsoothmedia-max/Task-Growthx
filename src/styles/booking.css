@@ -1,0 +1,96 @@
+/* Cal.com calendar section (src/components/Booking.astro) */
+.bk-head {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-md);
+  max-width: 640px;
+  margin: 0 auto var(--space-xl);
+  text-align: center;
+}
+/* 1040px is the width of the Cal.com booker with its details panel */
+.bk-panel {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+/* Space is reserved so the page does not jump when the calendar arrives */
+.bk-cal {
+  position: relative;
+  min-height: 570px;
+}
+.bk-frame {
+  position: relative;
+}
+.bk-wait,
+.bk-failed {
+  position: absolute;
+  inset: 0;
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+}
+.bk-wait {
+  padding: var(--space-xl);
+}
+.bk-failed {
+  display: none;
+  place-items: center;
+  padding: var(--space-xl);
+  text-align: center;
+}
+.bk-cal[data-state="ready"] .bk-wait,
+.bk-cal[data-state="failed"] .bk-wait,
+.bk-cal[data-state="failed"] .bk-frame {
+  display: none;
+}
+.bk-cal[data-state="failed"] .bk-failed {
+  display: grid;
+}
+.bk-wait-bar {
+  display: block;
+  width: 140px;
+  height: 18px;
+  border-radius: var(--radius-xs);
+  background: var(--canvas);
+}
+.bk-wait-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: var(--space-lg);
+}
+.bk-wait-days i {
+  height: 64px;
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bk-cal[data-state="loading"] .bk-wait-days {
+    animation: bk-pulse 1.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes bk-pulse {
+  to {
+    opacity: 0.5;
+  }
+}
+.bk-alt {
+  margin-top: var(--space-md);
+  font-size: 14px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+.bk-alt a {
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .bk-cal {
+    min-height: 1260px;
+  }
+  .bk-wait {
+    padding: var(--space-md);
+  }
+  .bk-wait-days i {
+    height: 48px;
+  }
+}

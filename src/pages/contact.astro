@@ -1,5 +1,6 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
+import Booking from "../components/Booking.astro";
 import { BUSINESS, WHATSAPP_URL } from "../data/site";
 import { handle, net } from "../data/social";
 import "../styles/contact.css";
@@ -69,6 +70,8 @@ const cards = [
       </div>
     </div>
   </section>
+
+  <Booking />
 
   <!-- Profiles -->
   {BUSINESS.sameAs.length > 0 && (

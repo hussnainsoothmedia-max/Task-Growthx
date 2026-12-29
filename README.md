@@ -13,9 +13,9 @@ npm run preview  # serve the build
 
 ## Booking link
 
-Every "Book a discovery call" button and the contact form send visitors to Cal.com.
-Change the link in `src/config.ts`. The contact form passes the visitor's name, email
-and notes to Cal.com so they arrive prefilled.
+The Cal.com calendar is embedded on the homepage and Contact page (`src/components/Booking.astro`).
+Every "Book a discovery call" button opens the same calendar in a popup (`src/scripts/booking.js`).
+Change the link in `src/config.ts`. Times, questions and reminders are set in Cal.com.
 
 ## Structure
 

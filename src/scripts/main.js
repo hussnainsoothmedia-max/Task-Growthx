@@ -54,6 +54,7 @@ import "./nav.js";
         about: "about",
         faq: "none",
         contact: "none",
+        book: "none",
       };
       var io3 = new IntersectionObserver(
         function (entries) {
